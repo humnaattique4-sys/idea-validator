@@ -2,11 +2,13 @@
 
 Multi-agent project idea discovery and deterministic validation system running on Kubernetes.
 
-## Repository Layout (Task 1 Scope)
+## Repository Layout
 
 - `shared/schemas/` — Canonical Pydantic v2 contracts matching `docs/spec/Project_Guide.pdf` Section 2, with exported JSON Schemas in `schemas/json/`.
 - `config/verdict.yaml` — Kubernetes ConfigMap-ready weights, thresholds, floor, gate rules, challenge penalties, and sensitivity settings.
 - `services/verdict/` — **M11 Verdict Engine** (pure deterministic Python + FastAPI, zero LLM calls).
+- `rubrics/` — Versioned YAML rubrics for all six dimensions (`demand_pain`, `competition`, `differentiation`, `feasibility`, `risk`, `learning`) and `rubrics/loader.py`.
+- `eval/` — Hand-labelled evaluation dataset template (`eval/labelled/labelled_set.template.json`), placeholder evaluation set (`eval/labelled/labelled_set.json`), and read-only tuning script (`eval/tune.py`).
 - `.github/workflows/pr-checks.yml` — PR checks (lint, mypy, schema sync, pytest, repo-root Docker build + Trivy scan).
 - `docs/ai-usage-log.md` — Log of AI-assisted work and review notes.
 
@@ -30,9 +32,15 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 python -m shared.schemas.export
 ruff check .
-mypy shared services/verdict/src
+mypy shared services/verdict/src rubrics eval
 pytest -q
 ```
+
+## Rubrics & Hand-Labelled Tuning (`rubrics/`, `eval/`)
+
+Before running M11 threshold tuning (`python -m eval.tune`), **Member 1 must write the real evaluation labels themselves, independently from Member 2** (then resolve disagreements together and record `labelled_by` and `notes`, per `docs/spec/Project_Guide.pdf` Section 10). Replace the 5 `PLACEHOLDER` rows in `eval/labelled/labelled_set.json` (switching `"status"` to `"LABELLED"`). Never use ideas from `eval/labelled/` in M10t fine-tuning training data.
+
+`eval/tune.py` skips any `PLACEHOLDER` rows, prints a confusion matrix plus the separate count of `Engine GO when Human NO-GO`, and treats `config/verdict.yaml` as **strictly read-only** (`--t-go`, `--t-no`, `--floor` apply in memory only for experiments).
 
 Run M11 locally:
 
