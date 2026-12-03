@@ -1,0 +1,71 @@
+dimension: risk
+version: 1
+scale: 0-5   # higher is better for the student (fewer legal, privacy, safety, or platform risks)
+anchors:
+  0: "Hard legal or safety blocker: legal_flag_count >= 1 severe compliance violation (e.g., HIPAA/FERPA/copyright scraping) OR safety_concern_count >= 1 critical harm vector, with privacy_exposure >= 0.80."
+  1: "Severe compliance or lock-in risk: legal_flag_count >= 1 unresolved ToS/licensing restriction, privacy_exposure is 0.60-0.79, and platform_dependency_score >= 0.80."
+  2: "Elevated operational risk: legal_flag_count == 0 hard blockers, but privacy_exposure is 0.40-0.59 (unvetted PII retention) and platform_dependency_score is 0.60-0.79."
+  3: "Manageable standard risk: legal_flag_count == 0, safety_concern_count == 0, privacy_exposure is 0.20-0.39 (basic auth/email), and platform_dependency_score is 0.35-0.59."
+  4: "Low risk: legal_flag_count == 0, safety_concern_count == 0, privacy_exposure is 0.05-0.19 (pseudonymized/local data), and platform_dependency_score is 0.15-0.34."
+  5: "Negligible risk: legal_flag_count == 0, safety_concern_count == 0, privacy_exposure < 0.05 (zero PII stored), and platform_dependency_score < 0.15 (open standards or multi-provider)."
+features:
+  - legal_flag_count
+  - privacy_exposure
+  - platform_dependency_score
+  - safety_concern_count
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: >
+      FICTIONAL IDEA: MedScrapeBot (scrapes patient portal reviews without consent).
+      FEATURES: legal_flag_count=2, privacy_exposure=0.92, platform_dependency_score=0.70, safety_concern_count=1.
+      EVIDENCE: [card_sample_rk0#c0] 'Portal terms explicitly prohibit automated access and store protected health data.'
+    expected:
+      score: 0
+      confidence: 0.96
+      evidence_ids: ["card_sample_rk0#c0"]
+      reason: "Two legal blockers (ToS violation and protected health PII) trigger a hard risk stop (card_sample_rk0#c0)."
+  - input: >
+      FICTIONAL IDEA: InstaReelsMirror (automated private-story downloader via unofficial API).
+      FEATURES: legal_flag_count=1, privacy_exposure=0.68, platform_dependency_score=0.95, safety_concern_count=0.
+      EVIDENCE: [card_sample_rk1#c0] 'Unofficial scraper endpoints routinely receive cease-and-desist notices.'
+    expected:
+      score: 1
+      confidence: 0.88
+      evidence_ids: ["card_sample_rk1#c0"]
+      reason: "Single-platform unofficial API dependency (0.95) and ToS legal risk severely endanger viability (card_sample_rk1#c0)."
+  - input: >
+      FICTIONAL IDEA: CampusWhisperMap (anonymous student incident reporting feed).
+      FEATURES: legal_flag_count=0, privacy_exposure=0.52, platform_dependency_score=0.45, safety_concern_count=1.
+      EVIDENCE: [card_sample_rk2#c0] 'Unmoderated anonymous reports previously suffered doxxing moderation failures.'
+    expected:
+      score: 2
+      confidence: 0.78
+      evidence_ids: ["card_sample_rk2#c0"]
+      reason: "No legal blocker, but PII/moderation safety exposure (0.52) creates high operational liability (card_sample_rk2#c0)."
+  - input: >
+      FICTIONAL IDEA: KiteRoster (campus clinic shift-swap coordinator using institutional OAuth).
+      FEATURES: legal_flag_count=0, privacy_exposure=0.28, platform_dependency_score=0.42, safety_concern_count=0.
+      EVIDENCE: [card_sample_rk3#c0] 'Stores only shift timestamps and staff IDs without patient records.'
+    expected:
+      score: 3
+      confidence: 0.82
+      evidence_ids: ["card_sample_rk3#c0"]
+      reason: "Standard OAuth staff data with zero patient PII keeps privacy exposure moderate and manageable (card_sample_rk3#c0)."
+  - input: >
+      FICTIONAL IDEA: MothDeploy (preview-branch Postgres seeder using synthetic fixtures).
+      FEATURES: legal_flag_count=0, privacy_exposure=0.12, platform_dependency_score=0.25, safety_concern_count=0.
+      EVIDENCE: [card_sample_rk4#c0] 'Runs against synthetic schemas with portable Docker/Postgres interfaces.'
+    expected:
+      score: 4
+      confidence: 0.86
+      evidence_ids: ["card_sample_rk4#c0"]
+      reason: "Zero legal/safety flags, low privacy exposure (0.12), and portable Postgres standards (card_sample_rk4#c0)."
+  - input: >
+      FICTIONAL IDEA: CrumbLedger (local offline allergen label calculator for bakeries).
+      FEATURES: legal_flag_count=0, privacy_exposure=0.02, platform_dependency_score=0.08, safety_concern_count=0.
+      EVIDENCE: [card_sample_rk5#c0] 'Runs entirely on public FDA allergen tables with zero user PII or third-party API lock-in.'
+    expected:
+      score: 5
+      confidence: 0.90
+      evidence_ids: ["card_sample_rk5#c0"]
+      reason: "Zero PII (0.02), zero legal blockers, and near-zero platform dependency (0.08) (card_sample_rk5#c0)."
