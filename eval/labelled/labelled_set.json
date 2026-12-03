@@ -1,0 +1,451 @@
+{
+  "dataset_version": "1.0",
+  "description": "Hand-labelled M11 evaluation set (Guide Section 10). All current rows are PLACEHOLDER rows only and are skipped by eval/tune.py until replaced with real human labels.",
+  "rows": [
+    {
+      "status": "PLACEHOLDER",
+      "idea_id": "PLACEHOLDER_01",
+      "title": "PLACEHOLDER - Clear GO example slot",
+      "summary": "PLACEHOLDER - Replace with real clear-GO evaluation case.",
+      "profile": {
+        "user_id": "placeholder_user_1",
+        "skills": ["python", "react"],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": ["devtools"]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 140,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_01#c0"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "demand_pain@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "competition",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_01#c1"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "competition@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_01#c2"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "differentiation@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_01#c3"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "feasibility@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": ["PLACEHOLDER_01#c4"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "risk@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": ["PLACEHOLDER_01#c5"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "learning@v1",
+          "model": "human-label"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "PLACEHOLDER",
+      "notes": "PLACEHOLDER - Slot 1 (clear GO). Replace with real independent human label."
+    },
+    {
+      "status": "PLACEHOLDER",
+      "idea_id": "PLACEHOLDER_02",
+      "title": "PLACEHOLDER - Clear NO-GO example slot",
+      "summary": "PLACEHOLDER - Replace with real clear-NO-GO evaluation case.",
+      "profile": {
+        "user_id": "placeholder_user_2",
+        "skills": ["python"],
+        "hours_per_week": 8,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": ["healthcare"]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 300,
+        "risk_blocker": "PLACEHOLDER blocker",
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_02#c0"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "demand_pain@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_02#c1"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "competition@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 2.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_02#c2"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "differentiation@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 1.0,
+          "confidence": 0.9,
+          "evidence_ids": ["PLACEHOLDER_02#c3"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "feasibility@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "risk",
+          "score": 1.0,
+          "confidence": 0.9,
+          "evidence_ids": ["PLACEHOLDER_02#c4"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "risk@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_02#c5"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "learning@v1",
+          "model": "human-label"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "PLACEHOLDER",
+      "notes": "PLACEHOLDER - Slot 2 (clear NO-GO). Replace with real independent human label."
+    },
+    {
+      "status": "PLACEHOLDER",
+      "idea_id": "PLACEHOLDER_03",
+      "title": "PLACEHOLDER - Borderline case slot",
+      "summary": "PLACEHOLDER - Replace with real borderline evaluation case.",
+      "profile": {
+        "user_id": "placeholder_user_3",
+        "skills": ["python", "react"],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": ["education"]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 180,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.5,
+          "confidence": 0.75,
+          "evidence_ids": ["PLACEHOLDER_03#c0"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "demand_pain@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.0,
+          "confidence": 0.7,
+          "evidence_ids": ["PLACEHOLDER_03#c1"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "competition@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.0,
+          "confidence": 0.75,
+          "evidence_ids": ["PLACEHOLDER_03#c2"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "differentiation@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_03#c3"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "feasibility@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.5,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_03#c4"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "risk@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.5,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_03#c5"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "learning@v1",
+          "model": "human-label"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "PLACEHOLDER",
+      "notes": "PLACEHOLDER - Slot 3 (borderline). Replace with real independent human label."
+    },
+    {
+      "status": "PLACEHOLDER",
+      "idea_id": "PLACEHOLDER_04",
+      "title": "PLACEHOLDER - Thin-evidence case slot",
+      "summary": "PLACEHOLDER - Replace with real thin-evidence evaluation case.",
+      "profile": {
+        "user_id": "placeholder_user_4",
+        "skills": ["python"],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 1,
+        "compute": "free_gpu",
+        "goal": "startup",
+        "interests": ["ai"]
+      },
+      "gate_inputs": {
+        "n_sources": 2,
+        "n_platforms": 1,
+        "estimated_hours": 100,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 1.5,
+          "confidence": 0.4,
+          "evidence_ids": ["PLACEHOLDER_04#c0"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "demand_pain@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.0,
+          "confidence": 0.5,
+          "evidence_ids": ["PLACEHOLDER_04#c1"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "competition@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.0,
+          "confidence": 0.5,
+          "evidence_ids": ["PLACEHOLDER_04#c2"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "differentiation@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.5,
+          "confidence": 0.6,
+          "evidence_ids": ["PLACEHOLDER_04#c3"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "feasibility@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": ["PLACEHOLDER_04#c4"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "risk@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": ["PLACEHOLDER_04#c5"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "learning@v1",
+          "model": "human-label"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "PLACEHOLDER",
+      "notes": "PLACEHOLDER - Slot 4 (thin evidence). Replace with real independent human label."
+    },
+    {
+      "status": "PLACEHOLDER",
+      "idea_id": "PLACEHOLDER_05",
+      "title": "PLACEHOLDER - PIVOT case slot",
+      "summary": "PLACEHOLDER - Replace with real PIVOT evaluation case.",
+      "profile": {
+        "user_id": "placeholder_user_5",
+        "skills": ["python", "docker"],
+        "hours_per_week": 12,
+        "weeks_available": 10,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "startup",
+        "interests": ["fintech"]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 160,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_05#c0"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "demand_pain@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "competition",
+          "score": 1.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_05#c1"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "competition@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_05#c2"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "differentiation@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_05#c3"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "feasibility@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_05#c4"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "risk@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_05#c5"],
+          "features": {},
+          "reason": "PLACEHOLDER - Replace with human-checked reason.",
+          "rubric_version": "learning@v1",
+          "model": "human-label"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "PLACEHOLDER",
+      "notes": "PLACEHOLDER - Slot 5 (PIVOT). Replace with real independent human label."
+    }
+  ]
+}
