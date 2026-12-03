@@ -1,0 +1,242 @@
+"""Tests verifying canonical shared schemas against Guide Section 2 examples."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from shared.schemas import (
+    ChallengeObjection,
+    DimensionScore,
+    EvidenceItem,
+    GateInputs,
+    IdeaCard,
+    StudentProfile,
+    TraceRecord,
+    Verdict,
+    VerdictRequest,
+    WhatIfRequest,
+)
+from shared.schemas.export import EXPORT_MODELS, export_json_schemas
+
+
+def _sample_scores() -> list[dict[str, object]]:
+    dims = [
+        ("demand_pain", 3.5, 0.7),
+        ("competition", 2.0, 0.8),
+        ("differentiation", 3.0, 0.8),
+        ("feasibility", 4.0, 0.9),
+        ("risk", 3.5, 0.8),
+        ("learning", 4.5, 0.9),
+    ]
+    return [
+        {
+            "dimension": dim,
+            "score": score,
+            "confidence": conf,
+            "evidence_ids": ["card_8f21#c2", "card_77a1#c0"],
+            "features": {"n_sources": 4, "trend_growth": 0.31},
+            "reason": "Short explanation that cites the ids above",
+            "rubric_version": f"{dim}@v3",
+            "model": "scorer-lora@v2",
+        }
+        for dim, score, conf in dims
+    ]
+
+
+def test_idea_card_matches_guide_example() -> None:
+    payload = {
+        "id": "card_8f21",
+        "name": "ExampleApp",
+        "summary": "One line on what it does",
+        "problem": "Manual exports take minutes",
+        "customer": "Solo founders",
+        "niche_tags": ["devtools"],
+        "stage": "launched",
+        "funding_usd": 1500000,
+        "source": "hackernews",
+        "url": "https://news.ycombinator.com/item?id=1",
+        "published_at": "2026-03-02",
+        "fetched_at": "2026-11-10",
+        "text": "Cleaned text used for embeddings",
+    }
+    card = IdeaCard.model_validate(payload)
+    assert card.id == "card_8f21"
+    assert card.funding_usd == 1500000
+
+
+def test_student_profile_matches_guide_example() -> None:
+    payload = {
+        "user_id": "u_12",
+        "skills": ["python", "react"],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": ["education"],
+    }
+    profile = StudentProfile.model_validate(payload)
+    assert profile.team_size == 2
+    assert profile.goal == "portfolio"
+
+
+def test_evidence_item_and_dimension_score_match_guide() -> None:
+    evidence = EvidenceItem.model_validate(
+        {
+            "evidence_id": "card_8f21#c2",
+            "card_id": "card_8f21",
+            "quote": "Export is slow",
+            "source": "hackernews",
+            "url": "https://news.ycombinator.com/item?id=1",
+            "retrieved_at": "2026-11-10T12:00:00Z",
+        }
+    )
+    assert evidence.card_id == "card_8f21"
+
+    dim_score = DimensionScore.model_validate(_sample_scores()[0])
+    assert dim_score.dimension == "demand_pain"
+    assert dim_score.score == 3.5
+
+
+def test_verdict_and_trace_match_guide_examples() -> None:
+    verdict = Verdict.model_validate(
+        {
+            "idea_id": "idea_5",
+            "version": 2,
+            "run_id": "run_90",
+            "verdict": "GO",
+            "stability": "BORDERLINE",
+            "score": 70.5,
+            "confidence": 0.74,
+            "gates": {
+                "evidence": "pass",
+                "feasibility": "pass",
+                "risk": "pass",
+                "duplicate": "pass",
+            },
+            "weights": {
+                "demand_pain": 15,
+                "competition": 15,
+                "differentiation": 15,
+                "feasibility": 25,
+                "risk": 10,
+                "learning": 20,
+            },
+            "thresholds": {"T_go": 70, "T_no": 50, "floor": 1.5},
+            "scores": _sample_scores(),
+            "weakest_dimension": "competition",
+            "what_would_make_go": [
+                {
+                    "change": "Narrow to X segment",
+                    "new_score": 73.5,
+                    "new_verdict": "GO",
+                }
+            ],
+            "sensitivity": {"runs": 14, "flipped": 3},
+            "versions": {"engine": "m11@v1", "rubrics": "r5", "profile_weights": "w2"},
+        }
+    )
+    assert verdict.sensitivity.runs == 14
+
+    trace = TraceRecord.model_validate(
+        {
+            "run_id": "run_90",
+            "step_id": 12,
+            "parent_step": 9,
+            "agent": "competition_scorer",
+            "kind": "tool_call",
+            "tool": "search_kb",
+            "input": "query",
+            "output": "results",
+            "tokens_in": 812,
+            "tokens_out": 140,
+            "cost_usd": 0.0004,
+            "latency_ms": 930,
+            "retries": 0,
+            "model": "scorer-lora@v2",
+            "cache_hit": False,
+            "error": None,
+            "ts": "2026-11-10T12:00:00Z",
+        }
+    )
+    assert trace.step_id == 12
+
+
+def test_verdict_request_validation_rejects_duplicate_or_missing_dimensions() -> None:
+    scores = _sample_scores()
+    scores[-1]["dimension"] = "demand_pain"
+    with pytest.raises(ValidationError):
+        VerdictRequest.model_validate(
+            {
+                "idea_id": "idea_1",
+                "version": 1,
+                "run_id": "run_1",
+                "scores": scores,
+                "profile": {
+                    "user_id": "u_1",
+                    "skills": ["python"],
+                    "hours_per_week": 10,
+                    "weeks_available": 10,
+                    "team_size": 1,
+                    "compute": "laptop",
+                    "goal": "portfolio",
+                    "interests": ["ai"],
+                },
+                "gate_inputs": {
+                    "n_sources": 4,
+                    "n_platforms": 2,
+                    "estimated_hours": 50,
+                    "risk_blocker": None,
+                    "duplicate_product": None,
+                },
+            }
+        )
+
+
+def test_whatif_request_rejects_simultaneous_override_and_delta() -> None:
+    with pytest.raises(ValidationError):
+        WhatIfRequest.model_validate(
+            {
+                "idea_id": "idea_1",
+                "version": 1,
+                "run_id": "run_1",
+                "scores": _sample_scores(),
+                "profile": {
+                    "user_id": "u_1",
+                    "skills": ["python"],
+                    "hours_per_week": 10,
+                    "weeks_available": 10,
+                    "team_size": 1,
+                    "compute": "laptop",
+                    "goal": "portfolio",
+                    "interests": ["ai"],
+                },
+                "gate_inputs": GateInputs(
+                    n_sources=4,
+                    n_platforms=2,
+                    estimated_hours=50,
+                ).model_dump(),
+                "challenges": [
+                    ChallengeObjection(
+                        dimension="competition",
+                        claim="Direct clone exists",
+                        evidence_ids=["card_1#c0"],
+                        accepted=True,
+                    ).model_dump()
+                ],
+                "score_overrides": {"competition": 3.0},
+                "score_deltas": {"competition": 1.0},
+            }
+        )
+
+
+def test_export_json_schemas_writes_valid_json(tmp_path: Path) -> None:
+    files = export_json_schemas(tmp_path)
+    assert len(files) == len(EXPORT_MODELS)
+    for file_path in files:
+        parsed = json.loads(file_path.read_text(encoding="utf-8"))
+        assert "properties" in parsed
