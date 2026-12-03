@@ -17,7 +17,7 @@ jobs:
       - name: Lint and type check
         run: |
           ruff check .
-          mypy shared services/verdict/src
+          mypy shared services/verdict/src rubrics eval
       - name: Verify exported JSON schemas are up to date
         run: |
           python -m shared.schemas.export
