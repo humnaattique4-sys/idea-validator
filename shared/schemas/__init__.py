@@ -8,6 +8,11 @@ from shared.schemas.scoring import (
     DimensionScore,
 )
 from shared.schemas.trace import TraceRecord
+from shared.schemas.validators import (
+    AbstainResult,
+    ValidateScoresRequest,
+    ValidateScoresResponse,
+)
 from shared.schemas.verdict import (
     ChallengeObjection,
     GateDecision,
@@ -27,6 +32,7 @@ from shared.schemas.verdict import (
 
 __all__ = [
     "ALL_DIMENSIONS",
+    "AbstainResult",
     "ChallengeObjection",
     "DimensionName",
     "DimensionScore",
@@ -41,6 +47,8 @@ __all__ = [
     "StudentProfile",
     "ThresholdSnapshot",
     "TraceRecord",
+    "ValidateScoresRequest",
+    "ValidateScoresResponse",
     "Verdict",
     "VerdictConfigOverride",
     "VerdictLabel",

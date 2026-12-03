@@ -27,5 +27,6 @@ class TraceRecord(BaseModel):
     retries: int = Field(default=0, ge=0)
     model: str | None = None
     cache_hit: bool = False
+    fallback: bool = False
     error: str | None = None
     ts: str = Field(min_length=1)

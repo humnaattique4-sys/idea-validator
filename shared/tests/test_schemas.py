@@ -9,6 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 from shared.schemas import (
+    AbstainResult,
     ChallengeObjection,
     DimensionScore,
     EvidenceItem,
@@ -16,6 +17,8 @@ from shared.schemas import (
     IdeaCard,
     StudentProfile,
     TraceRecord,
+    ValidateScoresRequest,
+    ValidateScoresResponse,
     Verdict,
     VerdictRequest,
     WhatIfRequest,
@@ -240,3 +243,78 @@ def test_export_json_schemas_writes_valid_json(tmp_path: Path) -> None:
     for file_path in files:
         parsed = json.loads(file_path.read_text(encoding="utf-8"))
         assert "properties" in parsed
+
+
+def test_trace_fallback_and_validator_schemas() -> None:
+    trace = TraceRecord(
+        run_id="run_1",
+        step_id=1,
+        agent="demand_pain_scorer",
+        kind="llm_call",
+        fallback=True,
+        ts="2026-12-04T00:00:00Z",
+    )
+    assert trace.fallback is True
+
+    req = ValidateScoresRequest.model_validate(
+        {
+            "idea": {
+                "id": "card_8f21",
+                "name": "ExampleApp",
+                "summary": "One line",
+                "problem": "Slow export",
+                "customer": "Founders",
+                "niche_tags": ["devtools"],
+                "stage": "launched",
+                "source": "hackernews",
+                "url": "https://news.ycombinator.com/item?id=1",
+                "published_at": "2026-03-02",
+                "fetched_at": "2026-11-10",
+                "text": "Export is slow",
+            },
+            "profile": {
+                "user_id": "u_12",
+                "skills": ["python"],
+                "hours_per_week": 10,
+                "weeks_available": 12,
+                "team_size": 2,
+                "compute": "laptop",
+                "goal": "portfolio",
+                "interests": ["devtools"],
+            },
+            "run_id": "run_1",
+        }
+    )
+    assert req.run_id == "run_1"
+
+    scores = [DimensionScore.model_validate(s) for s in _sample_scores()[:-1]]
+    resp = ValidateScoresResponse(
+        run_id="run_1",
+        idea_id="card_8f21",
+        scores=scores,
+        abstains=[
+            AbstainResult(
+                dimension="learning",
+                reason="Missing evidence",
+                missing=["retrieved_evidence"],
+            )
+        ],
+    )
+    assert len(resp.scores) == 5
+    assert len(resp.abstains) == 1
+
+    # Score without evidence_ids cannot be emitted in ValidateScoresResponse.
+    bad_score = scores[0].model_copy(update={"evidence_ids": []})
+    with pytest.raises(ValidationError, match="must cite at least one evidence_id"):
+        ValidateScoresResponse(
+            run_id="run_1",
+            idea_id="card_8f21",
+            scores=[bad_score, *scores[1:]],
+            abstains=[
+                AbstainResult(
+                    dimension="learning",
+                    reason="Missing",
+                    missing=["retrieved_evidence"],
+                )
+            ],
+        )

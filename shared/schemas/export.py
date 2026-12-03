@@ -10,6 +10,11 @@ from pydantic import BaseModel
 from shared.schemas.cards import EvidenceItem, IdeaCard, StudentProfile
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
+from shared.schemas.validators import (
+    AbstainResult,
+    ValidateScoresRequest,
+    ValidateScoresResponse,
+)
 from shared.schemas.verdict import (
     ChallengeObjection,
     GateInputs,
@@ -29,6 +34,9 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "whatif_request": WhatIfRequest,
     "verdict": Verdict,
     "trace_record": TraceRecord,
+    "abstain_result": AbstainResult,
+    "validate_scores_request": ValidateScoresRequest,
+    "validate_scores_response": ValidateScoresResponse,
 }
 
 
