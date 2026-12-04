@@ -8,6 +8,7 @@ testpaths = [
   "services/validators/tests",
   "services/critic/tests",
   "services/analyst/tests",
+  "services/orchestrator/tests",
 ]
 
 [tool.ruff]
@@ -32,4 +33,5 @@ packages = [
   "services.validators.src",
   "services.critic.src",
   "services.analyst.src",
+  "services.orchestrator.src",
 ]
