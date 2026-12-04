@@ -1,6 +1,12 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["shared/tests", "services/verdict/tests", "rubrics/tests", "eval/tests"]
+testpaths = [
+  "shared/tests",
+  "services/verdict/tests",
+  "rubrics/tests",
+  "eval/tests",
+  "services/validators/tests",
+]
 
 [tool.ruff]
 target-version = "py312"
@@ -16,4 +22,4 @@ warn_unused_configs = true
 plugins = ["pydantic.mypy"]
 mypy_path = "."
 explicit_package_bases = true
-packages = ["shared", "services.verdict.src", "rubrics", "eval"]
+packages = ["shared", "services.verdict.src", "rubrics", "eval", "services.validators.src"]
