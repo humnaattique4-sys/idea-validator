@@ -5,17 +5,27 @@ Multi-agent project idea discovery and deterministic validation system running o
 ## Repository Layout
 
 - `shared/schemas/` — Canonical Pydantic v2 contracts matching `docs/spec/Project_Guide.pdf` Section 2, with exported JSON Schemas in `schemas/json/`.
-- `shared/guardrails/` — Shared prompt-injection sanitizer and untrusted-data delimiters reused by M9 and M12.
+- `shared/guardrails/` — Shared prompt-injection sanitizer and untrusted-data delimiters reused by M9, M12, and M8.
+- `shared/nlp/` — Pure-Python deterministic TF-IDF and name/feature similarity helpers reused by M7 and M8.
 - `config/verdict.yaml` — Kubernetes ConfigMap-ready weights, thresholds, floor, gate rules, challenge penalties, and sensitivity settings.
 - `config/validators.yaml` — Kubernetes ConfigMap-ready timeouts, retry caps, parallelism, and client URL defaults for M9.
 - `config/critic.yaml`, `config/budgets.yaml` — Kubernetes ConfigMap-ready M12 critic/input-rail policies and per-run budget caps.
 - `config/analyst.yaml` — Kubernetes ConfigMap-ready M7 clustering, trend classification, and gap detection thresholds.
+<<<<<<< HEAD
 - `config/orchestrator.yaml` — Kubernetes ConfigMap-ready M3 Validate workflow step policies, budget estimates, clarifying question caps, and service URLs.
+=======
+- `config/ideation.yaml` — Kubernetes ConfigMap-ready M8 debate caps, duplicate thresholds, prompt versions, and service URLs.
+>>>>>>> origin/main
 - `services/verdict/` — **M11 Verdict Engine** (pure deterministic Python + FastAPI, zero LLM calls).
 - `services/validators/` — **M9 Validation Agents** (4 parallel rubric-backed scorers with client interfaces/mocks, sanitizer, feature extractors, and M13 tracing).
 - `services/critic/` — **M12 Critic and Guardrails** (`POST /check`, `/challenge`, `/challenge-claim`, `/input-rail`, `/approval-check`, Prometheus `/metrics`, M13 tracing).
 - `services/analyst/` — **M7 Niche and Trend Analyst** (order-independent TF-IDF clustering, monthly `niche_stats`, `rising`/`flat`/`saturated` classification, gaps, `/trend-growth`).
+<<<<<<< HEAD
 - `services/orchestrator/` — **M3 Orchestrator** (lean Validate state machine with U4/U5/U7/U8/U10 gates, SSE `/runs/{id}/events`, M13 tracing, and 501 Discover stub behind `DiscoverWorkflow`).
+=======
+- `services/ideation/` — **M8 Idea Generator Agents** (Ideator, Gap Analyst, and Skeptic bounded debate loop with duplicate check, M12 verification/budgets, and M13 tracing).
+- `prompts/` — Versioned YAML agent prompts (`ideator.v1.yaml`, `gap_analyst.v1.yaml`, `skeptic.v1.yaml`) and `prompts/loader.py`.
+>>>>>>> origin/main
 - `rubrics/` — Versioned YAML rubrics for all six dimensions (`demand_pain`, `competition`, `differentiation`, `feasibility`, `risk`, `learning`) and `rubrics/loader.py`.
 - `eval/` — Hand-labelled evaluation dataset template (`eval/labelled/labelled_set.template.json`), placeholder evaluation set (`eval/labelled/labelled_set.json`), and read-only tuning script (`eval/tune.py`).
 - `.github/workflows/pr-checks.yml` — PR checks (lint, mypy, schema sync, pytest, repo-root Docker build + Trivy scan).
@@ -23,14 +33,18 @@ Multi-agent project idea discovery and deterministic validation system running o
 
 ## Docker Build Convention
 
-All service images are built from the **repository root** so every service shares `shared/`, `rubrics/`, and `config/` without duplicating schemas:
+All service images are built from the **repository root** so every service shares `shared/`, `rubrics/`, `prompts/`, and `config/` without duplicating schemas:
 
 ```bash
 docker build -f services/verdict/Dockerfile -t verdict:local .
 docker build -f services/validators/Dockerfile -t validators:local .
 docker build -f services/critic/Dockerfile -t critic:local .
 docker build -f services/analyst/Dockerfile -t analyst:local .
+<<<<<<< HEAD
 docker build -f services/orchestrator/Dockerfile -t orchestrator:local .
+=======
+docker build -f services/ideation/Dockerfile -t ideation:local .
+>>>>>>> origin/main
 ```
 
 ## Local Setup & Verification
@@ -45,7 +59,11 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 python -m shared.schemas.export
 ruff check .
+<<<<<<< HEAD
 mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src services/orchestrator/src
+=======
+mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src prompts services/ideation/src
+>>>>>>> origin/main
 pytest -q
 ```
 
@@ -55,17 +73,28 @@ Before running M11 threshold tuning (`python -m eval.tune`), **Member 1 must wri
 
 `eval/tune.py` skips any `PLACEHOLDER` rows, prints a confusion matrix plus the separate count of `Engine GO when Human NO-GO`, and treats `config/verdict.yaml` as **strictly read-only** (`--t-go`, `--t-no`, `--floor` apply in memory only for experiments).
 
+<<<<<<< HEAD
 Run M11, M9, M12, M7, or M3 locally:
+=======
+Run M11, M9, M12, M7, or M8 locally:
+>>>>>>> origin/main
 
 ```bash
 uvicorn services.verdict.src.main:app --host 0.0.0.0 --port 8000
 uvicorn services.validators.src.main:app --host 0.0.0.0 --port 8001
 uvicorn services.critic.src.main:app --host 0.0.0.0 --port 8002
 uvicorn services.analyst.src.main:app --host 0.0.0.0 --port 8003
+<<<<<<< HEAD
 uvicorn services.orchestrator.src.main:app --host 0.0.0.0 --port 8004
 ```
 
 Copy `.env.example` to `.env` for local overrides (`M6_URL`, `M7_URL`, `M9_URL`, `M10_URL`, `M11_URL`, `M12_URL`, `HOSTED_MODEL_URL`, `CRITIC_JUDGE_URL`, `M13_URL`, `VALIDATORS_USE_MOCKS`, `CRITIC_USE_MOCKS`, `ANALYST_USE_MOCKS`, `ORCHESTRATOR_USE_MOCKS`). Config paths default to `config/verdict.yaml`, `config/validators.yaml`, `config/critic.yaml`, `config/budgets.yaml`, `config/analyst.yaml`, and `config/orchestrator.yaml` and can be overridden via `*_CONFIG_PATH` or `CONFIG_DIR` (for Kubernetes ConfigMap mounts).
+=======
+uvicorn services.ideation.src.main:app --host 0.0.0.0 --port 8004
+```
+
+Copy `.env.example` to `.env` for local overrides (`M6_URL`, `M7_URL`, `M10_URL`, `M12_URL`, `HOSTED_MODEL_URL`, `CRITIC_JUDGE_URL`, `IDEATION_MODEL_URL`, `IDEATION_FALLBACK_URL`, `M13_URL`, `*_USE_MOCKS`). Config paths default to `config/verdict.yaml`, `config/validators.yaml`, `config/critic.yaml`, `config/budgets.yaml`, `config/analyst.yaml`, and `config/ideation.yaml` and can be overridden via `*_CONFIG_PATH` or `CONFIG_DIR` (for Kubernetes ConfigMap mounts).
+>>>>>>> origin/main
 
 ## Key M11 Rules Implemented
 

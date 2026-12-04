@@ -23,11 +23,16 @@ from shared.schemas import (
     DiscoverStubResponse,
     EvidenceItem,
     GateInputs,
+    GenerateRequest,
     IdeaCard,
     InputRailRequest,
     NicheGap,
     NicheStat,
+<<<<<<< HEAD
     RunStatus,
+=======
+    ProposedIdea,
+>>>>>>> origin/main
     StudentProfile,
     TraceRecord,
     TrendGrowthRequest,
@@ -271,9 +276,11 @@ def test_trace_fallback_and_validator_schemas() -> None:
         agent="demand_pain_scorer",
         kind="llm_call",
         fallback=True,
+        prompt_version="ideator@v1",
         ts="2026-12-04T00:00:00Z",
     )
     assert trace.fallback is True
+    assert trace.prompt_version == "ideator@v1"
 
     req = ValidateScoresRequest.model_validate(
         {
@@ -408,6 +415,7 @@ def test_analyst_schemas_and_constraints() -> None:
     assert unmatched.trend_growth is None
 
 
+<<<<<<< HEAD
 def test_orchestrator_schemas_and_conflicts() -> None:
     assert ValidateStep.INTAKE.value == "intake"
     assert RunStatus.AWAITING_APPROVAL.value == "awaiting_approval"
@@ -427,10 +435,28 @@ def test_orchestrator_schemas_and_conflicts() -> None:
                 "text": "Sync tool text",
             },
             "profile": {
+=======
+def test_ideation_schemas_require_citations() -> None:
+    with pytest.raises(ValidationError):
+        ProposedIdea(
+            idea_id="i1",
+            name="TestIdea",
+            summary="Summary",
+            problem="Problem",
+            customer="Students",
+            estimated_hours=40.0,
+            evidence_ids=[],
+        )
+
+    gen_req = GenerateRequest(
+        profile=StudentProfile.model_validate(
+            {
+>>>>>>> origin/main
                 "user_id": "u_12",
                 "skills": ["python"],
                 "hours_per_week": 10,
                 "weeks_available": 12,
+<<<<<<< HEAD
                 "team_size": 1,
                 "compute": "laptop",
                 "goal": "portfolio",
@@ -464,3 +490,14 @@ def test_orchestrator_schemas_and_conflicts() -> None:
 
     stub = DiscoverStubResponse(detail="Not implemented")
     assert stub.status == "not_implemented"
+=======
+                "team_size": 2,
+                "compute": "laptop",
+                "goal": "portfolio",
+                "interests": ["devtools"],
+            }
+        ),
+        niche="devtools",
+    )
+    assert gen_req.niche == "devtools"
+>>>>>>> origin/main

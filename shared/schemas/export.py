@@ -32,6 +32,7 @@ from shared.schemas.critic import (
     U8ChallengeRequest,
     U8ChallengeResponse,
 )
+<<<<<<< HEAD
 from shared.schemas.orchestrator import (
     AnswerRequest,
     ApprovalDecisionRequest,
@@ -42,6 +43,15 @@ from shared.schemas.orchestrator import (
     RunSnapshot,
     ValidateRequest,
     WhatIfRunRequest,
+=======
+from shared.schemas.ideation import (
+    GapAnalystOutput,
+    GenerateRequest,
+    GenerateResponse,
+    IdeatorOutput,
+    ProposedIdea,
+    SkepticOutput,
+>>>>>>> origin/main
 )
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
@@ -92,6 +102,7 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "gaps_list_response": GapsListResponse,
     "trend_growth_request": TrendGrowthRequest,
     "trend_growth_response": TrendGrowthResponse,
+<<<<<<< HEAD
     "validate_request": ValidateRequest,
     "answer_request": AnswerRequest,
     "approval_decision_request": ApprovalDecisionRequest,
@@ -101,6 +112,14 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "progress_event": ProgressEvent,
     "discover_request": DiscoverRequest,
     "discover_stub_response": DiscoverStubResponse,
+=======
+    "ideator_output": IdeatorOutput,
+    "gap_analyst_output": GapAnalystOutput,
+    "skeptic_output": SkepticOutput,
+    "proposed_idea": ProposedIdea,
+    "generate_request": GenerateRequest,
+    "generate_response": GenerateResponse,
+>>>>>>> origin/main
 }
 
 

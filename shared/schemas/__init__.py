@@ -29,6 +29,7 @@ from shared.schemas.critic import (
     U8ChallengeRequest,
     U8ChallengeResponse,
 )
+<<<<<<< HEAD
 from shared.schemas.orchestrator import (
     AnswerRequest,
     ApprovalDecisionRequest,
@@ -50,6 +51,21 @@ from shared.schemas.orchestrator import (
     ValidateRequest,
     ValidateStep,
     WhatIfRunRequest,
+=======
+from shared.schemas.ideation import (
+    DroppedIdea,
+    DropStage,
+    GapAnalystEnrichment,
+    GapAnalystOutput,
+    GenerateRequest,
+    GenerateResponse,
+    IdeatorOutput,
+    IdeatorProposalItem,
+    ProposedIdea,
+    SkepticObjectionItem,
+    SkepticOutput,
+    StoppedReason,
+>>>>>>> origin/main
 )
 from shared.schemas.scoring import (
     ALL_DIMENSIONS,
@@ -102,15 +118,26 @@ __all__ = [
     "ClarifyingQuestion",
     "DimensionName",
     "DimensionScore",
+<<<<<<< HEAD
     "DiscoverRequest",
     "DiscoverStubResponse",
+=======
+    "DropStage",
+    "DroppedIdea",
+>>>>>>> origin/main
     "EvidenceItem",
     "FIRST_FIVE_DIMENSIONS",
+    "GapAnalystEnrichment",
+    "GapAnalystOutput",
     "GapsListResponse",
     "GateDecision",
     "GateInputs",
     "GateResults",
+    "GenerateRequest",
+    "GenerateResponse",
     "IdeaCard",
+    "IdeatorOutput",
+    "IdeatorProposalItem",
     "InputRailRequest",
     "InputRailResponse",
     "InsufficientEvidenceResult",
@@ -119,6 +146,7 @@ __all__ = [
     "NicheStatus",
     "NicheSummary",
     "NichesListResponse",
+<<<<<<< HEAD
     "ProgressEvent",
     "ProgressEventType",
     "RejectedChallengeRecord",
@@ -130,7 +158,15 @@ __all__ = [
     "SensitivitySummary",
     "SkepticObjectionInput",
     "SpendSnapshot",
+=======
+    "ProposedIdea",
+    "SensitivitySummary",
+    "SkepticObjectionInput",
+    "SkepticObjectionItem",
+    "SkepticOutput",
+>>>>>>> origin/main
     "StabilityLabel",
+    "StoppedReason",
     "StudentProfile",
     "ThresholdSnapshot",
     "TraceRecord",
