@@ -6,6 +6,7 @@ testpaths = [
   "rubrics/tests",
   "eval/tests",
   "services/validators/tests",
+  "services/critic/tests",
 ]
 
 [tool.ruff]
@@ -22,4 +23,11 @@ warn_unused_configs = true
 plugins = ["pydantic.mypy"]
 mypy_path = "."
 explicit_package_bases = true
-packages = ["shared", "services.verdict.src", "rubrics", "eval", "services.validators.src"]
+packages = [
+  "shared",
+  "services.verdict.src",
+  "rubrics",
+  "eval",
+  "services.validators.src",
+  "services.critic.src",
+]

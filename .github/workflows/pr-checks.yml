@@ -17,7 +17,7 @@ jobs:
       - name: Lint and type check
         run: |
           ruff check .
-          mypy shared services/verdict/src rubrics eval services/validators/src
+          mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src
       - name: Verify exported JSON schemas are up to date
         run: |
           python -m shared.schemas.export
@@ -43,5 +43,13 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "validators:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build critic service image from repo root
+        run: docker build -f services/critic/Dockerfile -t critic:${{ github.sha }} .
+      - name: Scan critic image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "critic:${{ github.sha }}"
           exit-code: "1"
           severity: "CRITICAL"
