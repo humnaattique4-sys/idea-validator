@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "BudgetConfig": {
+      "additionalProperties": false,
+      "description": "Per-run execution caps loaded from config/budgets.yaml (Guide Section 7).",
+      "properties": {
+        "max_cost_usd": {
+          "exclusiveMinimum": 0.0,
+          "title": "Max Cost Usd",
+          "type": "number"
+        },
+        "max_steps": {
+          "minimum": 1,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "max_tokens": {
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "max_pages": {
+          "minimum": 1,
+          "title": "Max Pages",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_cost_usd",
+        "max_steps",
+        "max_tokens",
+        "max_pages"
+      ],
+      "title": "BudgetConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Input payload for M12 POST /approval-check (U4 budget gate).",
+  "properties": {
+    "run_id": {
+      "default": "critic_budget",
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "current_cost_usd": {
+      "minimum": 0.0,
+      "title": "Current Cost Usd",
+      "type": "number"
+    },
+    "current_steps": {
+      "minimum": 0,
+      "title": "Current Steps",
+      "type": "integer"
+    },
+    "current_tokens": {
+      "minimum": 0,
+      "title": "Current Tokens",
+      "type": "integer"
+    },
+    "current_pages": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Current Pages",
+      "type": "integer"
+    },
+    "estimated_next_cost_usd": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Estimated Next Cost Usd",
+      "type": "number"
+    },
+    "estimated_next_steps": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Next Steps",
+      "type": "integer"
+    },
+    "estimated_next_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Next Tokens",
+      "type": "integer"
+    },
+    "estimated_next_pages": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Next Pages",
+      "type": "integer"
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BudgetConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "current_cost_usd",
+    "current_steps",
+    "current_tokens"
+  ],
+  "title": "ApprovalCheckRequest",
+  "type": "object"
+}

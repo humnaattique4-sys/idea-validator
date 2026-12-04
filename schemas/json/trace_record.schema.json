@@ -101,9 +101,26 @@
       "default": null,
       "title": "Model"
     },
+    "prompt_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Version"
+    },
     "cache_hit": {
       "default": false,
       "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "fallback": {
+      "default": false,
+      "title": "Fallback",
       "type": "boolean"
     },
     "error": {

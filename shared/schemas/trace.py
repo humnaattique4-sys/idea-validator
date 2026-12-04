@@ -26,6 +26,8 @@ class TraceRecord(BaseModel):
     latency_ms: float = Field(default=0.0, ge=0.0)
     retries: int = Field(default=0, ge=0)
     model: str | None = None
+    prompt_version: str | None = None
     cache_hit: bool = False
+    fallback: bool = False
     error: str | None = None
     ts: str = Field(min_length=1)

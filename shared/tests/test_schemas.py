@@ -9,13 +9,30 @@ import pytest
 from pydantic import ValidationError
 
 from shared.schemas import (
+    AbstainResult,
+    AnalyzeRequest,
+    ApprovalCheckRequest,
+    BudgetConfig,
+    ChallengeCheckRequest,
     ChallengeObjection,
+    ClaimCheckRequest,
+    ClaimInput,
     DimensionScore,
     EvidenceItem,
     GateInputs,
+    GenerateRequest,
     IdeaCard,
+    InputRailRequest,
+    NicheGap,
+    NicheStat,
+    ProposedIdea,
     StudentProfile,
     TraceRecord,
+    TrendGrowthRequest,
+    TrendGrowthResponse,
+    U8ChallengeRequest,
+    ValidateScoresRequest,
+    ValidateScoresResponse,
     Verdict,
     VerdictRequest,
     WhatIfRequest,
@@ -240,3 +257,179 @@ def test_export_json_schemas_writes_valid_json(tmp_path: Path) -> None:
     for file_path in files:
         parsed = json.loads(file_path.read_text(encoding="utf-8"))
         assert "properties" in parsed
+
+
+def test_trace_fallback_and_validator_schemas() -> None:
+    trace = TraceRecord(
+        run_id="run_1",
+        step_id=1,
+        agent="demand_pain_scorer",
+        kind="llm_call",
+        fallback=True,
+        prompt_version="ideator@v1",
+        ts="2026-12-04T00:00:00Z",
+    )
+    assert trace.fallback is True
+    assert trace.prompt_version == "ideator@v1"
+
+    req = ValidateScoresRequest.model_validate(
+        {
+            "idea": {
+                "id": "card_8f21",
+                "name": "ExampleApp",
+                "summary": "One line",
+                "problem": "Slow export",
+                "customer": "Founders",
+                "niche_tags": ["devtools"],
+                "stage": "launched",
+                "source": "hackernews",
+                "url": "https://news.ycombinator.com/item?id=1",
+                "published_at": "2026-03-02",
+                "fetched_at": "2026-11-10",
+                "text": "Export is slow",
+            },
+            "profile": {
+                "user_id": "u_12",
+                "skills": ["python"],
+                "hours_per_week": 10,
+                "weeks_available": 12,
+                "team_size": 2,
+                "compute": "laptop",
+                "goal": "portfolio",
+                "interests": ["devtools"],
+            },
+            "run_id": "run_1",
+        }
+    )
+    assert req.run_id == "run_1"
+
+    scores = [DimensionScore.model_validate(s) for s in _sample_scores()[:-1]]
+    resp = ValidateScoresResponse(
+        run_id="run_1",
+        idea_id="card_8f21",
+        scores=scores,
+        abstains=[
+            AbstainResult(
+                dimension="learning",
+                reason="Missing evidence",
+                missing=["retrieved_evidence"],
+            )
+        ],
+    )
+    assert len(resp.scores) == 5
+    assert len(resp.abstains) == 1
+
+    # Score without evidence_ids cannot be emitted in ValidateScoresResponse.
+    bad_score = scores[0].model_copy(update={"evidence_ids": []})
+    with pytest.raises(ValidationError, match="must cite at least one evidence_id"):
+        ValidateScoresResponse(
+            run_id="run_1",
+            idea_id="card_8f21",
+            scores=[bad_score, *scores[1:]],
+            abstains=[
+                AbstainResult(
+                    dimension="learning",
+                    reason="Missing",
+                    missing=["retrieved_evidence"],
+                )
+            ],
+        )
+
+
+def test_critic_schemas_roundtrip() -> None:
+    claim_req = ClaimCheckRequest(
+        run_id="run_c1",
+        claims=[ClaimInput(claim="Export is slow", evidence_ids=["card_8f21#c2"])],
+    )
+    assert claim_req.claims[0].claim == "Export is slow"
+
+    chal_req = ChallengeCheckRequest.model_validate(
+        {
+            "run_id": "run_c2",
+            "objections": [
+                {
+                    "dimension": "competition",
+                    "claim": "Existing competitor exists",
+                    "evidence_ids": ["card_1#c0"],
+                }
+            ],
+        }
+    )
+    assert len(chal_req.objections) == 1
+
+    u8_req = U8ChallengeRequest(
+        claim=ClaimInput(claim="Export is slow", evidence_ids=["card_8f21#c2"])
+    )
+    assert u8_req.run_id == "critic_u8"
+
+    rail_req = InputRailRequest(text="")
+    assert rail_req.text == ""
+
+    budget_req = ApprovalCheckRequest(
+        current_cost_usd=0.25,
+        current_steps=10,
+        current_tokens=5000,
+        budget=BudgetConfig(max_cost_usd=1.0, max_steps=40, max_tokens=50000, max_pages=30),
+    )
+    assert budget_req.budget is not None
+    assert budget_req.budget.max_cost_usd == 1.0
+
+
+def test_analyst_schemas_and_constraints() -> None:
+    stat = NicheStat(niche_id="niche_1", month="2026-10", launches=1, mentions=3)
+    assert stat.mentions >= stat.launches
+
+    with pytest.raises(ValidationError, match="mentions"):
+        NicheStat(niche_id="niche_1", month="2026-10", launches=3, mentions=1)
+
+    with pytest.raises(ValidationError):
+        NicheGap(
+            gap_id="gap_1",
+            niche_id="niche_1",
+            niche_name="Devtools",
+            title="Gap",
+            demand_signal="High",
+            competitor_count=1,
+            card_ids=[],
+        )
+
+    with pytest.raises(ValidationError):
+        AnalyzeRequest(cards=None, use_m6=False)
+
+    with pytest.raises(ValidationError):
+        TrendGrowthRequest()
+
+    unmatched = TrendGrowthResponse(
+        run_id="r1", matched=False, trend_growth=None, reason="No niche matched"
+    )
+    assert unmatched.trend_growth is None
+
+
+def test_ideation_schemas_require_citations() -> None:
+    with pytest.raises(ValidationError):
+        ProposedIdea(
+            idea_id="i1",
+            name="TestIdea",
+            summary="Summary",
+            problem="Problem",
+            customer="Students",
+            estimated_hours=40.0,
+            evidence_ids=[],
+        )
+
+    gen_req = GenerateRequest(
+        profile=StudentProfile.model_validate(
+            {
+                "user_id": "u_12",
+                "skills": ["python"],
+                "hours_per_week": 10,
+                "weeks_available": 12,
+                "team_size": 2,
+                "compute": "laptop",
+                "goal": "portfolio",
+                "interests": ["devtools"],
+            }
+        ),
+        niche="devtools",
+    )
+    assert gen_req.niche == "devtools"

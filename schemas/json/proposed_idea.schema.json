@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "description": "Surviving idea returned by M8 POST /generate (always cites evidence_ids).",
+  "properties": {
+    "idea_id": {
+      "minLength": 1,
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "summary": {
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "problem": {
+      "minLength": 1,
+      "title": "Problem",
+      "type": "string"
+    },
+    "customer": {
+      "minLength": 1,
+      "title": "Customer",
+      "type": "string"
+    },
+    "features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "niche_tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Niche Tags",
+      "type": "array"
+    },
+    "estimated_hours": {
+      "minimum": 0.0,
+      "title": "Estimated Hours",
+      "type": "number"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "complaints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Complaints",
+      "type": "array"
+    },
+    "missing_features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Features",
+      "type": "array"
+    },
+    "caveats": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Caveats",
+      "type": "array"
+    }
+  },
+  "required": [
+    "idea_id",
+    "name",
+    "summary",
+    "problem",
+    "customer",
+    "estimated_hours",
+    "evidence_ids"
+  ],
+  "title": "ProposedIdea",
+  "type": "object"
+}

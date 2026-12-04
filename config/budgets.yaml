@@ -1,0 +1,7 @@
+# Per-run execution budget caps (maps to Kubernetes ConfigMap: budgets-config)
+# Shared by M12 Critic & Guardrails approval gate and M3 Orchestrator (Guide Section 7).
+
+max_cost_usd: 0.50
+max_steps: 40
+max_tokens: 40000
+max_pages: 30

@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "description": "Named niche cluster summary matching Guide Figure 1 (`niches`).",
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "size": {
+      "minimum": 1,
+      "title": "Size",
+      "type": "integer"
+    },
+    "trend_slope": {
+      "title": "Trend Slope",
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "rising",
+        "flat",
+        "saturated"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "niche_tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Niche Tags",
+      "type": "array"
+    },
+    "card_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Card Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "size",
+    "trend_slope",
+    "status",
+    "card_ids"
+  ],
+  "title": "NicheSummary",
+  "type": "object"
+}

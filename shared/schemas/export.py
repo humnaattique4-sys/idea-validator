@@ -7,9 +7,46 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from shared.schemas.analyst import (
+    AnalyzeRequest,
+    AnalyzeResponse,
+    GapsListResponse,
+    NicheGap,
+    NichesListResponse,
+    NicheStat,
+    NicheSummary,
+    TrendGrowthRequest,
+    TrendGrowthResponse,
+)
 from shared.schemas.cards import EvidenceItem, IdeaCard, StudentProfile
+from shared.schemas.critic import (
+    ApprovalCheckRequest,
+    ApprovalCheckResponse,
+    BudgetConfig,
+    ChallengeCheckRequest,
+    ChallengeCheckResponse,
+    ClaimCheckRequest,
+    ClaimCheckResponse,
+    InputRailRequest,
+    InputRailResponse,
+    U8ChallengeRequest,
+    U8ChallengeResponse,
+)
+from shared.schemas.ideation import (
+    GapAnalystOutput,
+    GenerateRequest,
+    GenerateResponse,
+    IdeatorOutput,
+    ProposedIdea,
+    SkepticOutput,
+)
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
+from shared.schemas.validators import (
+    AbstainResult,
+    ValidateScoresRequest,
+    ValidateScoresResponse,
+)
 from shared.schemas.verdict import (
     ChallengeObjection,
     GateInputs,
@@ -29,6 +66,35 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "whatif_request": WhatIfRequest,
     "verdict": Verdict,
     "trace_record": TraceRecord,
+    "abstain_result": AbstainResult,
+    "validate_scores_request": ValidateScoresRequest,
+    "validate_scores_response": ValidateScoresResponse,
+    "budget_config": BudgetConfig,
+    "claim_check_request": ClaimCheckRequest,
+    "claim_check_response": ClaimCheckResponse,
+    "challenge_check_request": ChallengeCheckRequest,
+    "challenge_check_response": ChallengeCheckResponse,
+    "u8_challenge_request": U8ChallengeRequest,
+    "u8_challenge_response": U8ChallengeResponse,
+    "input_rail_request": InputRailRequest,
+    "input_rail_response": InputRailResponse,
+    "approval_check_request": ApprovalCheckRequest,
+    "approval_check_response": ApprovalCheckResponse,
+    "niche_summary": NicheSummary,
+    "niche_stat": NicheStat,
+    "niche_gap": NicheGap,
+    "analyze_request": AnalyzeRequest,
+    "analyze_response": AnalyzeResponse,
+    "niches_list_response": NichesListResponse,
+    "gaps_list_response": GapsListResponse,
+    "trend_growth_request": TrendGrowthRequest,
+    "trend_growth_response": TrendGrowthResponse,
+    "ideator_output": IdeatorOutput,
+    "gap_analyst_output": GapAnalystOutput,
+    "skeptic_output": SkepticOutput,
+    "proposed_idea": ProposedIdea,
+    "generate_request": GenerateRequest,
+    "generate_response": GenerateResponse,
 }
 
 
