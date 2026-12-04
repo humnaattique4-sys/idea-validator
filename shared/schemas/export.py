@@ -8,6 +8,19 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from shared.schemas.cards import EvidenceItem, IdeaCard, StudentProfile
+from shared.schemas.critic import (
+    ApprovalCheckRequest,
+    ApprovalCheckResponse,
+    BudgetConfig,
+    ChallengeCheckRequest,
+    ChallengeCheckResponse,
+    ClaimCheckRequest,
+    ClaimCheckResponse,
+    InputRailRequest,
+    InputRailResponse,
+    U8ChallengeRequest,
+    U8ChallengeResponse,
+)
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
 from shared.schemas.validators import (
@@ -37,6 +50,17 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "abstain_result": AbstainResult,
     "validate_scores_request": ValidateScoresRequest,
     "validate_scores_response": ValidateScoresResponse,
+    "budget_config": BudgetConfig,
+    "claim_check_request": ClaimCheckRequest,
+    "claim_check_response": ClaimCheckResponse,
+    "challenge_check_request": ChallengeCheckRequest,
+    "challenge_check_response": ChallengeCheckResponse,
+    "u8_challenge_request": U8ChallengeRequest,
+    "u8_challenge_response": U8ChallengeResponse,
+    "input_rail_request": InputRailRequest,
+    "input_rail_response": InputRailResponse,
+    "approval_check_request": ApprovalCheckRequest,
+    "approval_check_response": ApprovalCheckResponse,
 }
 
 

@@ -10,13 +10,20 @@ from pydantic import ValidationError
 
 from shared.schemas import (
     AbstainResult,
+    ApprovalCheckRequest,
+    BudgetConfig,
+    ChallengeCheckRequest,
     ChallengeObjection,
+    ClaimCheckRequest,
+    ClaimInput,
     DimensionScore,
     EvidenceItem,
     GateInputs,
     IdeaCard,
+    InputRailRequest,
     StudentProfile,
     TraceRecord,
+    U8ChallengeRequest,
     ValidateScoresRequest,
     ValidateScoresResponse,
     Verdict,
@@ -318,3 +325,42 @@ def test_trace_fallback_and_validator_schemas() -> None:
                 )
             ],
         )
+
+
+def test_critic_schemas_roundtrip() -> None:
+    claim_req = ClaimCheckRequest(
+        run_id="run_c1",
+        claims=[ClaimInput(claim="Export is slow", evidence_ids=["card_8f21#c2"])],
+    )
+    assert claim_req.claims[0].claim == "Export is slow"
+
+    chal_req = ChallengeCheckRequest.model_validate(
+        {
+            "run_id": "run_c2",
+            "objections": [
+                {
+                    "dimension": "competition",
+                    "claim": "Existing competitor exists",
+                    "evidence_ids": ["card_1#c0"],
+                }
+            ],
+        }
+    )
+    assert len(chal_req.objections) == 1
+
+    u8_req = U8ChallengeRequest(
+        claim=ClaimInput(claim="Export is slow", evidence_ids=["card_8f21#c2"])
+    )
+    assert u8_req.run_id == "critic_u8"
+
+    rail_req = InputRailRequest(text="")
+    assert rail_req.text == ""
+
+    budget_req = ApprovalCheckRequest(
+        current_cost_usd=0.25,
+        current_steps=10,
+        current_tokens=5000,
+        budget=BudgetConfig(max_cost_usd=1.0, max_steps=40, max_tokens=50000, max_pages=30),
+    )
+    assert budget_req.budget is not None
+    assert budget_req.budget.max_cost_usd == 1.0

@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "Per-run execution caps loaded from config/budgets.yaml (Guide Section 7).",
+  "properties": {
+    "max_cost_usd": {
+      "exclusiveMinimum": 0.0,
+      "title": "Max Cost Usd",
+      "type": "number"
+    },
+    "max_steps": {
+      "minimum": 1,
+      "title": "Max Steps",
+      "type": "integer"
+    },
+    "max_tokens": {
+      "minimum": 1,
+      "title": "Max Tokens",
+      "type": "integer"
+    },
+    "max_pages": {
+      "minimum": 1,
+      "title": "Max Pages",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "max_cost_usd",
+    "max_steps",
+    "max_tokens",
+    "max_pages"
+  ],
+  "title": "BudgetConfig",
+  "type": "object"
+}
