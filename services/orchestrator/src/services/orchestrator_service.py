@@ -100,7 +100,6 @@ class ValidateOrchestrator:
         self,
         *,
         config: OrchestratorConfig,
-        budget: BudgetConfig,
         runs: RunRepository,
         metrics: MetricsRepository,
         m6: M6Client,
@@ -109,6 +108,7 @@ class ValidateOrchestrator:
         m11: M11Client,
         m12: M12Client,
         m13: M13Client,
+        budget: BudgetConfig | None = None,
     ) -> None:
         self._config = config
         self._budget = budget
@@ -565,7 +565,7 @@ class ValidateOrchestrator:
             )
 
             # Enforce budget approval gate before every costly step.
-            if step in _COSTLY_STEPS:
+            if self._is_costly_step(ctx, step):
                 paused = await self._check_budget_gate(ctx, step)
                 if paused:
                     self._runs.save(ctx)
@@ -616,8 +616,23 @@ class ValidateOrchestrator:
                 )
             step = next_step
 
+        self._emit_event(
+            ctx,
+            event_type="done",
+            step=ValidateStep.CARD,
+            message="Validate workflow completed",
+        )
         self._runs.save(ctx)
+        self._runs.close_subscribers(ctx.snapshot.run_id)
         return ctx.snapshot.model_copy(deep=True)
+
+    @staticmethod
+    def _is_costly_step(ctx: MutableRunContext, step: ValidateStep) -> bool:
+        if step not in _COSTLY_STEPS:
+            return False
+        if step == ValidateStep.CHALLENGE and not ctx.request.initial_challenges:
+            return False
+        return True
 
     @staticmethod
     def _advance_step(step: ValidateStep) -> ValidateStep | None:
@@ -721,11 +736,14 @@ class ValidateOrchestrator:
             try:
                 result = await asyncio.wait_for(handler(), timeout=policy.timeout_s)
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                incurs_challenge_cost = (
+                    step != ValidateStep.CHALLENGE or bool(ctx.request.initial_challenges)
+                )
                 self._record_step_spend(
                     ctx,
-                    policy.estimated_cost_usd,
-                    policy.estimated_steps,
-                    policy.estimated_tokens,
+                    policy.estimated_cost_usd if incurs_challenge_cost else 0.0,
+                    policy.estimated_steps if incurs_challenge_cost else 1,
+                    policy.estimated_tokens if incurs_challenge_cost else 0,
                     0,
                 )
                 self._emit_event(
@@ -1122,13 +1140,6 @@ class ValidateOrchestrator:
             message=f"Verdict ready: {verdict.verdict} (score={verdict.score})",
             data={"version": verdict.version, "verdict": verdict.verdict},
         )
-        self._emit_event(
-            ctx,
-            event_type="done",
-            step=ValidateStep.CARD,
-            message="Validate workflow completed",
-        )
-        self._runs.close_subscribers(ctx.snapshot.run_id)
         return True
 
     async def _finalize_insufficient_evidence(

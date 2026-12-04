@@ -131,7 +131,6 @@ def get_validate_orchestrator(
 ) -> ValidateOrchestrator:
     return ValidateOrchestrator(
         config=repo.get_config(),
-        budget=repo.get_budget_config(),
         runs=runs,
         metrics=metrics,
         m6=m6,
