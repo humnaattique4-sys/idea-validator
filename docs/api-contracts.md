@@ -11,26 +11,24 @@ All backend services listen on **port `8000`** and expose:
 - `GET /ready` -> `200 {"status": "ready", ...}` (or `503` when dependencies/config are not ready)
 - `GET /metrics` -> Prometheus text (`text/plain; version=0.0.4; charset=utf-8`) or JSON
 
-| Module | Service Name (K8s DNS) | Port | Canonical Env Var | Member 1 Alias (in `.env.example`) |
-| --- | --- | --- | --- | --- |
-| M1 UI | `ui` | `80` / `8080` | `GATEWAY_URL` (runtime `config.js`) | — |
-| M1 API Gateway | `gateway` | `8000` | `GATEWAY_URL` | — |
-| M2 Profile, Session & Cache | `profile` | `8000` | `PROFILE_URL` | — |
-| M3 Orchestrator | `orchestrator` | `8000` | `ORCHESTRATOR_URL` | — |
-| M4 Scout Agents | `scouts` | `8000` / CronJob | `SCOUTS_URL` | — |
-| M5 Tool Layer | `tools` | `8000` | `TOOLS_URL` | — |
-| M6 Knowledge Base | `kb` | `8000` | `KB_URL` | `M6_URL` |
-| M7 Niche & Trend Analyst | `analyst` | `8000` | `ANALYST_URL` | `M7_URL` |
-| M8 Idea Generator | `ideation` | `8000` | `IDEATION_URL` | — |
-| M9 Validation Agents | `validators` | `8000` | `VALIDATORS_URL` | — |
-| M10 Scoring Model | `scorer` | `8000` | `SCORER_URL` | `M10_URL` |
-| M11 Verdict Engine | `verdict` | `8000` | `VERDICT_URL` | — |
-| M12 Critic & Guardrails | `critic` | `8000` | `CRITIC_URL` | `M12_URL` |
-| M13 AgenticOps | `agentops` | `8000` | `AGENTOPS_URL` | `M13_URL` |
-| Postgres 16 + pgvector | `postgres` | `5432` | `DATABASE_URL` | — |
-| Redis 7 | `redis` | `6379` | `REDIS_URL` | — |
-
-> **Action item:** Standardize whether `KB_URL`/`AGENTOPS_URL` or `M6_URL`/`M13_URL` is primary (or support both in ConfigMaps) before Phase 2.
+| Module | Service Name (K8s DNS) | Port | Canonical Env Var |
+| --- | --- | --- | --- |
+| M1 UI | `ui` | `80` / `8080` | `M1_URL` (gateway URL via runtime `config.js`) |
+| M1 API Gateway | `gateway` | `8000` | `M1_URL` |
+| M2 Profile, Session & Cache | `profile` | `8000` | `M2_URL` |
+| M3 Orchestrator | `orchestrator` | `8000` | `M3_URL` |
+| M4 Scout Agents | `scouts` | `8000` / CronJob | `M4_URL` |
+| M5 Tool Layer | `tools` | `8000` | `M5_URL` |
+| M6 Knowledge Base | `kb` | `8000` | `M6_URL` |
+| M7 Niche & Trend Analyst | `analyst` | `8000` | `M7_URL` |
+| M8 Idea Generator | `ideation` | `8000` | `M8_URL` |
+| M9 Validation Agents | `validators` | `8000` | `M9_URL` |
+| M10 Scoring Model | `scorer` | `8000` | `M10_URL` |
+| M11 Verdict Engine | `verdict` | `8000` | `M11_URL` |
+| M12 Critic & Guardrails | `critic` | `8000` | `M12_URL` |
+| M13 AgenticOps | `agentops` | `8000` | `M13_URL` |
+| Postgres 16 + pgvector | `postgres` | `5432` | `DATABASE_URL` |
+| Redis 7 | `redis` | `6379` | `REDIS_URL` |
 
 ---
 
@@ -289,7 +287,9 @@ Response (`200`):
 }
 ```
 
-### M6 Knowledge Base (`POST /search`)
+### M6 Knowledge Base (`POST /search`, `GET /cards`)
+
+#### `POST /search` (EvidenceItem-only)
 Request:
 ```json
 {
@@ -314,6 +314,37 @@ Response (`200`):
   "total": 1,
   "cache_hit": false,
   "latency_ms": 18.4
+}
+```
+
+#### `GET /cards` (IdeaCard list with filters & paging)
+Query parameters: `source` (optional), `niche` (optional), `date_from` (optional), `date_to` (optional), `limit` (default `50`, 1–500), `offset` (default `0`).
+
+Example: `GET /cards?source=hackernews&niche=devtools&limit=50&offset=0`
+
+Response (`200`):
+```json
+{
+  "cards": [
+    {
+      "id": "card_8f21",
+      "name": "ExampleApp",
+      "summary": "One line on what it does",
+      "problem": "Export is slow on large tables",
+      "customer": "Data analysts",
+      "niche_tags": ["devtools"],
+      "stage": "launched",
+      "funding_usd": 1500000,
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=1",
+      "published_at": "2026-03-02",
+      "fetched_at": "2026-11-10",
+      "text": "Cleaned text used for embeddings"
+    }
+  ],
+  "total": 1,
+  "limit": 50,
+  "offset": 0
 }
 ```
 
