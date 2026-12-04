@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from shared.schemas import (
     AbstainResult,
+    AnalyzeRequest,
     ApprovalCheckRequest,
     BudgetConfig,
     ChallengeCheckRequest,
@@ -21,8 +22,12 @@ from shared.schemas import (
     GateInputs,
     IdeaCard,
     InputRailRequest,
+    NicheGap,
+    NicheStat,
     StudentProfile,
     TraceRecord,
+    TrendGrowthRequest,
+    TrendGrowthResponse,
     U8ChallengeRequest,
     ValidateScoresRequest,
     ValidateScoresResponse,
@@ -364,3 +369,33 @@ def test_critic_schemas_roundtrip() -> None:
     )
     assert budget_req.budget is not None
     assert budget_req.budget.max_cost_usd == 1.0
+
+
+def test_analyst_schemas_and_constraints() -> None:
+    stat = NicheStat(niche_id="niche_1", month="2026-10", launches=1, mentions=3)
+    assert stat.mentions >= stat.launches
+
+    with pytest.raises(ValidationError, match="mentions"):
+        NicheStat(niche_id="niche_1", month="2026-10", launches=3, mentions=1)
+
+    with pytest.raises(ValidationError):
+        NicheGap(
+            gap_id="gap_1",
+            niche_id="niche_1",
+            niche_name="Devtools",
+            title="Gap",
+            demand_signal="High",
+            competitor_count=1,
+            card_ids=[],
+        )
+
+    with pytest.raises(ValidationError):
+        AnalyzeRequest(cards=None, use_m6=False)
+
+    with pytest.raises(ValidationError):
+        TrendGrowthRequest()
+
+    unmatched = TrendGrowthResponse(
+        run_id="r1", matched=False, trend_growth=None, reason="No niche matched"
+    )
+    assert unmatched.trend_growth is None

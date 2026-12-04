@@ -7,6 +7,17 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from shared.schemas.analyst import (
+    AnalyzeRequest,
+    AnalyzeResponse,
+    GapsListResponse,
+    NicheGap,
+    NichesListResponse,
+    NicheStat,
+    NicheSummary,
+    TrendGrowthRequest,
+    TrendGrowthResponse,
+)
 from shared.schemas.cards import EvidenceItem, IdeaCard, StudentProfile
 from shared.schemas.critic import (
     ApprovalCheckRequest,
@@ -61,6 +72,15 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "input_rail_response": InputRailResponse,
     "approval_check_request": ApprovalCheckRequest,
     "approval_check_response": ApprovalCheckResponse,
+    "niche_summary": NicheSummary,
+    "niche_stat": NicheStat,
+    "niche_gap": NicheGap,
+    "analyze_request": AnalyzeRequest,
+    "analyze_response": AnalyzeResponse,
+    "niches_list_response": NichesListResponse,
+    "gaps_list_response": GapsListResponse,
+    "trend_growth_request": TrendGrowthRequest,
+    "trend_growth_response": TrendGrowthResponse,
 }
 
 

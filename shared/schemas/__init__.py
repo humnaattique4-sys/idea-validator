@@ -1,5 +1,17 @@
 """Canonical shared Pydantic schemas for Idea Validator (Guide Section 2)."""
 
+from shared.schemas.analyst import (
+    AnalyzeRequest,
+    AnalyzeResponse,
+    GapsListResponse,
+    NicheGap,
+    NichesListResponse,
+    NicheStat,
+    NicheStatus,
+    NicheSummary,
+    TrendGrowthRequest,
+    TrendGrowthResponse,
+)
 from shared.schemas.cards import EvidenceItem, IdeaCard, StudentProfile
 from shared.schemas.critic import (
     ApprovalCheckRequest,
@@ -49,6 +61,8 @@ from shared.schemas.verdict import (
 __all__ = [
     "ALL_DIMENSIONS",
     "AbstainResult",
+    "AnalyzeRequest",
+    "AnalyzeResponse",
     "ApprovalCheckRequest",
     "ApprovalCheckResponse",
     "BudgetConfig",
@@ -63,18 +77,26 @@ __all__ = [
     "DimensionScore",
     "EvidenceItem",
     "FIRST_FIVE_DIMENSIONS",
+    "GapsListResponse",
     "GateDecision",
     "GateInputs",
     "GateResults",
     "IdeaCard",
     "InputRailRequest",
     "InputRailResponse",
+    "NicheGap",
+    "NicheStat",
+    "NicheStatus",
+    "NicheSummary",
+    "NichesListResponse",
     "SensitivitySummary",
     "SkepticObjectionInput",
     "StabilityLabel",
     "StudentProfile",
     "ThresholdSnapshot",
     "TraceRecord",
+    "TrendGrowthRequest",
+    "TrendGrowthResponse",
     "U8ChallengeRequest",
     "U8ChallengeResponse",
     "ValidateScoresRequest",
