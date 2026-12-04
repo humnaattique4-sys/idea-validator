@@ -13,3 +13,5 @@ services/*/tests/
 shared/tests/
 rubrics/tests/
 eval/tests/
+prompts/tests/
+idea-validator.zip
