@@ -264,9 +264,11 @@ def test_trace_fallback_and_validator_schemas() -> None:
         agent="demand_pain_scorer",
         kind="llm_call",
         fallback=True,
+        prompt_version="ideator@v1",
         ts="2026-12-04T00:00:00Z",
     )
     assert trace.fallback is True
+    assert trace.prompt_version == "ideator@v1"
 
     req = ValidateScoresRequest.model_validate(
         {
