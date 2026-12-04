@@ -53,9 +53,9 @@ pytest -q
 
 ## Rubrics & Hand-Labelled Tuning (`rubrics/`, `eval/`)
 
-Before running M11 threshold tuning (`python -m eval.tune`), **Member 1 must write the real evaluation labels themselves, independently from Member 2** (then resolve disagreements together and record `labelled_by` and `notes`, per `docs/spec/Project_Guide.pdf` Section 10). Replace the 5 `PLACEHOLDER` rows in `eval/labelled/labelled_set.json` (switching `"status"` to `"LABELLED"`). Never use ideas from `eval/labelled/` in M10t fine-tuning training data.
+Before running M11 threshold tuning (`python -m eval.tune`), **Member 1 must write the real evaluation labels themselves, independently from Member 2** (then resolve disagreements together and record `labelled_by` and `notes`, per `docs/spec/Project_Guide.pdf` Section 10). `eval/labelled/labelled_set.json` ships with 24 fictional `DRAFT_FOR_REVIEW` rows (`labelled_by: "UNREVIEWED"`, `expected_verdict: null`: 6 likely `GO`, 6 likely `NO-GO`, 6 borderline, 6 thin-evidence) ready for human review—set `expected_verdict`, `labelled_by`, and switch `"status"` to `"LABELLED"`. Never use ideas from `eval/labelled/` in M10t fine-tuning training data.
 
-`eval/tune.py` skips any `PLACEHOLDER` rows, prints a confusion matrix plus the separate count of `Engine GO when Human NO-GO`, and treats `config/verdict.yaml` as **strictly read-only** (`--t-go`, `--t-no`, `--floor` apply in memory only for experiments).
+`eval/tune.py` skips both `PLACEHOLDER` and `DRAFT_FOR_REVIEW` rows (reporting them clearly), prints a confusion matrix plus the separate count of `Engine GO when Human NO-GO`, and treats `config/verdict.yaml` as **strictly read-only** (`--t-go`, `--t-no`, `--floor` apply in memory only for experiments).
 
 Run M11, M9, M12, M7, or M8 locally:
 
