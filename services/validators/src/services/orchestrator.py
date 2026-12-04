@@ -18,6 +18,7 @@ from services.validators.src.services.scorers import (
     DemandPainScorer,
     FeasibilityScorer,
     RiskScorer,
+    ScorerContext,
     ScorerOutcome,
     StepIdCounter,
 )
@@ -83,11 +84,19 @@ class ValidationOrchestrator:
             for cls in scorer_classes
         ]
 
+        context = ScorerContext(
+            trend_growth=request.trend_growth,
+            trend_matched=request.trend_matched,
+            trend_niche=request.trend_niche,
+            trend_status=request.trend_status,
+        )
         semaphore = asyncio.Semaphore(self._config.execution.max_concurrency)
 
         async def _guarded(scorer: BaseScorer) -> ScorerOutcome:
             async with semaphore:
-                return await scorer.run(request.idea, request.profile, request.run_id)
+                return await scorer.run(
+                    request.idea, request.profile, request.run_id, context=context
+                )
 
         if self._config.execution.parallel_scorers:
             outcomes = list(await asyncio.gather(*(_guarded(s) for s in scorers)))

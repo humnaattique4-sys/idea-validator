@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from shared.schemas.analyst import NicheStatus
 from shared.schemas.cards import IdeaCard, StudentProfile
 from shared.schemas.scoring import ALL_DIMENSIONS, DimensionName, DimensionScore
 
@@ -26,6 +27,10 @@ class ValidateScoresRequest(BaseModel):
     idea: IdeaCard
     profile: StudentProfile
     run_id: str = Field(min_length=1)
+    trend_growth: float | None = None
+    trend_matched: bool | None = None
+    trend_niche: str | None = None
+    trend_status: NicheStatus | None = None
 
 
 class ValidateScoresResponse(BaseModel):

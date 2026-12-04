@@ -488,3 +488,67 @@ def test_config_reads_urls_from_env_vars_and_contains_no_localhost(
     assert cfg.m10_url == "http://custom-scorer:9002"
     assert cfg.hosted_model_url == "https://api.example.invalid/v1"
     assert cfg.m13_url == "http://custom-agentops:9003"
+
+
+def test_m7_trend_growth_overrides_heuristic_and_none_stays_unknown() -> None:
+    single_item = [default_fixture_evidence()[0]]
+    single_feats = compute_demand_pain_features(single_item)
+    assert single_feats["trend_growth"] is None
+
+    captured_prompts: list[str] = []
+
+    def handler(
+        rubric: RubricSpec,
+        idea: IdeaCard,
+        evidence: list[EvidenceItem],
+        features: dict[str, Any],
+        prompt_context: str | None,
+    ) -> dict[str, Any]:
+        del idea, features
+        if rubric.dimension == DimensionName.DEMAND_PAIN and prompt_context is not None:
+            captured_prompts.append(prompt_context)
+        return {
+            "dimension": rubric.dimension.value,
+            "score": 3.5,
+            "confidence": 0.8,
+            "evidence_ids": [evidence[0].evidence_id],
+            "reason": "Grounded fixture score.",
+        }
+
+    # Case 1: M7 unmatched -> trend_growth stays None / 'unknown', overriding >=2 timestamps.
+    orch1, _, _, _, _ = _make_orchestrator(m10=MockM10Client(custom_handler=handler))
+    resp_none = asyncio.run(
+        orch1.validate_scores(
+            ValidateScoresRequest(
+                idea=_sample_idea(),
+                profile=_sample_profile(),
+                run_id="run_trend_none",
+                trend_growth=None,
+                trend_matched=False,
+            )
+        )
+    )
+    dp_none = next(s for s in resp_none.scores if s.dimension == DimensionName.DEMAND_PAIN)
+    assert dp_none.features["trend_growth"] is None
+    assert "trend_growth=unknown" in captured_prompts[-1]
+    assert "trend_growth=0.0" not in captured_prompts[-1]
+
+    # Case 2: M7 matched float overrides timestamp heuristic.
+    orch2, _, _, _, _ = _make_orchestrator(m10=MockM10Client(custom_handler=handler))
+    resp_val = asyncio.run(
+        orch2.validate_scores(
+            ValidateScoresRequest(
+                idea=_sample_idea(),
+                profile=_sample_profile(),
+                run_id="run_trend_val",
+                trend_growth=0.42,
+                trend_matched=True,
+                trend_niche="devtools",
+                trend_status="rising",
+            )
+        )
+    )
+    dp_val = next(s for s in resp_val.scores if s.dimension == DimensionName.DEMAND_PAIN)
+    assert dp_val.features["trend_growth"] == 0.42
+    assert "trend_growth=0.42" in captured_prompts[-1]
+    assert "niche=devtools" in captured_prompts[-1]

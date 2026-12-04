@@ -185,6 +185,59 @@
       "minLength": 1,
       "title": "Run Id",
       "type": "string"
+    },
+    "trend_growth": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Growth"
+    },
+    "trend_matched": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Matched"
+    },
+    "trend_niche": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Niche"
+    },
+    "trend_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "rising",
+            "flat",
+            "saturated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Status"
     }
   },
   "required": [
