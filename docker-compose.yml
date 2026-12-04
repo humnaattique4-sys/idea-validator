@@ -49,6 +49,33 @@ services:
       timeout: 5s
       retries: 5
 
+  agentops:
+    build:
+      context: .
+      dockerfile: services/agentops/Dockerfile
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://postgres:postgres@postgres:5432/idea_validator}
+      TRACES_DIR: /app/traces
+      MAX_COST_USD: ${MAX_COST_USD:-0.50}
+      MAX_STEPS: ${MAX_STEPS:-40}
+      MAX_TOKENS: ${MAX_TOKENS:-40000}
+      MAX_PAGES: ${MAX_PAGES:-30}
+    ports:
+      - "8013:8000"
+    volumes:
+      - tracesdata:/app/traces
+    depends_on:
+      postgres:
+        condition: service_healthy
+      profile:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   redisdata:
+  tracesdata:
