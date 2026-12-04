@@ -172,7 +172,12 @@ class AgentRunner:
         t0 = time.perf_counter()
         try:
             raw = await client.generate(prompt, payload, timeout_s=timeout_s)
-        except (IdeationClientTimeoutError, IdeationClientTransportError, TimeoutError, Exception) as exc:
+        except (
+            IdeationClientTimeoutError,
+            IdeationClientTransportError,
+            TimeoutError,
+            Exception,
+        ) as exc:
             latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
             return None, f"{type(exc).__name__}: {exc}", latency_ms, ""
 

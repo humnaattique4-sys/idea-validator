@@ -21,8 +21,8 @@ from shared.schemas import (
     EvidenceItem,
     GapsListResponse,
     IdeaCard,
-    NichesListResponse,
     NicheGap,
+    NichesListResponse,
     NicheSummary,
     TraceRecord,
 )

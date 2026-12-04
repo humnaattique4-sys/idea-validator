@@ -116,13 +116,11 @@ def get_ideation_service(
     fallback_model: Annotated[FallbackModelClient | None, Depends(get_fallback_model_client)],
 ) -> IdeationService:
     cfg = repo.get_config()
-    budget = repo.get_budget_config()
     prompts = IdeationService.load_prompts_for_config(
         cfg, PromptLoader(prompts_dir=repo.prompts_dir)
     )
     return IdeationService(
         config=cfg,
-        budget=budget,
         prompts=prompts,
         metrics=metrics,
         m6=m6,

@@ -54,7 +54,6 @@ class IdeationService:
         self,
         *,
         config: IdeationConfig,
-        budget: BudgetConfig,
         prompts: dict[PromptAgentName, PromptSpec],
         metrics: MetricsRepository,
         m6: M6Client,
@@ -63,6 +62,7 @@ class IdeationService:
         m13: M13Client,
         primary_model: IdeationModelClient,
         fallback_model: FallbackModelClient | None = None,
+        budget: BudgetConfig | None = None,
     ) -> None:
         self._config = config
         self._budget = budget
@@ -492,7 +492,8 @@ class IdeationService:
                 name=raw_item.name,
                 reason=(
                     f"Rejected: duplicate of existing product '{dup.matched_product_name}' "
-                    f"(name_sim={dup.name_similarity:.2f}, feature_sim={dup.feature_similarity:.2f})"
+                    f"(name_sim={dup.name_similarity:.2f}, "
+                    f"feature_sim={dup.feature_similarity:.2f})"
                 ),
                 stage="duplicate_check",
                 evidence_ids=raw_ids,
