@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "description": "Student constraints and goal stored in M2 (Guide Section 2.1).",
+  "properties": {
+    "compute": {
+      "enum": [
+        "laptop",
+        "free_gpu",
+        "paid"
+      ],
+      "title": "Compute",
+      "type": "string"
+    },
+    "goal": {
+      "enum": [
+        "startup",
+        "portfolio",
+        "course_project"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "hours_per_week": {
+      "exclusiveMinimum": 0,
+      "maximum": 168,
+      "title": "Hours Per Week",
+      "type": "number"
+    },
+    "interests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Interests",
+      "type": "array"
+    },
+    "skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Skills",
+      "type": "array"
+    },
+    "team_size": {
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Team Size",
+      "type": "integer"
+    },
+    "user_id": {
+      "minLength": 1,
+      "title": "User Id",
+      "type": "string"
+    },
+    "weeks_available": {
+      "exclusiveMinimum": 0,
+      "maximum": 520,
+      "title": "Weeks Available",
+      "type": "number"
+    }
+  },
+  "required": [
+    "user_id",
+    "hours_per_week",
+    "weeks_available",
+    "team_size",
+    "compute",
+    "goal"
+  ],
+  "title": "StudentProfile",
+  "type": "object"
+}

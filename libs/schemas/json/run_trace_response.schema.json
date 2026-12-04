@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "TraceRecord": {
+      "additionalProperties": false,
+      "description": "Execution trace entry written to M13 for every agent, tool, or decision step.",
+      "properties": {
+        "agent": {
+          "minLength": 1,
+          "title": "Agent",
+          "type": "string"
+        },
+        "cache_hit": {
+          "default": false,
+          "title": "Cache Hit",
+          "type": "boolean"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "fallback": {
+          "default": false,
+          "title": "Fallback",
+          "type": "boolean"
+        },
+        "input": {
+          "default": null,
+          "title": "Input"
+        },
+        "kind": {
+          "enum": [
+            "tool_call",
+            "llm_call",
+            "decision"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "latency_ms": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "output": {
+          "default": null,
+          "title": "Output"
+        },
+        "parent_step": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Step"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "retries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "step_id": {
+          "minimum": 0,
+          "title": "Step Id",
+          "type": "integer"
+        },
+        "tokens_in": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tokens Out",
+          "type": "integer"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "ts": {
+          "minLength": 1,
+          "title": "Ts",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "step_id",
+        "agent",
+        "kind",
+        "ts"
+      ],
+      "title": "TraceRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full run trace returned by M13 GET /runs/{id}/trace.",
+  "properties": {
+    "records": {
+      "items": {
+        "$ref": "#/$defs/TraceRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "total_cost_usd": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Total Cost Usd",
+      "type": "number"
+    },
+    "total_latency_ms": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Total Latency Ms",
+      "type": "number"
+    },
+    "total_tokens_in": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total Tokens In",
+      "type": "integer"
+    },
+    "total_tokens_out": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total Tokens Out",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run_id"
+  ],
+  "title": "RunTraceResponse",
+  "type": "object"
+}
