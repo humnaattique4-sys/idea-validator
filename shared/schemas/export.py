@@ -32,6 +32,14 @@ from shared.schemas.critic import (
     U8ChallengeRequest,
     U8ChallengeResponse,
 )
+from shared.schemas.ideation import (
+    GapAnalystOutput,
+    GenerateRequest,
+    GenerateResponse,
+    IdeatorOutput,
+    ProposedIdea,
+    SkepticOutput,
+)
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
 from shared.schemas.validators import (
@@ -81,6 +89,12 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "gaps_list_response": GapsListResponse,
     "trend_growth_request": TrendGrowthRequest,
     "trend_growth_response": TrendGrowthResponse,
+    "ideator_output": IdeatorOutput,
+    "gap_analyst_output": GapAnalystOutput,
+    "skeptic_output": SkepticOutput,
+    "proposed_idea": ProposedIdea,
+    "generate_request": GenerateRequest,
+    "generate_response": GenerateResponse,
 }
 
 

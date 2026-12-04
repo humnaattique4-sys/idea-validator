@@ -20,10 +20,12 @@ from shared.schemas import (
     DimensionScore,
     EvidenceItem,
     GateInputs,
+    GenerateRequest,
     IdeaCard,
     InputRailRequest,
     NicheGap,
     NicheStat,
+    ProposedIdea,
     StudentProfile,
     TraceRecord,
     TrendGrowthRequest,
@@ -401,3 +403,33 @@ def test_analyst_schemas_and_constraints() -> None:
         run_id="r1", matched=False, trend_growth=None, reason="No niche matched"
     )
     assert unmatched.trend_growth is None
+
+
+def test_ideation_schemas_require_citations() -> None:
+    with pytest.raises(ValidationError):
+        ProposedIdea(
+            idea_id="i1",
+            name="TestIdea",
+            summary="Summary",
+            problem="Problem",
+            customer="Students",
+            estimated_hours=40.0,
+            evidence_ids=[],
+        )
+
+    gen_req = GenerateRequest(
+        profile=StudentProfile.model_validate(
+            {
+                "user_id": "u_12",
+                "skills": ["python"],
+                "hours_per_week": 10,
+                "weeks_available": 12,
+                "team_size": 2,
+                "compute": "laptop",
+                "goal": "portfolio",
+                "interests": ["devtools"],
+            }
+        ),
+        niche="devtools",
+    )
+    assert gen_req.niche == "devtools"
