@@ -75,6 +75,29 @@ services:
       timeout: 5s
       retries: 5
 
+  tools:
+    build:
+      context: .
+      dockerfile: services/tools/Dockerfile
+    environment:
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      M13_URL: http://agentops:8000
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-student@example.edu}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      PRODUCTHUNT_TOKEN: ${PRODUCTHUNT_TOKEN:-}
+    ports:
+      - "8005:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   redisdata:

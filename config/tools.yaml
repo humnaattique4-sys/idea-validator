@@ -1,0 +1,31 @@
+# M5 Tool Layer Configuration (maps to Kubernetes ConfigMap: tools-config)
+allowlist:
+  - hn.algolia.com
+  - hacker-news.firebaseio.com
+  - api.github.com
+  - api.producthunt.com
+
+rate_limits:
+  default:
+    rate_per_sec: 2.0
+    burst: 5
+  hn.algolia.com:
+    rate_per_sec: 5.0
+    burst: 10
+  hacker-news.firebaseio.com:
+    rate_per_sec: 5.0
+    burst: 10
+  api.github.com:
+    rate_per_sec: 0.45
+    burst: 3
+  api.producthunt.com:
+    rate_per_sec: 1.0
+    burst: 3
+
+cache:
+  response_ttl_seconds: 1800
+  robots_ttl_seconds: 86400
+
+retries:
+  max_retries: 3
+  base_delay_seconds: 0.5
