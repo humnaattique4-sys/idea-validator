@@ -263,10 +263,10 @@ class TfIdfCardClusterer:
             tag for tag, _ in sorted(tag_counts.items(), key=lambda kv: (-kv[1], kv[0]))
         ]
 
-        term_weights: Counter[str] = Counter()
+        term_weights: dict[str, float] = {}
         for vec in card_vectors:
             for term, weight in vec.items():
-                term_weights[term] += weight
+                term_weights[term] = term_weights.get(term, 0.0) + weight
 
         top_terms = [
             term

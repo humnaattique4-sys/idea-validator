@@ -20,7 +20,7 @@ def extract_month(card: IdeaCard) -> str:
 
 
 def is_launch_card(card: IdeaCard, launch_sources: set[str]) -> bool:
-    """Return True when card represents a real product launch (stage != unknown or launch source)."""
+    """Return True when card is a real launch (stage != unknown or launch source)."""
     stage = card.stage.strip().lower()
     source = card.source.strip().lower()
     return (stage != "" and stage != "unknown") or source in launch_sources
