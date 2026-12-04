@@ -1,0 +1,6 @@
+-r services/verdict/requirements.txt
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.6
+mypy==2.4.1
+types-PyYAML==6.0.12.20261122

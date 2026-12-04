@@ -1,0 +1,39 @@
+name: pr-checks
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements-dev.txt
+      - name: Lint and type check
+        run: |
+          ruff check .
+          mypy shared services/verdict/src
+      - name: Verify exported JSON schemas are up to date
+        run: |
+          python -m shared.schemas.export
+          git diff --exit-code schemas/json
+      - name: Run unit tests
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build verdict service image from repo root
+        run: docker build -f services/verdict/Dockerfile -t verdict:${{ github.sha }} .
+      - name: Scan image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "verdict:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
