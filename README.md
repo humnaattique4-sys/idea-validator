@@ -10,10 +10,12 @@ Multi-agent project idea discovery and deterministic validation system running o
 - `config/validators.yaml` — Kubernetes ConfigMap-ready timeouts, retry caps, parallelism, and client URL defaults for M9.
 - `config/critic.yaml`, `config/budgets.yaml` — Kubernetes ConfigMap-ready M12 critic/input-rail policies and per-run budget caps.
 - `config/analyst.yaml` — Kubernetes ConfigMap-ready M7 clustering, trend classification, and gap detection thresholds.
+- `config/orchestrator.yaml` — Kubernetes ConfigMap-ready M3 Validate workflow step policies, budget estimates, clarifying question caps, and service URLs.
 - `services/verdict/` — **M11 Verdict Engine** (pure deterministic Python + FastAPI, zero LLM calls).
 - `services/validators/` — **M9 Validation Agents** (4 parallel rubric-backed scorers with client interfaces/mocks, sanitizer, feature extractors, and M13 tracing).
 - `services/critic/` — **M12 Critic and Guardrails** (`POST /check`, `/challenge`, `/challenge-claim`, `/input-rail`, `/approval-check`, Prometheus `/metrics`, M13 tracing).
 - `services/analyst/` — **M7 Niche and Trend Analyst** (order-independent TF-IDF clustering, monthly `niche_stats`, `rising`/`flat`/`saturated` classification, gaps, `/trend-growth`).
+- `services/orchestrator/` — **M3 Orchestrator** (lean Validate state machine with U4/U5/U7/U8/U10 gates, SSE `/runs/{id}/events`, M13 tracing, and 501 Discover stub behind `DiscoverWorkflow`).
 - `rubrics/` — Versioned YAML rubrics for all six dimensions (`demand_pain`, `competition`, `differentiation`, `feasibility`, `risk`, `learning`) and `rubrics/loader.py`.
 - `eval/` — Hand-labelled evaluation dataset template (`eval/labelled/labelled_set.template.json`), placeholder evaluation set (`eval/labelled/labelled_set.json`), and read-only tuning script (`eval/tune.py`).
 - `.github/workflows/pr-checks.yml` — PR checks (lint, mypy, schema sync, pytest, repo-root Docker build + Trivy scan).
@@ -28,6 +30,7 @@ docker build -f services/verdict/Dockerfile -t verdict:local .
 docker build -f services/validators/Dockerfile -t validators:local .
 docker build -f services/critic/Dockerfile -t critic:local .
 docker build -f services/analyst/Dockerfile -t analyst:local .
+docker build -f services/orchestrator/Dockerfile -t orchestrator:local .
 ```
 
 ## Local Setup & Verification
@@ -42,7 +45,7 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 python -m shared.schemas.export
 ruff check .
-mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src
+mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src services/orchestrator/src
 pytest -q
 ```
 
@@ -52,16 +55,17 @@ Before running M11 threshold tuning (`python -m eval.tune`), **Member 1 must wri
 
 `eval/tune.py` skips any `PLACEHOLDER` rows, prints a confusion matrix plus the separate count of `Engine GO when Human NO-GO`, and treats `config/verdict.yaml` as **strictly read-only** (`--t-go`, `--t-no`, `--floor` apply in memory only for experiments).
 
-Run M11, M9, M12, or M7 locally:
+Run M11, M9, M12, M7, or M3 locally:
 
 ```bash
 uvicorn services.verdict.src.main:app --host 0.0.0.0 --port 8000
 uvicorn services.validators.src.main:app --host 0.0.0.0 --port 8001
 uvicorn services.critic.src.main:app --host 0.0.0.0 --port 8002
 uvicorn services.analyst.src.main:app --host 0.0.0.0 --port 8003
+uvicorn services.orchestrator.src.main:app --host 0.0.0.0 --port 8004
 ```
 
-Copy `.env.example` to `.env` for local overrides (`M6_URL`, `M10_URL`, `HOSTED_MODEL_URL`, `CRITIC_JUDGE_URL`, `M13_URL`, `VALIDATORS_USE_MOCKS`, `CRITIC_USE_MOCKS`, `ANALYST_USE_MOCKS`). Config paths default to `config/verdict.yaml`, `config/validators.yaml`, `config/critic.yaml`, `config/budgets.yaml`, and `config/analyst.yaml` and can be overridden via `*_CONFIG_PATH` or `CONFIG_DIR` (for Kubernetes ConfigMap mounts).
+Copy `.env.example` to `.env` for local overrides (`M6_URL`, `M7_URL`, `M9_URL`, `M10_URL`, `M11_URL`, `M12_URL`, `HOSTED_MODEL_URL`, `CRITIC_JUDGE_URL`, `M13_URL`, `VALIDATORS_USE_MOCKS`, `CRITIC_USE_MOCKS`, `ANALYST_USE_MOCKS`, `ORCHESTRATOR_USE_MOCKS`). Config paths default to `config/verdict.yaml`, `config/validators.yaml`, `config/critic.yaml`, `config/budgets.yaml`, `config/analyst.yaml`, and `config/orchestrator.yaml` and can be overridden via `*_CONFIG_PATH` or `CONFIG_DIR` (for Kubernetes ConfigMap mounts).
 
 ## Key M11 Rules Implemented
 
