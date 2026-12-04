@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from libs.schemas import (
     ApproveRequest,
     ApproveResponse,
+    CardsListResponse,
     DimensionName,
     DimensionScore,
     DiscoverRequest,
@@ -159,6 +160,21 @@ def test_api_models_roundtrip() -> None:
     sresp = SearchResponse(items=[ev], total=1, cache_hit=False, latency_ms=12.4)
     assert sresp.items[0].evidence_id == "card_8f21#c2"
     assert sr.top_k == 5
+
+    card = IdeaCard(
+        id="card_8f21",
+        name="ExampleApp",
+        summary="One line",
+        problem="Export is slow",
+        customer="Students",
+        source="hackernews",
+        url="https://news.ycombinator.com/item?id=1",
+        published_at="2026-03-02",
+        fetched_at="2026-11-10",
+        text="Cleaned text",
+    )
+    cards_resp = CardsListResponse(cards=[card], total=1, limit=50, offset=0)
+    assert cards_resp.cards[0].id == "card_8f21"
 
     tr = TraceRecord(
         run_id="run_90",
