@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .cards import EvidenceItem, StudentProfile
+from .cards import EvidenceItem, IdeaCard, StudentProfile
 from .trace import TraceRecord
 from .verdict import Verdict
 
@@ -57,7 +57,7 @@ class SearchRequest(BaseModel):
 
 
 class SearchResponse(BaseModel):
-    """Output payload for M6 POST /search."""
+    """Output payload for M6 POST /search (EvidenceItem-only)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -65,6 +65,17 @@ class SearchResponse(BaseModel):
     total: int = Field(ge=0)
     cache_hit: bool = False
     latency_ms: float = Field(default=0.0, ge=0.0)
+
+
+class CardsListResponse(BaseModel):
+    """Output payload for M6 GET /cards (IdeaCard list with paging)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    cards: list[IdeaCard] = Field(default_factory=list)
+    total: int = Field(ge=0)
+    limit: int = Field(default=50, ge=1, le=500)
+    offset: int = Field(default=0, ge=0)
 
 
 # --- M13 AgenticOps ---

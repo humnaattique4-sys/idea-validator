@@ -47,7 +47,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Output payload for M6 POST /search.",
+  "description": "Output payload for M6 POST /search (EvidenceItem-only).",
   "properties": {
     "cache_hit": {
       "default": false,

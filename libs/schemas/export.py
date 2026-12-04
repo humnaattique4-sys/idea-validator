@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from .api import (
     ApproveRequest,
     ApproveResponse,
+    CardsListResponse,
     DiscoverRequest,
     DiscoverResponse,
     RunCreateRequest,
@@ -39,6 +40,7 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "trace_record": TraceRecord,
     "search_request": SearchRequest,
     "search_response": SearchResponse,
+    "cards_list_response": CardsListResponse,
     "trace_create_response": TraceCreateResponse,
     "run_trace_response": RunTraceResponse,
     "run_create_request": RunCreateRequest,
