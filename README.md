@@ -6,7 +6,9 @@ Multi-agent project idea discovery and deterministic validation system running o
 
 - `shared/schemas/` — Canonical Pydantic v2 contracts matching `docs/spec/Project_Guide.pdf` Section 2, with exported JSON Schemas in `schemas/json/`.
 - `config/verdict.yaml` — Kubernetes ConfigMap-ready weights, thresholds, floor, gate rules, challenge penalties, and sensitivity settings.
+- `config/validators.yaml` — Kubernetes ConfigMap-ready timeouts, retry caps, parallelism, and client URL defaults for M9.
 - `services/verdict/` — **M11 Verdict Engine** (pure deterministic Python + FastAPI, zero LLM calls).
+- `services/validators/` — **M9 Validation Agents** (4 parallel rubric-backed scorers with client interfaces/mocks, sanitizer, feature extractors, and M13 tracing).
 - `rubrics/` — Versioned YAML rubrics for all six dimensions (`demand_pain`, `competition`, `differentiation`, `feasibility`, `risk`, `learning`) and `rubrics/loader.py`.
 - `eval/` — Hand-labelled evaluation dataset template (`eval/labelled/labelled_set.template.json`), placeholder evaluation set (`eval/labelled/labelled_set.json`), and read-only tuning script (`eval/tune.py`).
 - `.github/workflows/pr-checks.yml` — PR checks (lint, mypy, schema sync, pytest, repo-root Docker build + Trivy scan).
@@ -14,10 +16,11 @@ Multi-agent project idea discovery and deterministic validation system running o
 
 ## Docker Build Convention
 
-All service images are built from the **repository root** so every service shares `shared/` and `config/` without duplicating schemas:
+All service images are built from the **repository root** so every service shares `shared/`, `rubrics/`, and `config/` without duplicating schemas:
 
 ```bash
 docker build -f services/verdict/Dockerfile -t verdict:local .
+docker build -f services/validators/Dockerfile -t validators:local .
 ```
 
 ## Local Setup & Verification
@@ -32,7 +35,7 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 python -m shared.schemas.export
 ruff check .
-mypy shared services/verdict/src rubrics eval
+mypy shared services/verdict/src rubrics eval services/validators/src
 pytest -q
 ```
 
@@ -42,13 +45,14 @@ Before running M11 threshold tuning (`python -m eval.tune`), **Member 1 must wri
 
 `eval/tune.py` skips any `PLACEHOLDER` rows, prints a confusion matrix plus the separate count of `Engine GO when Human NO-GO`, and treats `config/verdict.yaml` as **strictly read-only** (`--t-go`, `--t-no`, `--floor` apply in memory only for experiments).
 
-Run M11 locally:
+Run M11 or M9 locally:
 
 ```bash
 uvicorn services.verdict.src.main:app --host 0.0.0.0 --port 8000
+uvicorn services.validators.src.main:app --host 0.0.0.0 --port 8001
 ```
 
-Configuration path defaults to `config/verdict.yaml` and can be overridden via `VERDICT_CONFIG_PATH` or `CONFIG_DIR` (for Kubernetes ConfigMap mounts).
+Copy `.env.example` to `.env` for local overrides (`M6_URL`, `M10_URL`, `HOSTED_MODEL_URL`, `M13_URL`, `VALIDATORS_USE_MOCKS`). Config paths default to `config/verdict.yaml` and `config/validators.yaml` and can be overridden via `VERDICT_CONFIG_PATH`, `VALIDATORS_CONFIG_PATH`, or `CONFIG_DIR` (for Kubernetes ConfigMap mounts).
 
 ## Key M11 Rules Implemented
 
