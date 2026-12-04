@@ -28,11 +28,8 @@ from shared.schemas import (
     InputRailRequest,
     NicheGap,
     NicheStat,
-<<<<<<< HEAD
-    RunStatus,
-=======
     ProposedIdea,
->>>>>>> origin/main
+    RunStatus,
     StudentProfile,
     TraceRecord,
     TrendGrowthRequest,
@@ -415,7 +412,6 @@ def test_analyst_schemas_and_constraints() -> None:
     assert unmatched.trend_growth is None
 
 
-<<<<<<< HEAD
 def test_orchestrator_schemas_and_conflicts() -> None:
     assert ValidateStep.INTAKE.value == "intake"
     assert RunStatus.AWAITING_APPROVAL.value == "awaiting_approval"
@@ -435,28 +431,10 @@ def test_orchestrator_schemas_and_conflicts() -> None:
                 "text": "Sync tool text",
             },
             "profile": {
-=======
-def test_ideation_schemas_require_citations() -> None:
-    with pytest.raises(ValidationError):
-        ProposedIdea(
-            idea_id="i1",
-            name="TestIdea",
-            summary="Summary",
-            problem="Problem",
-            customer="Students",
-            estimated_hours=40.0,
-            evidence_ids=[],
-        )
-
-    gen_req = GenerateRequest(
-        profile=StudentProfile.model_validate(
-            {
->>>>>>> origin/main
                 "user_id": "u_12",
                 "skills": ["python"],
                 "hours_per_week": 10,
                 "weeks_available": 12,
-<<<<<<< HEAD
                 "team_size": 1,
                 "compute": "laptop",
                 "goal": "portfolio",
@@ -490,7 +468,27 @@ def test_ideation_schemas_require_citations() -> None:
 
     stub = DiscoverStubResponse(detail="Not implemented")
     assert stub.status == "not_implemented"
-=======
+
+
+def test_ideation_schemas_require_citations() -> None:
+    with pytest.raises(ValidationError):
+        ProposedIdea(
+            idea_id="i1",
+            name="TestIdea",
+            summary="Summary",
+            problem="Problem",
+            customer="Students",
+            estimated_hours=40.0,
+            evidence_ids=[],
+        )
+
+    gen_req = GenerateRequest(
+        profile=StudentProfile.model_validate(
+            {
+                "user_id": "u_12",
+                "skills": ["python"],
+                "hours_per_week": 10,
+                "weeks_available": 12,
                 "team_size": 2,
                 "compute": "laptop",
                 "goal": "portfolio",
@@ -500,4 +498,3 @@ def test_ideation_schemas_require_citations() -> None:
         niche="devtools",
     )
     assert gen_req.niche == "devtools"
->>>>>>> origin/main

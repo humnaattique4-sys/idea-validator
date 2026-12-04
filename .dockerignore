@@ -13,9 +13,6 @@ services/*/tests/
 shared/tests/
 rubrics/tests/
 eval/tests/
-<<<<<<< HEAD
-*.zip
-=======
 prompts/tests/
 idea-validator.zip
->>>>>>> origin/main
+*.zip
