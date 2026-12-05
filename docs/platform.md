@@ -5,7 +5,7 @@
 - Built all 16 service and job images from the repository root and tagged them `idea-validator/<name>:91864aa`.
 - Created kind `idea-validator` on Kubernetes 1.32 with `disableDefaultCNI: true`; Calico v3.33.1, ingress-nginx v1.15.1, and metrics-server v0.9.1 reached Ready. Both kind nodes were Ready before application deployment.
 - Kubeconform validated the rendered Kustomize resources (50 resources, 0 invalid).
-- The application manifests have not been applied successfully. Importing the pinned Postgres image to the kind worker failed with a containerd disk I/O error. The Kubernetes API then timed out. At the time, Windows reported 12,828,672 bytes free on C: and 274,690,527,232 bytes free on D:. Moving the temporary image archive to D: avoided the host-temp write error, but did not resolve kind worker storage. No Docker data or files outside this repo were removed.
+- The application manifests were not applied. Importing the pinned Postgres image to the kind worker failed with a containerd disk I/O error. The Kubernetes API then timed out. At the time, Windows reported 12,828,672 bytes free on C: and 274,690,527,232 bytes free on D:. Moving the temporary image archive to D: avoided the host-temp write error, but did not resolve kind worker storage. No Docker data or files outside this repo were removed.
 - Consequently, application pod readiness, NetworkPolicy probes, rollback, load, and `kubectl top pods` could not be measured in this run. The values below are the starting resource requests/limits in `k8s/workloads.yaml`, not measurements.
 
 ## Starting requests and limits
