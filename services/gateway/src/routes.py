@@ -195,7 +195,9 @@ def build_gateway_router(
     async def validate(
         payload: dict[str, Any], user: Annotated[dict[str, Any], Depends(_require_user)]
     ) -> Response:
-        payload.setdefault("user_id", user["sub"])
+        profile = payload.get("profile")
+        if isinstance(profile, dict):
+            profile["user_id"] = user["sub"]
         return await _proxy_json("POST", f"{config.m3_url}/validate", json_body=payload)
 
     @router.get("/runs/{run_id}")
