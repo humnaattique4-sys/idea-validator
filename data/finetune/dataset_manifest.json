@@ -1,0 +1,42 @@
+{
+  "used_member2_snapshot": false,
+  "snapshot_path": "C:\\Users\\DELL\\idea-validator\\data\\snapshots\\cards_snapshot.json",
+  "total_examples": 360,
+  "train_examples": 288,
+  "test_examples": 72,
+  "train_ideas": 48,
+  "test_ideas": 12,
+  "dimensions_covered": [
+    "competition",
+    "demand_pain",
+    "differentiation",
+    "feasibility",
+    "learning",
+    "risk"
+  ],
+  "score_levels_covered": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "dimension_counts": {
+    "demand_pain": 60,
+    "competition": 60,
+    "differentiation": 60,
+    "feasibility": 60,
+    "risk": 60,
+    "learning": 60
+  },
+  "level_counts": {
+    "0": 60,
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60
+  },
+  "eval_excluded_count": 0
+}
