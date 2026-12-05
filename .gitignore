@@ -1,0 +1,32 @@
+# secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+
+# data and models (too big for git)
+data/raw/
+data/snapshot/
+*.gguf
+*.safetensors
+*.bin
+
+# local agent rules
+.agents/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

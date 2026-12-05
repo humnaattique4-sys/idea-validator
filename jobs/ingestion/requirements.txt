@@ -1,0 +1,5 @@
+pydantic==2.10.6
+SQLAlchemy==2.0.36
+psycopg[binary]==3.2.3
+pgvector==0.3.6
+fastembed==0.5.1
