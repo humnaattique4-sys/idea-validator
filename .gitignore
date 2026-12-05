@@ -1,18 +1,38 @@
+# secrets
+.env
+*.env.local
+
+# python
 __pycache__/
 *.pyc
 .venv/
 venv/
-.env
 .pytest_cache/
-.ruff_cache/
 .mypy_cache/
+.ruff_cache/
 *.egg-info/
+
+# node
 node_modules/
-idea-validator.zip
-*.safetensors
+dist/
+
+# data and models (too big for git)
+data/raw/
+data/snapshot/
+data/finetune/outputs/
+models/
 *.gguf
+*.safetensors
 *.bin
 *.pt
-models/
-data/finetune/outputs/
 adapter_model.*
+idea-validator.zip
+
+# local agent rules
+.agents/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
