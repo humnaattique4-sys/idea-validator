@@ -93,7 +93,7 @@ def main() -> None:
 
     modes: dict[str, Any] = {}
     for mode in ("vector", "keyword", "hybrid"):
-        modes[mode] = evaluate_mode(service, queries, mode)  # type: ignore[arg-type]
+        modes[mode] = evaluate_mode(service, queries, mode)
 
     result = {
         "generated_at": datetime.now(UTC).isoformat(),
