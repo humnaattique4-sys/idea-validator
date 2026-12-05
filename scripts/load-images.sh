@@ -25,6 +25,12 @@ agentops|services/agentops/Dockerfile
 ingestion|jobs/ingestion/Dockerfile
 finetune-jobs|jobs/finetune/Dockerfile
 IMAGES
-for image in pgvector/pgvector:pg16 redis:7-alpine; do
-  "$ROOT/tools/kind.exe" load docker-image "$image" --name idea-validator
+for image in docker.io/pgvector/pgvector:pg16 docker.io/library/redis:7-alpine; do
+  while IFS= read -r node; do
+    echo "Pulling $image into $node"
+    if ! docker exec "$node" ctr --namespace=k8s.io images pull --platform linux/amd64 "$image" >"$ROOT/tools/tmp/containerd-pull.log" 2>&1; then
+      cat "$ROOT/tools/tmp/containerd-pull.log"
+      exit 1
+    fi
+  done < <("$ROOT/tools/kind.exe" get nodes --name idea-validator)
 done
