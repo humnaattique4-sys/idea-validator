@@ -1,4 +1,4 @@
-﻿name: pr-checks
+name: pr-checks
 
 on:
   pull_request:
@@ -71,8 +71,8 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/idea_validator
-      HF_HOME: ${{ runner.temp }}/hf-cache
-      FASTEMBED_CACHE_PATH: ${{ runner.temp }}/hf-cache
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/huggingface
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -82,7 +82,7 @@ jobs:
           cache-dependency-path: requirements-ci.txt
       - uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/hf-cache
+          path: ${{ github.workspace }}/.cache/huggingface
           key: fastembed-${{ runner.os }}-bge-small-v1-minilm-v1
       - run: python -m pip install -r requirements-ci.txt
       - run: python -m pip install -e libs/schemas
