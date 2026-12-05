@@ -30,6 +30,8 @@
 
 The Jobs and CronJobs also have per-container requests and limits in their manifests. The gateway HPA targets 70% of its CPU request, with one to three replicas.
 
+The deployed `finetune-jobs` image is a minimal model-import utility and now contains only `jobs/model_import.py`; it does not bundle the training stack. The only `torch` import is lazy in `jobs/finetune/train_lora.py`, which is not run by the model-import Job. No deployed image installs CUDA or Torch wheels. If a training container is introduced, install Torch from `https://download.pytorch.org/whl/cpu` with `--index-url` and keep that image out of the serving runtime.
+
 ## Repeatable measurement method
 
 After resolving the kind storage issue, from Git Bash at the repo root:
