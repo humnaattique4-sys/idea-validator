@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "ChatMessage": {
+      "additionalProperties": false,
+      "description": "Single message in OpenAI/TRL chat JSONL format (Guide Section 6.1).",
+      "properties": {
+        "role": {
+          "enum": [
+            "system",
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "content": {
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "ChatMessage",
+      "type": "object"
+    },
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Single (idea, evidence, dimension) training/test record for M10t JSONL.",
+  "properties": {
+    "example_id": {
+      "minLength": 1,
+      "title": "Example Id",
+      "type": "string"
+    },
+    "idea_id": {
+      "minLength": 1,
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "dimension": {
+      "$ref": "#/$defs/DimensionName"
+    },
+    "rubric_version": {
+      "minLength": 1,
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "target_level": {
+      "maximum": 5,
+      "minimum": 0,
+      "title": "Target Level",
+      "type": "integer"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "hand_checked": {
+      "default": false,
+      "title": "Hand Checked",
+      "type": "boolean"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/ChatMessage"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Messages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "example_id",
+    "idea_id",
+    "dimension",
+    "rubric_version",
+    "target_level",
+    "split",
+    "messages"
+  ],
+  "title": "FinetuneExample",
+  "type": "object"
+}

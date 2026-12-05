@@ -1,0 +1,71 @@
+dimension: competition
+version: 1
+scale: 0-5   # higher is better for the student (fewer/weaker direct competitors)
+anchors:
+  0: "Extreme saturation: competitor_count >= 15, funded_competitor_count >= 5, market_saturation >= 0.85, and incumbent_strength >= 0.85 with entrenched free or OSS leaders."
+  1: "Crowded market: competitor_count is 10-14, funded_competitor_count is 3-4, market_saturation is 0.70-0.84, and incumbent_strength >= 0.70."
+  2: "Competitive market: competitor_count is 6-9, funded_competitor_count == 2, market_saturation is 0.50-0.69, and incumbent_strength is 0.50-0.69."
+  3: "Moderate competition: competitor_count is 3-5, funded_competitor_count <= 1, market_saturation is 0.30-0.49, and incumbent_strength is 0.30-0.49 with dated UX."
+  4: "Light competition: competitor_count is 1-2, funded_competitor_count == 0, market_saturation is 0.10-0.29, and incumbent_strength < 0.30 (unmaintained or hobby tools)."
+  5: "Open niche: competitor_count == 0 direct rivals (or <= 1 partial workaround), funded_competitor_count == 0, market_saturation < 0.10, and incumbent_strength < 0.15."
+features:
+  - competitor_count
+  - funded_competitor_count
+  - market_saturation
+  - incumbent_strength
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: >
+      FICTIONAL IDEA: StarTodo (general personal task manager app).
+      FEATURES: competitor_count=24, funded_competitor_count=8, market_saturation=0.95, incumbent_strength=0.92.
+      EVIDENCE: [card_sample_cp0#c0] '24 mature products including 8 VC-backed leaders and built-in OS apps.'
+    expected:
+      score: 0
+      confidence: 0.94
+      evidence_ids: ["card_sample_cp0#c0"]
+      reason: "Twenty-four direct competitors including 8 funded incumbents dominate the category (card_sample_cp0#c0)."
+  - input: >
+      FICTIONAL IDEA: ChalkBoardBot (generic AI flashcard generator).
+      FEATURES: competitor_count=12, funded_competitor_count=3, market_saturation=0.78, incumbent_strength=0.74.
+      EVIDENCE: [card_sample_cp1#c0] '12 active flashcard apps, 3 with Series A funding.'
+    expected:
+      score: 1
+      confidence: 0.88
+      evidence_ids: ["card_sample_cp1#c0"]
+      reason: "Twelve active competitors and 3 funded incumbents leave little room (card_sample_cp1#c0)."
+  - input: >
+      FICTIONAL IDEA: MothDeploy (preview-branch database seeder for small SaaS teams).
+      FEATURES: competitor_count=7, funded_competitor_count=2, market_saturation=0.58, incumbent_strength=0.60.
+      EVIDENCE: [card_sample_cp2#c0] '7 DevOps preview platforms exist, 2 funded.' [card_sample_cp2#c1] 'Users still script custom Postgres dumps.'
+    expected:
+      score: 2
+      confidence: 0.80
+      evidence_ids: ["card_sample_cp2#c0", "card_sample_cp2#c1"]
+      reason: "Seven competitors including two funded platforms compete here (card_sample_cp2#c0, card_sample_cp2#c1)."
+  - input: >
+      FICTIONAL IDEA: KiteRoster (shift-swap coordinator for campus clinics).
+      FEATURES: competitor_count=4, funded_competitor_count=1, market_saturation=0.40, incumbent_strength=0.42.
+      EVIDENCE: [card_sample_cp3#c0] 'Four hospital scheduling tools exist, only one funded.' [card_sample_cp3#c1] 'All target enterprise HR rather than campus clinics.'
+    expected:
+      score: 3
+      confidence: 0.78
+      evidence_ids: ["card_sample_cp3#c0", "card_sample_cp3#c1"]
+      reason: "Four legacy competitors and one funded tool focus on enterprise rather than clinics (card_sample_cp3#c0, card_sample_cp3#c1)."
+  - input: >
+      FICTIONAL IDEA: BrassTunerLog (maintenance tracker for school band instruments).
+      FEATURES: competitor_count=2, funded_competitor_count=0, market_saturation=0.18, incumbent_strength=0.22.
+      EVIDENCE: [card_sample_cp4#c0] 'Only two unfunded desktop tools from 2018 found.'
+    expected:
+      score: 4
+      confidence: 0.82
+      evidence_ids: ["card_sample_cp4#c0"]
+      reason: "Only two unfunded legacy desktop tools target this niche (card_sample_cp4#c0)."
+  - input: >
+      FICTIONAL IDEA: ReefSensorQA (drift calibrator for DIY coral-tank probes).
+      FEATURES: competitor_count=0, funded_competitor_count=0, market_saturation=0.04, incumbent_strength=0.05.
+      EVIDENCE: [card_sample_cp5#c0] 'Knowledge base search found zero dedicated calibration software; users rely on spreadsheets.'
+    expected:
+      score: 5
+      confidence: 0.86
+      evidence_ids: ["card_sample_cp5#c0"]
+      reason: "Zero direct competitors or funded entrants exist in KB evidence (card_sample_cp5#c0)."

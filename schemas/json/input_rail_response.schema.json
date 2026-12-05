@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for M12 POST /input-rail.",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "allowed": {
+      "title": "Allowed",
+      "type": "boolean"
+    },
+    "action": {
+      "enum": [
+        "allow",
+        "sanitize",
+        "reject"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "sanitized_text": {
+      "title": "Sanitized Text",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "allowed",
+    "action",
+    "sanitized_text",
+    "reason"
+  ],
+  "title": "InputRailResponse",
+  "type": "object"
+}

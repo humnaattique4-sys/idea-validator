@@ -1,0 +1,1122 @@
+{
+  "$defs": {
+    "ApprovalPrompt": {
+      "additionalProperties": false,
+      "description": "U4 budget approval request emitted when projected usage exceeds cap.",
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/ValidateStep"
+        },
+        "projected_cost_usd": {
+          "minimum": 0.0,
+          "title": "Projected Cost Usd",
+          "type": "number"
+        },
+        "projected_steps": {
+          "minimum": 0,
+          "title": "Projected Steps",
+          "type": "integer"
+        },
+        "projected_tokens": {
+          "minimum": 0,
+          "title": "Projected Tokens",
+          "type": "integer"
+        },
+        "projected_pages": {
+          "minimum": 0,
+          "title": "Projected Pages",
+          "type": "integer"
+        },
+        "budget_limit_cost_usd": {
+          "exclusiveMinimum": 0.0,
+          "title": "Budget Limit Cost Usd",
+          "type": "number"
+        },
+        "exceeded_limits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exceeded Limits",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "projected_cost_usd",
+        "projected_steps",
+        "projected_tokens",
+        "projected_pages",
+        "budget_limit_cost_usd",
+        "reason"
+      ],
+      "title": "ApprovalPrompt",
+      "type": "object"
+    },
+    "ChallengeObjection": {
+      "additionalProperties": false,
+      "description": "Skeptic objection reviewed by M12 Critic before M11 adjusts scores.",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "accepted": {
+          "default": false,
+          "title": "Accepted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dimension",
+        "claim"
+      ],
+      "title": "ChallengeObjection",
+      "type": "object"
+    },
+    "ClarifyingQuestion": {
+      "additionalProperties": false,
+      "description": "U5 question emitted only when the answer could flip a gate or borderline verdict.",
+      "properties": {
+        "question_id": {
+          "minLength": 1,
+          "title": "Question Id",
+          "type": "string"
+        },
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "prompt": {
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "impact_reason": {
+          "minLength": 1,
+          "title": "Impact Reason",
+          "type": "string"
+        },
+        "required_for_verdict": {
+          "default": true,
+          "title": "Required For Verdict",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question_id",
+        "field",
+        "prompt",
+        "impact_reason"
+      ],
+      "title": "ClarifyingQuestion",
+      "type": "object"
+    },
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    },
+    "DimensionScore": {
+      "additionalProperties": false,
+      "description": "Evidence-backed dimension score from M9/M10 (Guide Section 2.2).",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "score": {
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "features": {
+          "additionalProperties": true,
+          "title": "Features",
+          "type": "object"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence_ids",
+        "reason",
+        "rubric_version",
+        "model"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "GateInputs": {
+      "additionalProperties": false,
+      "description": "Explicit non-LLM inputs evaluated by M11 hard gates before scoring.",
+      "properties": {
+        "n_sources": {
+          "minimum": 0,
+          "title": "N Sources",
+          "type": "integer"
+        },
+        "n_platforms": {
+          "minimum": 0,
+          "title": "N Platforms",
+          "type": "integer"
+        },
+        "estimated_hours": {
+          "minimum": 0.0,
+          "title": "Estimated Hours",
+          "type": "number"
+        },
+        "risk_blocker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Blocker"
+        },
+        "duplicate_product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Product"
+        }
+      },
+      "required": [
+        "n_sources",
+        "n_platforms",
+        "estimated_hours"
+      ],
+      "title": "GateInputs",
+      "type": "object"
+    },
+    "GateResults": {
+      "additionalProperties": false,
+      "description": "Hard gate results in Guide Section 2.3 format.",
+      "properties": {
+        "evidence": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "risk": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Risk",
+          "type": "string"
+        },
+        "duplicate": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Duplicate",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "feasibility",
+        "risk",
+        "duplicate"
+      ],
+      "title": "GateResults",
+      "type": "object"
+    },
+    "InsufficientEvidenceResult": {
+      "additionalProperties": false,
+      "description": "U10 structured INSUFFICIENT_EVIDENCE result when M9 abstains or required inputs lack.",
+      "properties": {
+        "verdict": {
+          "const": "INSUFFICIENT_EVIDENCE",
+          "default": "INSUFFICIENT_EVIDENCE",
+          "title": "Verdict",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "missing_dimensions": {
+          "items": {
+            "$ref": "#/$defs/DimensionName"
+          },
+          "title": "Missing Dimensions",
+          "type": "array"
+        },
+        "abstain_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Abstain Reasons",
+          "type": "object"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "evidence_gate": {
+          "additionalProperties": true,
+          "title": "Evidence Gate",
+          "type": "object"
+        },
+        "partial_scores": {
+          "items": {
+            "$ref": "#/$defs/DimensionScore"
+          },
+          "title": "Partial Scores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "InsufficientEvidenceResult",
+      "type": "object"
+    },
+    "RejectedChallengeRecord": {
+      "additionalProperties": false,
+      "description": "Rejected U8/Skeptic challenge preserved in run history with critic's reason.",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "ts": {
+          "minLength": 1,
+          "title": "Ts",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "claim",
+        "reason",
+        "ts"
+      ],
+      "title": "RejectedChallengeRecord",
+      "type": "object"
+    },
+    "RunHistoryEntry": {
+      "additionalProperties": false,
+      "description": "Audit event recorded in the run snapshot history.",
+      "properties": {
+        "timestamp": {
+          "minLength": 1,
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "step": {
+          "$ref": "#/$defs/ValidateStep"
+        },
+        "event": {
+          "minLength": 1,
+          "title": "Event",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "timestamp",
+        "step",
+        "event"
+      ],
+      "title": "RunHistoryEntry",
+      "type": "object"
+    },
+    "RunStatus": {
+      "description": "Run lifecycle status including U4/U5 pauses and U10 abstention.",
+      "enum": [
+        "running",
+        "awaiting_answer",
+        "awaiting_approval",
+        "completed",
+        "declined",
+        "insufficient_evidence",
+        "failed"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "RunVersionRecord": {
+      "additionalProperties": false,
+      "description": "Immutable snapshot of a single verdict version (v1, v2, ...) for U7/U8 history.",
+      "properties": {
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "created_at": {
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "trigger": {
+          "enum": [
+            "validate",
+            "challenge",
+            "whatif"
+          ],
+          "title": "Trigger",
+          "type": "string"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verdict"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "insufficient_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InsufficientEvidenceResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gate_inputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GateInputs"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gate_sources": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Gate Sources",
+          "type": "object"
+        },
+        "score_labels": {
+          "additionalProperties": {
+            "enum": [
+              "measured",
+              "override",
+              "delta"
+            ],
+            "type": "string"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/DimensionName"
+          },
+          "title": "Score Labels",
+          "type": "object"
+        },
+        "score_overrides": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/DimensionName"
+          },
+          "title": "Score Overrides",
+          "type": "object"
+        },
+        "rerun_steps": {
+          "items": {
+            "$ref": "#/$defs/ValidateStep"
+          },
+          "title": "Rerun Steps",
+          "type": "array"
+        },
+        "skipped_steps": {
+          "items": {
+            "$ref": "#/$defs/ValidateStep"
+          },
+          "title": "Skipped Steps",
+          "type": "array"
+        },
+        "step_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Step Hashes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "created_at",
+        "trigger"
+      ],
+      "title": "RunVersionRecord",
+      "type": "object"
+    },
+    "SensitivitySummary": {
+      "additionalProperties": false,
+      "description": "Perturbation summary across weight and score sensitivity runs (Guide Section 2.3).",
+      "properties": {
+        "runs": {
+          "minimum": 0,
+          "title": "Runs",
+          "type": "integer"
+        },
+        "flipped": {
+          "minimum": 0,
+          "title": "Flipped",
+          "type": "integer"
+        },
+        "flipped_cases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flipped Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "runs",
+        "flipped"
+      ],
+      "title": "SensitivitySummary",
+      "type": "object"
+    },
+    "SpendSnapshot": {
+      "additionalProperties": false,
+      "description": "Cumulative spend counters tracked across an orchestrated run.",
+      "properties": {
+        "cost_usd": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "steps": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tokens",
+          "type": "integer"
+        },
+        "pages": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pages",
+          "type": "integer"
+        }
+      },
+      "title": "SpendSnapshot",
+      "type": "object"
+    },
+    "ThresholdSnapshot": {
+      "additionalProperties": false,
+      "description": "Threshold values applied to produce the verdict (Guide Section 2.3).",
+      "properties": {
+        "T_go": {
+          "title": "T Go",
+          "type": "number"
+        },
+        "T_no": {
+          "title": "T No",
+          "type": "number"
+        },
+        "floor": {
+          "title": "Floor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "T_go",
+        "T_no",
+        "floor"
+      ],
+      "title": "ThresholdSnapshot",
+      "type": "object"
+    },
+    "ValidateStep": {
+      "description": "Explicit state machine stages matching Project.pdf Figure 3.",
+      "enum": [
+        "intake",
+        "evidence",
+        "scorers",
+        "features",
+        "verdict",
+        "challenge",
+        "stability",
+        "card"
+      ],
+      "title": "ValidateStep",
+      "type": "string"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "description": "Deterministic verdict output from M11 (Guide Section 2.3).",
+      "properties": {
+        "idea_id": {
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "stability": {
+          "enum": [
+            "STABLE",
+            "BORDERLINE"
+          ],
+          "title": "Stability",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "gates": {
+          "$ref": "#/$defs/GateResults"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Weights",
+          "type": "object"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/ThresholdSnapshot"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/DimensionScore"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "weakest_dimension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "what_would_make_go": {
+          "items": {
+            "$ref": "#/$defs/WhatIfSuggestion"
+          },
+          "title": "What Would Make Go",
+          "type": "array"
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/SensitivitySummary"
+        },
+        "versions": {
+          "$ref": "#/$defs/VerdictVersions"
+        },
+        "gate_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Gate Reasons",
+          "type": "object"
+        },
+        "verdict_reason": {
+          "default": "",
+          "title": "Verdict Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "idea_id",
+        "version",
+        "run_id",
+        "verdict",
+        "stability",
+        "score",
+        "confidence",
+        "gates",
+        "weights",
+        "thresholds",
+        "scores",
+        "sensitivity",
+        "versions"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    },
+    "VerdictVersions": {
+      "additionalProperties": false,
+      "description": "Version tags recorded on every verdict (Guide Section 2.3).",
+      "properties": {
+        "engine": {
+          "minLength": 1,
+          "title": "Engine",
+          "type": "string"
+        },
+        "rubrics": {
+          "minLength": 1,
+          "title": "Rubrics",
+          "type": "string"
+        },
+        "profile_weights": {
+          "minLength": 1,
+          "title": "Profile Weights",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "rubrics",
+        "profile_weights"
+      ],
+      "title": "VerdictVersions",
+      "type": "object"
+    },
+    "WhatIfSuggestion": {
+      "additionalProperties": false,
+      "description": "Proposed minimal change that yields GO (Guide Section 2.3).",
+      "properties": {
+        "change": {
+          "minLength": 1,
+          "title": "Change",
+          "type": "string"
+        },
+        "new_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "New Score",
+          "type": "number"
+        },
+        "new_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "New Verdict",
+          "type": "string"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta"
+        },
+        "new_dimension_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Dimension Score"
+        },
+        "new_stability": {
+          "anyOf": [
+            {
+              "enum": [
+                "STABLE",
+                "BORDERLINE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Stability"
+        },
+        "target_scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/DimensionName"
+          },
+          "title": "Target Scores",
+          "type": "object"
+        }
+      },
+      "required": [
+        "change",
+        "new_score",
+        "new_verdict"
+      ],
+      "title": "WhatIfSuggestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full observable state returned by POST /validate, GET /runs/{id}, and resume endpoints.",
+  "properties": {
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "idea_id": {
+      "minLength": 1,
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "current_step": {
+      "$ref": "#/$defs/ValidateStep"
+    },
+    "version": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Version",
+      "type": "integer"
+    },
+    "verdict": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Verdict"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "insufficient_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InsufficientEvidenceResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "versions": {
+      "items": {
+        "$ref": "#/$defs/RunVersionRecord"
+      },
+      "title": "Versions",
+      "type": "array"
+    },
+    "gate_inputs": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GateInputs"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "gate_sources": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Gate Sources",
+      "type": "object"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    },
+    "pending_questions": {
+      "items": {
+        "$ref": "#/$defs/ClarifyingQuestion"
+      },
+      "title": "Pending Questions",
+      "type": "array"
+    },
+    "pending_approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ApprovalPrompt"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "accepted_challenges": {
+      "items": {
+        "$ref": "#/$defs/ChallengeObjection"
+      },
+      "title": "Accepted Challenges",
+      "type": "array"
+    },
+    "rejected_challenges": {
+      "items": {
+        "$ref": "#/$defs/RejectedChallengeRecord"
+      },
+      "title": "Rejected Challenges",
+      "type": "array"
+    },
+    "trend_growth": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Growth"
+    },
+    "trend_matched": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Matched"
+    },
+    "trend_niche": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Niche"
+    },
+    "trend_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "rising",
+            "flat",
+            "saturated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Status"
+    },
+    "spend": {
+      "$ref": "#/$defs/SpendSnapshot"
+    },
+    "trace_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Trace Ids",
+      "type": "array"
+    },
+    "history": {
+      "items": {
+        "$ref": "#/$defs/RunHistoryEntry"
+      },
+      "title": "History",
+      "type": "array"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    }
+  },
+  "required": [
+    "run_id",
+    "idea_id",
+    "status",
+    "current_step"
+  ],
+  "title": "RunSnapshot",
+  "type": "object"
+}

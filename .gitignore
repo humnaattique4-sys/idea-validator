@@ -10,6 +10,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
 
 # node
 node_modules/
@@ -18,9 +19,14 @@ dist/
 # data and models (too big for git)
 data/raw/
 data/snapshot/
+data/finetune/outputs/
+models/
 *.gguf
 *.safetensors
 *.bin
+*.pt
+adapter_model.*
+idea-validator.zip
 
 # local agent rules
 .agents/
