@@ -31,10 +31,9 @@ APPS: tuple[dict[str, Any], ...] = (
 def make_app(app: dict[str, Any]) -> list[dict[str, Any]]:
     name = app["name"]
     env = [{"name": key, "value": str(value)} for key, value in app.get("env", {}).items()]
-    env.append({"name": "ORCHESTRATOR_USE_MOCKS", "value": "false"}) if name == "orchestrator" else None
     if app.get("db"):
         env.append({"name": "DATABASE_URL", "valueFrom": {"secretKeyRef": {"name": "app-secrets", "key": "DATABASE_URL"}}})
-    if app.get("model"):
+    if app.get("model") and not app.get("model_secret"):
         env.extend(
             [
                 {"name": "HOSTED_MODEL_URL", "valueFrom": {"secretKeyRef": {"name": "app-secrets", "key": "HOSTED_MODEL_URL", "optional": True}}},
@@ -105,7 +104,12 @@ def make_app(app: dict[str, Any]) -> list[dict[str, Any]]:
                 "metadata": {"labels": labels},
                 "spec": {
                     "automountServiceAccountToken": False,
-                    "securityContext": {"runAsNonRoot": True, "fsGroup": 1000, "seccompProfile": {"type": "RuntimeDefault"}},
+                    "securityContext": {
+                        "runAsNonRoot": True,
+                        "runAsUser": {"ui": 101, "gateway": 999, "kb": 999}.get(name, 1000),
+                        "fsGroup": 1000,
+                        "seccompProfile": {"type": "RuntimeDefault"},
+                    },
                     "containers": [container],
                     **({"volumes": volumes} if volumes else {}),
                 },

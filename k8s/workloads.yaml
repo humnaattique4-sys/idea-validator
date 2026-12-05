@@ -24,6 +24,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 999
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -131,6 +132,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 101
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -222,6 +224,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -318,6 +321,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -347,8 +351,6 @@ spec:
           value: http://critic:8000
         - name: M13_URL
           value: http://agentops:8000
-        - name: ORCHESTRATOR_USE_MOCKS
-          value: 'false'
         resources:
           requests:
             cpu: 150m
@@ -423,6 +425,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -516,6 +519,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 999
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -612,6 +616,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -709,6 +714,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -854,6 +860,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -973,6 +980,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -994,18 +1002,6 @@ spec:
           value: 'false'
         - name: SCORER_MODEL_PATH
           value: /models/scorer-lora
-        - name: HOSTED_MODEL_URL
-          valueFrom:
-            secretKeyRef:
-              name: app-secrets
-              key: HOSTED_MODEL_URL
-              optional: true
-        - name: HOSTED_MODEL_API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: app-secrets
-              key: HOSTED_MODEL_API_KEY
-              optional: true
         - name: HOSTED_MODEL_URL
           valueFrom:
             secretKeyRef:
@@ -1100,6 +1096,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -1191,6 +1188,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
@@ -1320,6 +1318,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault

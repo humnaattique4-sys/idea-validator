@@ -23,6 +23,7 @@ spec:
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
+            runAsUser: 1000
             fsGroup: 1000
             seccompProfile:
               type: RuntimeDefault
@@ -51,6 +52,12 @@ spec:
                 limits:
                   cpu: 500m
                   memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: [ALL]
+                seccompProfile:
+                  type: RuntimeDefault
               volumeMounts:
                 - name: raw-data
                   mountPath: /app/data/raw
@@ -84,6 +91,7 @@ spec:
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
+            runAsUser: 999
             fsGroup: 1000
             seccompProfile:
               type: RuntimeDefault
@@ -113,6 +121,12 @@ spec:
                 limits:
                   cpu: "1"
                   memory: 1536Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: [ALL]
+                seccompProfile:
+                  type: RuntimeDefault
               volumeMounts:
                 - name: raw-data
                   mountPath: /app/data/raw
