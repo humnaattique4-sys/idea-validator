@@ -22,6 +22,8 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH="/app" \
     HF_HOME="/home/appuser/.cache/huggingface" \
+    HF_HUB_OFFLINE=1 \
+    HF_HUB_DISABLE_TELEMETRY=1 \
     FASTEMBED_CACHE_PATH="/home/appuser/.cache/fastembed"
 
 COPY --from=builder /opt/venv /opt/venv
