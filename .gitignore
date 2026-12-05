@@ -36,3 +36,9 @@ idea-validator.zip
 .idea/
 .DS_Store
 Thumbs.db
+
+tools/*.exe
+tools/*.zip
+tools/*.sha256
+tools/tmp/
+tools/kubeconform-extract/
