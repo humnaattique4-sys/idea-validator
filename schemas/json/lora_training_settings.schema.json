@@ -1,0 +1,102 @@
+{
+  "additionalProperties": false,
+  "description": "Recorded LoRA/QLoRA hyperparameters saved alongside training outputs (Guide 6.2).",
+  "properties": {
+    "model_name": {
+      "minLength": 1,
+      "title": "Model Name",
+      "type": "string"
+    },
+    "lora_r": {
+      "minimum": 1,
+      "title": "Lora R",
+      "type": "integer"
+    },
+    "lora_alpha": {
+      "minimum": 1,
+      "title": "Lora Alpha",
+      "type": "integer"
+    },
+    "lora_dropout": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Lora Dropout",
+      "type": "number"
+    },
+    "learning_rate": {
+      "exclusiveMinimum": 0.0,
+      "title": "Learning Rate",
+      "type": "number"
+    },
+    "num_train_epochs": {
+      "minimum": 1,
+      "title": "Num Train Epochs",
+      "type": "integer"
+    },
+    "per_device_train_batch_size": {
+      "minimum": 1,
+      "title": "Per Device Train Batch Size",
+      "type": "integer"
+    },
+    "gradient_accumulation_steps": {
+      "minimum": 1,
+      "title": "Gradient Accumulation Steps",
+      "type": "integer"
+    },
+    "max_seq_length": {
+      "minimum": 128,
+      "title": "Max Seq Length",
+      "type": "integer"
+    },
+    "use_qlora_4bit": {
+      "default": true,
+      "title": "Use Qlora 4Bit",
+      "type": "boolean"
+    },
+    "target_modules": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Target Modules",
+      "type": "array"
+    },
+    "output_dir": {
+      "minLength": 1,
+      "title": "Output Dir",
+      "type": "string"
+    },
+    "train_examples": {
+      "minimum": 0,
+      "title": "Train Examples",
+      "type": "integer"
+    },
+    "eval_examples": {
+      "minimum": 0,
+      "title": "Eval Examples",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 42,
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "model_name",
+    "lora_r",
+    "lora_alpha",
+    "lora_dropout",
+    "learning_rate",
+    "num_train_epochs",
+    "per_device_train_batch_size",
+    "gradient_accumulation_steps",
+    "max_seq_length",
+    "target_modules",
+    "output_dir",
+    "train_examples",
+    "eval_examples"
+  ],
+  "title": "LoraTrainingSettings",
+  "type": "object"
+}

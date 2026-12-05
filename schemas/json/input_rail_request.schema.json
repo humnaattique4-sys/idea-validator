@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "description": "Input payload for M12 POST /input-rail (idea text or clarifying answers).",
+  "properties": {
+    "run_id": {
+      "default": "critic_input",
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "input_type": {
+      "default": "idea_text",
+      "enum": [
+        "idea_text",
+        "clarifying_answer"
+      ],
+      "title": "Input Type",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "InputRailRequest",
+  "type": "object"
+}

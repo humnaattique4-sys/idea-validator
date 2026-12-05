@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    },
+    "SkepticObjectionItem": {
+      "additionalProperties": false,
+      "description": "Single Skeptic objection targeting a proposed idea.",
+      "properties": {
+        "idea_id": {
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "fatal": {
+          "default": true,
+          "title": "Fatal",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "idea_id",
+        "dimension",
+        "claim"
+      ],
+      "title": "SkepticObjectionItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Validated JSON output schema for the Skeptic agent.",
+  "properties": {
+    "objections": {
+      "items": {
+        "$ref": "#/$defs/SkepticObjectionItem"
+      },
+      "title": "Objections",
+      "type": "array"
+    }
+  },
+  "title": "SkepticOutput",
+  "type": "object"
+}

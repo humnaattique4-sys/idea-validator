@@ -1,0 +1,45 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+  "shared/tests",
+  "services/verdict/tests",
+  "rubrics/tests",
+  "eval/tests",
+  "services/validators/tests",
+  "services/critic/tests",
+  "services/analyst/tests",
+  "services/orchestrator/tests",
+  "prompts/tests",
+  "services/ideation/tests",
+  "jobs/finetune/tests",
+  "services/scorer/tests",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+plugins = ["pydantic.mypy"]
+mypy_path = "."
+explicit_package_bases = true
+packages = [
+  "shared",
+  "services.verdict.src",
+  "rubrics",
+  "eval",
+  "services.validators.src",
+  "services.critic.src",
+  "services.analyst.src",
+  "services.orchestrator.src",
+  "prompts",
+  "services.ideation.src",
+  "jobs.finetune",
+  "services.scorer.src",
+]

@@ -1,0 +1,71 @@
+dimension: demand_pain
+version: 1
+scale: 0-5   # higher is better for the student
+anchors:
+  0: "Zero pain signals: complaint_count == 0 across retrieved cards, n_sources == 0 or n_platforms == 0, and trend_growth <= 0.0."
+  1: "Single isolated or stale mention: n_sources == 1, n_platforms == 1, complaint_count == 1, and trend_growth <= 0.05."
+  2: "Weak scattered signal: n_sources == 2 across 1-2 platforms, complaint_count is 2-3, and 6-month trend_growth < 0.10."
+  3: "Moderate recurring pain: n_sources >= 3 across >= 2 platforms, complaint_count is 4-6, and 6-month trend_growth is 0.05-0.14."
+  4: "Strong multi-platform pain: n_sources >= 4 independent sources across >= 2 platforms, complaint_count >= 7 with repeated workaround threads, and 6-month trend_growth >= 0.15."
+  5: "Urgent accelerating pain: n_sources >= 5 independent sources across >= 2 platforms, complaint_count >= 12 showing active paid or manual workarounds, and 6-month trend_growth >= 0.30."
+features:
+  - n_sources
+  - n_platforms
+  - complaint_count
+  - trend_growth
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: >
+      FICTIONAL IDEA: NebulaSheet (offline CSV validator for lab equipment).
+      FEATURES: n_sources=0, n_platforms=0, complaint_count=0, trend_growth=0.0.
+      EVIDENCE: None retrieved matching the problem.
+    expected:
+      score: 0
+      confidence: 0.25
+      evidence_ids: []
+      reason: "Zero retrieved sources or complaints confirm this problem (n_sources=0, complaint_count=0)."
+  - input: >
+      FICTIONAL IDEA: PuddleCast (automated podcast chapter splitter for micro-studios).
+      FEATURES: n_sources=1, n_platforms=1, complaint_count=1, trend_growth=0.02.
+      EVIDENCE: [card_sample_dp1#c0] One 18-month-old forum post wishing chapter markers took less time.
+    expected:
+      score: 1
+      confidence: 0.45
+      evidence_ids: ["card_sample_dp1#c0"]
+      reason: "Only one old mention on a single platform (card_sample_dp1#c0) with near-zero growth."
+  - input: >
+      FICTIONAL IDEA: CrumbLedger (bakery allergen label generator).
+      FEATURES: n_sources=2, n_platforms=1, complaint_count=3, trend_growth=0.07.
+      EVIDENCE: [card_sample_dp2#c0] 'Checking ingredient updates manually takes an hour.' [card_sample_dp2#c1] 'Spreadsheet macros break on sub-recipes.'
+    expected:
+      score: 2
+      confidence: 0.60
+      evidence_ids: ["card_sample_dp2#c0", "card_sample_dp2#c1"]
+      reason: "Two sources on one platform show 3 complaints (card_sample_dp2#c0, card_sample_dp2#c1) with slow growth (0.07)."
+  - input: >
+      FICTIONAL IDEA: MothDeploy (preview-branch database seeder for small SaaS teams).
+      FEATURES: n_sources=3, n_platforms=2, complaint_count=5, trend_growth=0.11.
+      EVIDENCE: [card_sample_dp3#c0] 'PR preview DB resets fail weekly.' [card_sample_dp3#c1] 'Maintaining seed scripts slows reviews.' [card_sample_dp3#c2] 'Need anonymized prod snapshots.'
+    expected:
+      score: 3
+      confidence: 0.72
+      evidence_ids: ["card_sample_dp3#c0", "card_sample_dp3#c1", "card_sample_dp3#c2"]
+      reason: "Three sources on two platforms report 5 recurring complaints (card_sample_dp3#c0..c2) with 0.11 growth."
+  - input: >
+      FICTIONAL IDEA: KiteRoster (shift-swap coordinator for campus clinics).
+      FEATURES: n_sources=4, n_platforms=2, complaint_count=8, trend_growth=0.22.
+      EVIDENCE: [card_sample_dp4#c0] 'Group texts drop shift changes.' [card_sample_dp4#c1] 'Built an Airtable hack to track swaps.' [card_sample_dp4#c2] 'Payroll mismatches happen monthly.' [card_sample_dp4#c3] 'We would pay for reliable audit logs.'
+    expected:
+      score: 4
+      confidence: 0.84
+      evidence_ids: ["card_sample_dp4#c0", "card_sample_dp4#c1", "card_sample_dp4#c2", "card_sample_dp4#c3"]
+      reason: "Four sources on two platforms document 8 complaints and manual workarounds (card_sample_dp4#c0..c3) with 0.22 growth."
+  - input: >
+      FICTIONAL IDEA: TimberTrace (automated invoice reconciliation for freight brokers).
+      FEATURES: n_sources=6, n_platforms=3, complaint_count=14, trend_growth=0.38.
+      EVIDENCE: [card_sample_dp5#c0] 'Detention fee disputes cost us $4k/month.' [card_sample_dp5#c1] 'Hired a temp just to match PDFs.' [card_sample_dp5#c2] 'Paying $300/mo for broken OCR.' [card_sample_dp5#c3] 'Every broker in our thread hits this daily.'
+    expected:
+      score: 5
+      confidence: 0.92
+      evidence_ids: ["card_sample_dp5#c0", "card_sample_dp5#c1", "card_sample_dp5#c2", "card_sample_dp5#c3"]
+      reason: "Six independent sources across three platforms cite 14 urgent paid-workaround complaints (card_sample_dp5#c0..c3) with 0.38 growth."
