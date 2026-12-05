@@ -1,87 +1,154 @@
-name: pr-checks
+﻿name: pr-checks
 
 on:
   pull_request:
-    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [ci/pr-checks, feat/k8s]
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  python-quality:
+    name: Python quality (ruff, mypy, pytest)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
-        run: pip install --no-cache-dir -r requirements-dev.txt
-      - name: Lint and type check
-        run: |
-          ruff check .
-          mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src services/orchestrator/src prompts services/ideation/src jobs/finetune services/scorer/src
-      - name: Verify exported JSON schemas are up to date
+          cache: pip
+          cache-dependency-path: |
+            requirements-ci.txt
+            requirements-dev.txt
+      - name: Install Python test dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Install shared schemas
+        run: python -m pip install -e libs/schemas
+      - name: Ruff
+        run: ruff check .
+      - name: Mypy
+        run: mypy
+      - name: Verify exported JSON schemas
         run: |
           python -m shared.schemas.export
-          git diff --exit-code schemas/json
-      - name: Run unit tests
+          git diff --exit-code -- schemas/json
+      - name: All service and job tests
         run: pytest -q
 
-  docker:
+  ui-component-tests:
+    name: UI component tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: services/ui/package-lock.json
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npm run build
+
+  retrieval-quality:
+    name: Retrieval quality gate
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: idea_validator
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d idea_validator"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/idea_validator
+      HF_HOME: ${{ runner.temp }}/hf-cache
+      FASTEMBED_CACHE_PATH: ${{ runner.temp }}/hf-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/hf-cache
+          key: fastembed-${{ runner.os }}-bge-small-v1-minilm-v1
+      - run: python -m pip install -r requirements-ci.txt
+      - run: python -m pip install -e libs/schemas
+      - name: Ingest tracked retrieval corpus
+        run: python -m jobs.ingestion.src.cli --hash-embedder --skip-snapshot --skip-drift
+      - name: Enforce hybrid recall baseline
+        run: pytest -q eval/retrieval/test_retrieval_gate.py
+
+  container-images:
+    name: Build and scan all container images
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build verdict service image from repo root
-        run: docker build -f services/verdict/Dockerfile -t verdict:${{ github.sha }} .
-      - name: Scan verdict image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
+      - uses: docker/setup-buildx-action@v3
+      - name: Build every repo-root image tagged with the commit SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS='|' read -r name dockerfile; do
+            docker buildx build --load --cache-from type=gha,scope="$name" \
+              --cache-to type=gha,mode=max,scope="$name" \
+              -f "$dockerfile" -t "idea-validator/$name:${GITHUB_SHA}" .
+          done <<'IMAGES'
+          gateway|services/gateway/Dockerfile
+          ui|services/ui/Dockerfile
+          profile|services/profile/Dockerfile
+          orchestrator|services/orchestrator/Dockerfile
+          tools|services/tools/Dockerfile
+          scouts|services/scouts/Dockerfile
+          kb|services/kb/Dockerfile
+          analyst|services/analyst/Dockerfile
+          ideation|services/ideation/Dockerfile
+          validators|services/validators/Dockerfile
+          model-server|services/scorer/Dockerfile
+          verdict|services/verdict/Dockerfile
+          critic|services/critic/Dockerfile
+          agentops|services/agentops/Dockerfile
+          ingestion|jobs/ingestion/Dockerfile
+          finetune-jobs|jobs/finetune/Dockerfile
+          IMAGES
+      - name: Trivy scan all images (fail on CRITICAL)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.63.0 \
+            image --exit-code 1 --severity CRITICAL "idea-validator/gateway:${GITHUB_SHA}"
+          for name in ui profile orchestrator tools scouts kb analyst ideation validators model-server verdict critic agentops ingestion finetune-jobs; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.63.0 \
+              image --exit-code 1 --severity CRITICAL "idea-validator/$name:${GITHUB_SHA}"
+          done
+
+  kubernetes-schema:
+    name: Kubernetes schema validation (kubeconform)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
         with:
-          image-ref: "verdict:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-      - name: Build validators service image from repo root
-        run: docker build -f services/validators/Dockerfile -t validators:${{ github.sha }} .
-      - name: Scan validators image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "validators:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-      - name: Build critic service image from repo root
-        run: docker build -f services/critic/Dockerfile -t critic:${{ github.sha }} .
-      - name: Scan critic image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "critic:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-      - name: Build analyst service image from repo root
-        run: docker build -f services/analyst/Dockerfile -t analyst:${{ github.sha }} .
-      - name: Scan analyst image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "analyst:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-      - name: Build orchestrator service image from repo root
-        run: docker build -f services/orchestrator/Dockerfile -t orchestrator:${{ github.sha }} .
-      - name: Scan orchestrator image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "orchestrator:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-      - name: Build ideation service image from repo root
-        run: docker build -f services/ideation/Dockerfile -t ideation:${{ github.sha }} .
-      - name: Scan ideation image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "ideation:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-      - name: Build scorer service image from repo root
-        run: docker build -f services/scorer/Dockerfile -t scorer:${{ github.sha }} .
-      - name: Scan scorer image for critical vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "scorer:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
+          version: "v1.32.0"
+      - name: Install kubeconform
+        shell: bash
+        run: |
+          curl -fsSLo /tmp/kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          sudo install /tmp/kubeconform /usr/local/bin/kubeconform
+      - name: Validate rendered Kustomize resources
+        run: kubectl kustomize k8s | kubeconform -strict -summary -kubernetes-version 1.32.0 -ignore-missing-schemas
+
