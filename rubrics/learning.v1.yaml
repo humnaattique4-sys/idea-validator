@@ -1,0 +1,71 @@
+dimension: learning
+version: 1
+scale: 0-5   # higher is better for the student
+anchors:
+  0: "No learning or CV value: target_skill_overlap == 0.0, portfolio_novelty < 0.10 (trivial static CRUD clone), complexity_fit < 0.20, and domain_interest_match == 0.0."
+  1: "Minimal growth: target_skill_overlap is 0.01-0.24, portfolio_novelty is 0.10-0.29, complexity_fit is 0.20-0.39, and domain_interest_match < 0.25."
+  2: "Routine practice only: target_skill_overlap is 0.25-0.44, portfolio_novelty is 0.30-0.49, complexity_fit is 0.40-0.59, and domain_interest_match is 0.25-0.49."
+  3: "Solid semester project: target_skill_overlap is 0.45-0.64, portfolio_novelty is 0.50-0.69, complexity_fit is 0.60-0.79, and domain_interest_match is 0.50-0.69."
+  4: "Strong portfolio builder: target_skill_overlap is 0.65-0.84, portfolio_novelty is 0.70-0.84 (deployed multi-component app), complexity_fit is 0.80-0.94, and domain_interest_match >= 0.70."
+  5: "Standout capstone: target_skill_overlap >= 0.85, portfolio_novelty >= 0.85 (CI/CD + evaluation metrics + production deployment), complexity_fit >= 0.95, and domain_interest_match >= 0.85."
+features:
+  - target_skill_overlap
+  - portfolio_novelty
+  - complexity_fit
+  - domain_interest_match
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: >
+      FICTIONAL IDEA: StaticLinkList (basic HTML linktree clone for a student targeting ML/K8s).
+      FEATURES: target_skill_overlap=0.0, portfolio_novelty=0.05, complexity_fit=0.10, domain_interest_match=0.0.
+      EVIDENCE: [card_sample_ln0#c0] 'Profile lists python/k8s/ml interests; static link page exercises none of them.'
+    expected:
+      score: 0
+      confidence: 0.92
+      evidence_ids: ["card_sample_ln0#c0"]
+      reason: "Zero overlap with target skills or stated interests and negligible portfolio novelty (card_sample_ln0#c0)."
+  - input: >
+      FICTIONAL IDEA: DarkNotePad (single-user notes wrapper).
+      FEATURES: target_skill_overlap=0.15, portfolio_novelty=0.18, complexity_fit=0.25, domain_interest_match=0.20.
+      EVIDENCE: [card_sample_ln1#c0] 'Uses basic React state only without backend persistence or evaluation.'
+    expected:
+      score: 1
+      confidence: 0.84
+      evidence_ids: ["card_sample_ln1#c0"]
+      reason: "Exercises only 15% of target skills with low portfolio differentiation (card_sample_ln1#c0)."
+  - input: >
+      FICTIONAL IDEA: CrumbLedger (simple bakery recipe PDF exporter).
+      FEATURES: target_skill_overlap=0.35, portfolio_novelty=0.40, complexity_fit=0.50, domain_interest_match=0.30.
+      EVIDENCE: [card_sample_ln2#c0] 'Practices Python backend templating but omits cloud deployment or domain focus.'
+    expected:
+      score: 2
+      confidence: 0.78
+      evidence_ids: ["card_sample_ln2#c0"]
+      reason: "Modest 0.35 target skill overlap without standout systems depth (card_sample_ln2#c0)."
+  - input: >
+      FICTIONAL IDEA: KiteRoster (FastAPI + React shift scheduler for campus clinics).
+      FEATURES: target_skill_overlap=0.58, portfolio_novelty=0.60, complexity_fit=0.72, domain_interest_match=0.60.
+      EVIDENCE: [card_sample_ln3#c0] 'Combines student stack (Python/React) with role-based scheduling constraints.'
+    expected:
+      score: 3
+      confidence: 0.82
+      evidence_ids: ["card_sample_ln3#c0"]
+      reason: "Good 0.58 skill overlap and realistic scheduling complexity suited for a semester build (card_sample_ln3#c0)."
+  - input: >
+      FICTIONAL IDEA: MothDeploy (Kubernetes preview-environment database seeder with webhook pipeline).
+      FEATURES: target_skill_overlap=0.78, portfolio_novelty=0.79, complexity_fit=0.88, domain_interest_match=0.80.
+      EVIDENCE: [card_sample_ln4#c0] 'Hands-on Postgres migrations, webhook orchestration, and containerized testing align with devtools interests.'
+    expected:
+      score: 4
+      confidence: 0.88
+      evidence_ids: ["card_sample_ln4#c0"]
+      reason: "High 0.78 target skill overlap and deployed container workflow make a strong CV artifact (card_sample_ln4#c0)."
+  - input: >
+      FICTIONAL IDEA: ReefSensorQA (time-series anomaly detector with RAG diagnostics and K8s telemetry).
+      FEATURES: target_skill_overlap=0.92, portfolio_novelty=0.90, complexity_fit=0.96, domain_interest_match=0.90.
+      EVIDENCE: [card_sample_ln5#c0] 'Exercises Python, ML evaluation, RAG retrieval, and Kubernetes monitoring end to end.'
+    expected:
+      score: 5
+      confidence: 0.93
+      evidence_ids: ["card_sample_ln5#c0"]
+      reason: "Matches 92% of target skills with full evaluation harness and production deployment depth (card_sample_ln5#c0)."

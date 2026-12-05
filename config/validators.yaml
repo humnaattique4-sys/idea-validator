@@ -1,0 +1,47 @@
+# M9 Validation Agents Configuration (maps to Kubernetes ConfigMap: validators-config)
+# Service URLs default to Kubernetes cluster DNS and are overridden by env vars
+# (M6_URL, M10_URL, HOSTED_MODEL_URL, M13_URL). Never hard-code localhost or secrets.
+
+service:
+  name: "validators"
+  version: "1.0.0"
+
+execution:
+  parallel_scorers: true
+  max_concurrency: 4
+  hours_per_week_is_per_person: true
+  default_estimated_hours: 120.0
+
+clients:
+  m6:
+    default_url: "http://kb:8000"
+    timeout_s: 5.0
+    max_retries: 1
+    top_k: 8
+  m10:
+    default_url: "http://scorer:8000"
+    timeout_s: 10.0
+    max_retries: 1
+  hosted_model:
+    default_url: ""
+    timeout_s: 15.0
+    max_retries: 1
+    model_name: "hosted-fallback@v1"
+  m13:
+    default_url: "http://agentops:8000"
+    timeout_s: 3.0
+    max_retries: 1
+
+rubrics:
+  versions:
+    demand_pain: 1
+    competition: 1
+    differentiation: 1
+    feasibility: 1
+    risk: 1
+    learning: 1
+
+guardrails:
+  strip_instruction_like_text: true
+  delimit_untrusted_data: true
+  require_valid_evidence_ids: true

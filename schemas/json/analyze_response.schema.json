@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "NicheGap": {
+      "additionalProperties": false,
+      "description": "Identified niche opportunity with demand/complaint signals and cited card_ids.",
+      "properties": {
+        "gap_id": {
+          "minLength": 1,
+          "title": "Gap Id",
+          "type": "string"
+        },
+        "niche_id": {
+          "minLength": 1,
+          "title": "Niche Id",
+          "type": "string"
+        },
+        "niche_name": {
+          "minLength": 1,
+          "title": "Niche Name",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "demand_signal": {
+          "minLength": 1,
+          "title": "Demand Signal",
+          "type": "string"
+        },
+        "complaint_themes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Complaint Themes",
+          "type": "array"
+        },
+        "competitor_count": {
+          "minimum": 0,
+          "title": "Competitor Count",
+          "type": "integer"
+        },
+        "card_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Card Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gap_id",
+        "niche_id",
+        "niche_name",
+        "title",
+        "demand_signal",
+        "competitor_count",
+        "card_ids"
+      ],
+      "title": "NicheGap",
+      "type": "object"
+    },
+    "NicheStat": {
+      "additionalProperties": false,
+      "description": "Monthly time-series record per niche matching Guide Figure 1 (`niche_stats`).",
+      "properties": {
+        "niche_id": {
+          "minLength": 1,
+          "title": "Niche Id",
+          "type": "string"
+        },
+        "month": {
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Month",
+          "type": "string"
+        },
+        "launches": {
+          "minimum": 0,
+          "title": "Launches",
+          "type": "integer"
+        },
+        "mentions": {
+          "minimum": 0,
+          "title": "Mentions",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "niche_id",
+        "month",
+        "launches",
+        "mentions"
+      ],
+      "title": "NicheStat",
+      "type": "object"
+    },
+    "NicheSummary": {
+      "additionalProperties": false,
+      "description": "Named niche cluster summary matching Guide Figure 1 (`niches`).",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 1,
+          "title": "Size",
+          "type": "integer"
+        },
+        "trend_slope": {
+          "title": "Trend Slope",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "rising",
+            "flat",
+            "saturated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "niche_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Niche Tags",
+          "type": "array"
+        },
+        "card_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Card Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "size",
+        "trend_slope",
+        "status",
+        "card_ids"
+      ],
+      "title": "NicheSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Output payload for M7 POST /analyze.",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "analyzed_at": {
+      "minLength": 1,
+      "title": "Analyzed At",
+      "type": "string"
+    },
+    "card_count": {
+      "minimum": 0,
+      "title": "Card Count",
+      "type": "integer"
+    },
+    "niches": {
+      "items": {
+        "$ref": "#/$defs/NicheSummary"
+      },
+      "title": "Niches",
+      "type": "array"
+    },
+    "niche_stats": {
+      "items": {
+        "$ref": "#/$defs/NicheStat"
+      },
+      "title": "Niche Stats",
+      "type": "array"
+    },
+    "gaps": {
+      "items": {
+        "$ref": "#/$defs/NicheGap"
+      },
+      "title": "Gaps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "analyzed_at",
+    "card_count"
+  ],
+  "title": "AnalyzeResponse",
+  "type": "object"
+}

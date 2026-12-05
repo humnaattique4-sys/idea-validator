@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for M7 POST /trend-growth (trend_growth is null if unmatched).",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "matched": {
+      "title": "Matched",
+      "type": "boolean"
+    },
+    "trend_growth": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trend Growth"
+    },
+    "niche_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Niche Id"
+    },
+    "niche_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Niche Name"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "rising",
+            "flat",
+            "saturated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "card_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Card Ids",
+      "type": "array"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "matched",
+    "reason"
+  ],
+  "title": "TrendGrowthResponse",
+  "type": "object"
+}

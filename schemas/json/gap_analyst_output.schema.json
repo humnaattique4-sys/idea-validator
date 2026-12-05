@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "GapAnalystEnrichment": {
+      "additionalProperties": false,
+      "description": "Evidence-backed complaints and missing features added by Gap Analyst.",
+      "properties": {
+        "idea_id": {
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "complaints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Complaints",
+          "type": "array"
+        },
+        "missing_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Features",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "idea_id"
+      ],
+      "title": "GapAnalystEnrichment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Validated JSON output schema for the Gap Analyst agent.",
+  "properties": {
+    "enrichments": {
+      "items": {
+        "$ref": "#/$defs/GapAnalystEnrichment"
+      },
+      "title": "Enrichments",
+      "type": "array"
+    }
+  },
+  "title": "GapAnalystOutput",
+  "type": "object"
+}
