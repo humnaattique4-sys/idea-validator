@@ -1,0 +1,285 @@
+{
+  "$defs": {
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "Retrieved evidence chunk citing its parent card (Guide Section 2.2).",
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "card_id": {
+          "minLength": 1,
+          "title": "Card Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "minLength": 1,
+          "title": "Retrieved At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "card_id",
+        "quote",
+        "source",
+        "url",
+        "retrieved_at"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "IdeaCard": {
+      "additionalProperties": false,
+      "description": "Normalized idea card stored in the M6 Knowledge Base (Guide Section 2.1).",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "problem": {
+          "title": "Problem",
+          "type": "string"
+        },
+        "customer": {
+          "title": "Customer",
+          "type": "string"
+        },
+        "niche_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Niche Tags",
+          "type": "array"
+        },
+        "stage": {
+          "default": "unknown",
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "funding_usd": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "ge": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Funding Usd"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "published_at": {
+          "minLength": 1,
+          "title": "Published At",
+          "type": "string"
+        },
+        "fetched_at": {
+          "minLength": 1,
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "summary",
+        "problem",
+        "customer",
+        "source",
+        "url",
+        "published_at",
+        "fetched_at",
+        "text"
+      ],
+      "title": "IdeaCard",
+      "type": "object"
+    },
+    "StudentProfile": {
+      "additionalProperties": false,
+      "description": "Student constraints and goal stored in M2 (Guide Section 2.1).",
+      "properties": {
+        "user_id": {
+          "minLength": 1,
+          "title": "User Id",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "hours_per_week": {
+          "exclusiveMinimum": 0,
+          "maximum": 168,
+          "title": "Hours Per Week",
+          "type": "number"
+        },
+        "weeks_available": {
+          "exclusiveMinimum": 0,
+          "maximum": 520,
+          "title": "Weeks Available",
+          "type": "number"
+        },
+        "team_size": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Team Size",
+          "type": "integer"
+        },
+        "compute": {
+          "enum": [
+            "laptop",
+            "free_gpu",
+            "paid"
+          ],
+          "title": "Compute",
+          "type": "string"
+        },
+        "goal": {
+          "enum": [
+            "startup",
+            "portfolio",
+            "course_project"
+          ],
+          "title": "Goal",
+          "type": "string"
+        },
+        "interests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interests",
+          "type": "array"
+        }
+      },
+      "required": [
+        "user_id",
+        "hours_per_week",
+        "weeks_available",
+        "team_size",
+        "compute",
+        "goal"
+      ],
+      "title": "StudentProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Input payload for M10 POST /score matching M9 HttpM10Client.",
+  "properties": {
+    "rubric": {
+      "additionalProperties": true,
+      "title": "Rubric",
+      "type": "object"
+    },
+    "rubric_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rubric Version"
+    },
+    "idea": {
+      "$ref": "#/$defs/IdeaCard"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "features": {
+      "additionalProperties": true,
+      "title": "Features",
+      "type": "object"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StudentProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prompt_context": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Context"
+    }
+  },
+  "required": [
+    "rubric",
+    "idea"
+  ],
+  "title": "ScoreRequest",
+  "type": "object"
+}

@@ -30,6 +30,7 @@ from shared.schemas import (
     NicheStat,
     ProposedIdea,
     RunStatus,
+    ScoreRequest,
     StudentProfile,
     TraceRecord,
     TrendGrowthRequest,
@@ -498,3 +499,26 @@ def test_ideation_schemas_require_citations() -> None:
         niche="devtools",
     )
     assert gen_req.niche == "devtools"
+
+
+def test_scorer_request_schema_requires_dimension() -> None:
+    req = ScoreRequest.model_validate(
+        {
+            "rubric": {"dimension": "demand_pain", "version": 1},
+            "idea": {
+                "id": "card_1",
+                "name": "ClinicSync",
+                "summary": "Sync tool",
+                "problem": "CSV errors",
+                "customer": "Clinics",
+                "source": "hackernews",
+                "url": "https://news.ycombinator.com/item?id=1",
+                "published_at": "2026-10-01",
+                "fetched_at": "2026-11-10",
+                "text": "Sync tool text",
+            },
+            "evidence": [],
+        }
+    )
+    assert req.dimension.value == "demand_pain"
+    assert req.resolved_rubric_version == "demand_pain@v1"
