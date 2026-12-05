@@ -52,6 +52,7 @@ pipeline {
         }
 
         stage('Push') {
+            when { expression { params.REGISTRY?.trim() } }
             steps {
                 sh '''
                     set -e
