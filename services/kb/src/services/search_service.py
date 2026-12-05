@@ -83,13 +83,20 @@ class SearchService:
         t0 = time.perf_counter()
         self._cache.search_requests_total += 1
 
-        filters = (
-            request.filters
+        raw_filters = (
+            request.filters.model_dump(mode="python", exclude_none=True)
             if isinstance(request.filters, SearchFilters)
-            else SearchFilters.model_validate(request.filters)
+            else dict(request.filters)
         )
+        # M3's established client sends niche_tags and top_k inside `filters`.
+        # Normalize those aliases here while keeping SearchFilters strict elsewhere.
+        nested_top_k = raw_filters.pop("top_k", request.top_k)
+        if "niche_tags" in raw_filters and "niche" not in raw_filters:
+            raw_filters["niche"] = raw_filters.pop("niche_tags")
+        filters = SearchFilters.model_validate(raw_filters)
+        top_k = int(nested_top_k)
         cache_key = self._cache.build_search_key(
-            request.query, filters.model_dump(mode="json"), request.top_k
+            request.query, filters.model_dump(mode="json"), top_k
         )
 
         if use_cache and mode == "hybrid":
@@ -108,11 +115,11 @@ class SearchService:
         if mode == "vector":
             qvec = self._embedder.embed_query(request.query)
             candidates = self._repo.vector_search(
-                qvec, filters, limit=max(request.top_k, self._candidate_limit)
+                qvec, filters, limit=max(top_k, self._candidate_limit)
             )
         elif mode == "keyword":
             candidates = self._repo.keyword_search(
-                request.query, filters, limit=max(request.top_k, self._candidate_limit)
+                request.query, filters, limit=max(top_k, self._candidate_limit)
             )
         else:
             qvec = self._embedder.embed_query(request.query)
@@ -146,7 +153,7 @@ class SearchService:
                 url=c.url,
                 retrieved_at=now_iso,
             )
-            for c in candidates[: request.top_k]
+            for c in candidates[:top_k]
         ]
 
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)

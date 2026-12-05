@@ -17,7 +17,7 @@ class KBCacheRepository:
 
     def __init__(self, redis_url: str, *, ttl_seconds: int = 600) -> None:
         self._ttl = ttl_seconds
-        self._client: redis.Redis | None = None
+        self._client: redis.Redis[Any] | None = None
         if redis_url:
             self._client = redis.Redis.from_url(redis_url, decode_responses=True)
 
