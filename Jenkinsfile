@@ -21,7 +21,6 @@ pipeline {
     }
 
     environment {
-        TAG = ''
         NAMESPACE = 'idea-validator'
         GATEWAY_IMAGE = 'idea-validator/gateway'
         UI_IMAGE = 'idea-validator/ui'
