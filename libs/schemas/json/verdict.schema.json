@@ -1,0 +1,421 @@
+{
+  "$defs": {
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    },
+    "DimensionScore": {
+      "additionalProperties": false,
+      "description": "Evidence-backed dimension score from M9/M10 (Guide Section 2.2).",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "features": {
+          "additionalProperties": true,
+          "title": "Features",
+          "type": "object"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence_ids",
+        "reason",
+        "rubric_version",
+        "model"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "GateResults": {
+      "additionalProperties": false,
+      "description": "Hard gate results in Guide Section 2.3 format.",
+      "properties": {
+        "duplicate": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Duplicate",
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "feasibility": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "risk": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Risk",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "feasibility",
+        "risk",
+        "duplicate"
+      ],
+      "title": "GateResults",
+      "type": "object"
+    },
+    "SensitivitySummary": {
+      "additionalProperties": false,
+      "description": "Perturbation summary across weight and score sensitivity runs (Guide Section 2.3).",
+      "properties": {
+        "flipped": {
+          "minimum": 0,
+          "title": "Flipped",
+          "type": "integer"
+        },
+        "flipped_cases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flipped Cases",
+          "type": "array"
+        },
+        "runs": {
+          "minimum": 0,
+          "title": "Runs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "runs",
+        "flipped"
+      ],
+      "title": "SensitivitySummary",
+      "type": "object"
+    },
+    "ThresholdSnapshot": {
+      "additionalProperties": false,
+      "description": "Threshold values applied to produce the verdict (Guide Section 2.3).",
+      "properties": {
+        "T_go": {
+          "title": "T Go",
+          "type": "number"
+        },
+        "T_no": {
+          "title": "T No",
+          "type": "number"
+        },
+        "floor": {
+          "title": "Floor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "T_go",
+        "T_no",
+        "floor"
+      ],
+      "title": "ThresholdSnapshot",
+      "type": "object"
+    },
+    "VerdictVersions": {
+      "additionalProperties": false,
+      "description": "Version tags recorded on every verdict (Guide Section 2.3).",
+      "properties": {
+        "engine": {
+          "minLength": 1,
+          "title": "Engine",
+          "type": "string"
+        },
+        "profile_weights": {
+          "minLength": 1,
+          "title": "Profile Weights",
+          "type": "string"
+        },
+        "rubrics": {
+          "minLength": 1,
+          "title": "Rubrics",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "rubrics",
+        "profile_weights"
+      ],
+      "title": "VerdictVersions",
+      "type": "object"
+    },
+    "WhatIfSuggestion": {
+      "additionalProperties": false,
+      "description": "Proposed minimal change that yields GO (Guide Section 2.3).",
+      "properties": {
+        "change": {
+          "minLength": 1,
+          "title": "Change",
+          "type": "string"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "new_dimension_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Dimension Score"
+        },
+        "new_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "New Score",
+          "type": "number"
+        },
+        "new_stability": {
+          "anyOf": [
+            {
+              "enum": [
+                "STABLE",
+                "BORDERLINE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Stability"
+        },
+        "new_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "New Verdict",
+          "type": "string"
+        },
+        "target_scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/DimensionName"
+          },
+          "title": "Target Scores",
+          "type": "object"
+        }
+      },
+      "required": [
+        "change",
+        "new_score",
+        "new_verdict"
+      ],
+      "title": "WhatIfSuggestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Deterministic verdict output from M11 (Guide Section 2.3).",
+  "properties": {
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "gate_reasons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Gate Reasons",
+      "type": "object"
+    },
+    "gates": {
+      "$ref": "#/$defs/GateResults"
+    },
+    "idea_id": {
+      "minLength": 1,
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    },
+    "scores": {
+      "items": {
+        "$ref": "#/$defs/DimensionScore"
+      },
+      "title": "Scores",
+      "type": "array"
+    },
+    "sensitivity": {
+      "$ref": "#/$defs/SensitivitySummary"
+    },
+    "stability": {
+      "enum": [
+        "STABLE",
+        "BORDERLINE"
+      ],
+      "title": "Stability",
+      "type": "string"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/ThresholdSnapshot"
+    },
+    "verdict": {
+      "enum": [
+        "GO",
+        "PIVOT",
+        "NO-GO",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "verdict_reason": {
+      "default": "",
+      "title": "Verdict Reason",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "versions": {
+      "$ref": "#/$defs/VerdictVersions"
+    },
+    "weakest_dimension": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DimensionName"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "weights": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Weights",
+      "type": "object"
+    },
+    "what_would_make_go": {
+      "items": {
+        "$ref": "#/$defs/WhatIfSuggestion"
+      },
+      "title": "What Would Make Go",
+      "type": "array"
+    }
+  },
+  "required": [
+    "idea_id",
+    "version",
+    "run_id",
+    "verdict",
+    "stability",
+    "score",
+    "confidence",
+    "gates",
+    "weights",
+    "thresholds",
+    "scores",
+    "sensitivity",
+    "versions"
+  ],
+  "title": "Verdict",
+  "type": "object"
+}

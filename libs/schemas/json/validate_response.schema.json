@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for M1/M3 POST /validate.",
+  "properties": {
+    "idea_id": {
+      "minLength": 1,
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "default": "queued",
+      "enum": [
+        "queued",
+        "running",
+        "waiting_approval",
+        "waiting_answer",
+        "completed",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "idea_id"
+  ],
+  "title": "ValidateResponse",
+  "type": "object"
+}

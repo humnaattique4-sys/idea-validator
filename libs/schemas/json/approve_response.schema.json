@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for M1/M3 POST /runs/{id}/approve.",
+  "properties": {
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "waiting_approval",
+        "waiting_answer",
+        "completed",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "approved",
+    "status"
+  ],
+  "title": "ApproveResponse",
+  "type": "object"
+}

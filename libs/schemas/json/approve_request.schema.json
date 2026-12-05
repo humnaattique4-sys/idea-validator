@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "description": "Input payload for M1/M3 POST /runs/{id}/approve.",
+  "properties": {
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "approved"
+  ],
+  "title": "ApproveRequest",
+  "type": "object"
+}

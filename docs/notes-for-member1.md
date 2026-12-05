@@ -1,0 +1,28 @@
+# Notes for Member 1
+
+Action items and interface decisions needed before Phase 2 integration.
+
+## 1. M6 `POST /search` vs `IdeaCard` retrieval (`services/analyst/src/clients/http_clients.py`, `services/ideation/src/clients/http_clients.py`)
+- **Files & lines:**
+  - `services/analyst/src/clients/http_clients.py` lines 20-41 (`HttpM6Client.fetch_cards`)
+  - `services/ideation/src/clients/http_clients.py` lines 31-51 (`HttpM6Client.fetch_cards`)
+- **Problem:** Both M7 and M8 call `M6 POST /search` with `{"query": "*", "filters": {}}` and expect `IdeaCard` objects under `"cards"` or `"items"`. However, M9 (`services/validators/src/clients/http_clients.py` lines 25-44) calls `M6 POST /search` expecting `EvidenceItem` objects under `"items"` (matching Guide Section 3: *"M6 POST /search: Returns ranked evidence items with ids"*).
+- **Decision (2026-12-04):** M6 will expose `GET /cards` (query params: `source`, `niche`, `date_from`, `date_to`, `limit`, `offset`) returning `CardsListResponse` (`cards: list[IdeaCard]`, `total`, `limit`, `offset`). `POST /search` stays `EvidenceItem`-only. Please update M7 and M8 `fetch_cards()` to call `GET /cards` instead of `POST /search` with `query="*"`.
+
+## 2. Service URL Environment Variable Names (`.env.example`, `config/*.yaml`)
+- **Files & lines:**
+  - `.env.example` lines 8-12, 23-24 (`M6_URL`, `M10_URL`, `M13_URL`, `M7_URL`, `M12_URL`)
+- **Problem:** Your services read `M6_URL` and `M13_URL`, whereas our K8s/platform plan uses `KB_URL` and `AGENTOPS_URL` (and `TOOLS_URL`, `VERDICT_URL`, etc.).
+- **Decision (2026-12-04):** We have standardized on your convention everywhere: `M1_URL` ... `M13_URL` (plus `DATABASE_URL`, `REDIS_URL`). No changes needed in your `.env.example` or `config/*.yaml`.
+
+## 3. Shared Schemas Location (`shared/schemas/` vs `libs/schemas/`)
+- **Problem:** Your branches define schemas in `shared/schemas/` and export JSON schemas to `schemas/json/`. My Phase 1 deliverable creates an installable package at `libs/schemas/` (with `libs/schemas/json/`) reusing your exact model names and field definitions.
+- **Decision (2026-12-04):** `libs/schemas/` (`idea-validator-schemas`) is the single canonical schema package. Please switch imports in your modules from `shared/schemas/` to `libs/schemas/` after PR #1 merges.
+
+## 4. M8 WIP Branch Lint Errors (`origin/feat/m8-ideation`)
+- **Files & lines:**
+  - `services/ideation/src/clients/http_clients.py:3` (`I001` import sorting)
+  - `services/ideation/src/services/agent_runner.py:175` (`E501` line > 100 chars)
+  - `services/ideation/src/services/ideation_service.py:495` (`E501` line > 100 chars)
+- **Problem:** `ruff check .` fails with 3 errors on `feat/m8-ideation`.
+- **Suggested fix:** Run `ruff check --fix` and wrap the two long lines before opening the M8 PR.

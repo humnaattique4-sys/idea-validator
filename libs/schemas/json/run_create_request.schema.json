@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "description": "Payload to create a run record in M2.",
+  "properties": {
+    "idea_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idea Id"
+    },
+    "kind": {
+      "enum": [
+        "discover",
+        "validate"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "niche": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Niche"
+    },
+    "profile_version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "user_id": {
+      "minLength": 1,
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "user_id",
+    "kind"
+  ],
+  "title": "RunCreateRequest",
+  "type": "object"
+}
