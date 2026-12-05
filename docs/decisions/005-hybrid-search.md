@@ -1,4 +1,4 @@
-# ADR 001: Hybrid Search (pgvector + tsvector + RRF + Cross-Encoder Rerank)
+# ADR 005: Hybrid Search (pgvector + tsvector + RRF + Cross-Encoder Rerank)
 
 - **Date:** 2026-12-05
 - **Status:** Accepted
