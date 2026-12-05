@@ -1,0 +1,193 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: raw-data-seed
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: ingestion
+        app.kubernetes.io/name: raw-data-seed
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      nodeSelector:
+        phase6.idea-validator/raw-data: "true"
+      containers:
+        - name: seed
+          image: idea-validator/ingestion:IMAGE_SHA
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - "mkdir -p /shared && cp -an /app/seed-data/. /shared/ && touch /shared/.seeded && echo 'Tracked raw corpus copied to the persistent raw-data claim.'"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: raw-data
+              mountPath: /shared
+      volumes:
+        - name: raw-data
+          persistentVolumeClaim:
+            claimName: raw-data
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: initial-ingestion
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 3600
+  template:
+    metadata:
+      labels:
+        app: ingestion
+        app.kubernetes.io/name: initial-ingestion
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      nodeSelector:
+        phase6.idea-validator/raw-data: "true"
+      containers:
+        - name: ingestion
+          image: idea-validator/ingestion:IMAGE_SHA
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - "until [ -f /app/data/raw/.seeded ]; do sleep 2; done; exec python -m jobs.ingestion.src.cli"
+          envFrom:
+            - configMapRef:
+                name: service-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DATABASE_URL
+            - name: RAW_DATA_DIR
+              value: /app/data/raw
+            - name: DRIFT_RESULTS_DIR
+              value: /app/eval/results
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
+          volumeMounts:
+            - name: raw-data
+              mountPath: /app/data/raw
+      volumes:
+        - name: raw-data
+          persistentVolumeClaim:
+            claimName: raw-data
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-import
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: model-import
+        app.kubernetes.io/name: model-import
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: model-import
+          image: idea-validator/finetune-jobs:IMAGE_SHA
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/jobs/model_import.py"]
+          env:
+            - name: MODEL_ARTIFACT_PATH
+              value: /incoming/scorer-lora
+            - name: SCORER_MODEL_PATH
+              value: /models/scorer-lora
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: model-weights
+              mountPath: /models
+      volumes:
+        - name: model-weights
+          persistentVolumeClaim:
+            claimName: model-weights
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: retrieval-evaluation
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app: evaluation
+        app.kubernetes.io/name: evaluation
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      nodeSelector:
+        phase6.idea-validator/raw-data: "true"
+      containers:
+        - name: evaluation
+          image: idea-validator/kb:IMAGE_SHA
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "eval.retrieval.run_eval"]
+          envFrom:
+            - configMapRef:
+                name: service-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: DATABASE_URL
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 3Gi

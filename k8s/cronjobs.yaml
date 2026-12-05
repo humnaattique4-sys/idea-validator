@@ -1,0 +1,122 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scouts
+  namespace: idea-validator
+spec:
+  schedule: "15 */6 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 900
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app: scouts
+            app.kubernetes.io/name: scouts
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          nodeSelector:
+            phase6.idea-validator/raw-data: "true"
+          containers:
+            - name: scouts
+              image: idea-validator/scouts:IMAGE_SHA
+              imagePullPolicy: IfNotPresent
+              args: ["--source", "all", "--target", "10"]
+              envFrom:
+                - configMapRef:
+                    name: service-config
+              env:
+                - name: M5_URL
+                  value: http://tools:8000
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: app-secrets
+                      key: DATABASE_URL
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+              volumeMounts:
+                - name: raw-data
+                  mountPath: /app/data/raw
+          volumes:
+            - name: raw-data
+              persistentVolumeClaim:
+                claimName: raw-data
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingestion-and-drift
+  namespace: idea-validator
+spec:
+  schedule: "45 3 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 900
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600
+      template:
+        metadata:
+          labels:
+            app: ingestion
+            app.kubernetes.io/name: ingestion
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          nodeSelector:
+            phase6.idea-validator/raw-data: "true"
+          containers:
+            - name: ingestion
+              image: idea-validator/ingestion:IMAGE_SHA
+              imagePullPolicy: IfNotPresent
+              envFrom:
+                - configMapRef:
+                    name: service-config
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: app-secrets
+                      key: DATABASE_URL
+                - name: RAW_DATA_DIR
+                  value: /app/data/raw
+                - name: DRIFT_RESULTS_DIR
+                  value: /app/eval/results
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 512Mi
+                limits:
+                  cpu: "1"
+                  memory: 1536Mi
+              volumeMounts:
+                - name: raw-data
+                  mountPath: /app/data/raw
+          volumes:
+            - name: raw-data
+              persistentVolumeClaim:
+                claimName: raw-data
