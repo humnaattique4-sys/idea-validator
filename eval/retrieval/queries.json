@@ -1,0 +1,127 @@
+[
+  {
+    "id": "q01",
+    "query": "CLI proxy to reduce LLM token consumption for coding agents",
+    "relevant_card_ids": ["card_d07066251c23", "card_886299adc4b7"]
+  },
+  {
+    "id": "q02",
+    "query": "reverse proxy with built-in WAF for self-hosted apps",
+    "relevant_card_ids": ["card_7abe800ae630", "card_b696baa437e9"]
+  },
+  {
+    "id": "q03",
+    "query": "browser-local invoice generator with zero server uploads",
+    "relevant_card_ids": ["card_2ea2c9fd1ffb"]
+  },
+  {
+    "id": "q04",
+    "query": "open source API client alternative to Postman and Insomnia",
+    "relevant_card_ids": ["card_6c62a3115224", "card_1bc6057646c2", "card_d2c1461bdf73"]
+  },
+  {
+    "id": "q05",
+    "query": "AI agent for automated influencer outreach and campaigns",
+    "relevant_card_ids": ["card_4fff4d946e65"]
+  },
+  {
+    "id": "q06",
+    "query": "post-quantum TLS checker and network cryptography scanner",
+    "relevant_card_ids": ["card_58c88057e02c", "card_6841881efc62"]
+  },
+  {
+    "id": "q07",
+    "query": "markdown notes reader with git sync and access control",
+    "relevant_card_ids": ["card_4ad4127d3124"]
+  },
+  {
+    "id": "q08",
+    "query": "fast Rust replacement for Pandoc PDF conversion without TeX",
+    "relevant_card_ids": ["card_577d91c08063"]
+  },
+  {
+    "id": "q09",
+    "query": "turn any codebase into a queryable knowledge graph",
+    "relevant_card_ids": ["card_c290a2acf859", "card_ad4fec82cec4"]
+  },
+  {
+    "id": "q10",
+    "query": "text to CAD tool that measures generated parts",
+    "relevant_card_ids": ["card_501464d0fa36"]
+  },
+  {
+    "id": "q11",
+    "query": "AI voice and photo expense tracker app for iOS",
+    "relevant_card_ids": ["card_4d580bed8a56"]
+  },
+  {
+    "id": "q12",
+    "query": "free party multiplayer games in browser with room codes",
+    "relevant_card_ids": ["card_5e0ef5b0ad66"]
+  },
+  {
+    "id": "q13",
+    "query": "simulated sandbox environment to test AI agents before production",
+    "relevant_card_ids": ["card_85770dc56113", "card_99d7280499d0", "card_7eeaea405037"]
+  },
+  {
+    "id": "q14",
+    "query": "pay-as-you-go SEO and AI search optimization for agents",
+    "relevant_card_ids": ["card_512b4e75b22d"]
+  },
+  {
+    "id": "q15",
+    "query": "private AI journal app that cites your own entries",
+    "relevant_card_ids": ["card_90500fbd9584"]
+  },
+  {
+    "id": "q16",
+    "query": "self-hostable job queue alternative to BullMQ",
+    "relevant_card_ids": ["card_e6df865a2f06"]
+  },
+  {
+    "id": "q17",
+    "query": "real-time WebRTC audio rooms with whiteboards",
+    "relevant_card_ids": ["card_cfe6315f418e"]
+  },
+  {
+    "id": "q18",
+    "query": "C++ build system where build scripts are written in C++",
+    "relevant_card_ids": ["card_5b162e80b27e"]
+  },
+  {
+    "id": "q19",
+    "query": "automated sales outreach from buyer intent signals",
+    "relevant_card_ids": ["card_6ac43f9ad3d4", "card_10970fac9bf9"]
+  },
+  {
+    "id": "q20",
+    "query": "video and photo editor with templates for short reels",
+    "relevant_card_ids": ["card_dff5b13c1f00", "card_b5f9d269ead6"]
+  },
+  {
+    "id": "q21",
+    "query": "local-first AI coding workspace for Windows",
+    "relevant_card_ids": ["card_1c867408f7f8"]
+  },
+  {
+    "id": "q22",
+    "query": "convert any website article into an epub book",
+    "relevant_card_ids": ["card_5bc0a032c11f"]
+  },
+  {
+    "id": "q23",
+    "query": "Claude Code hooks to prevent agents from reading secrets",
+    "relevant_card_ids": ["card_cd4e3e32a9f4"]
+  },
+  {
+    "id": "q24",
+    "query": "headless browser automation API for Chrome and Firefox",
+    "relevant_card_ids": ["card_48c31e1ffa04"]
+  },
+  {
+    "id": "q25",
+    "query": "interactive system design concepts in Python",
+    "relevant_card_ids": ["card_6d54bc6612de"]
+  }
+]
