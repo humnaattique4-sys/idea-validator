@@ -1,5 +1,24 @@
 # Phase 6 platform
 
+## Ingress reachability (fixed)
+
+The UI was unreachable from the host for two reasons:
+
+1. The kind host port mappings (`8080 -> 80`, `8443 -> 443`) are attached to the
+   control-plane node, but the ingress-nginx controller pod was scheduled on the
+   worker. The control-plane node now carries `ingress-ready=true` and the
+   controller has a matching nodeSelector (`k8s/kind.yaml`, `scripts/kind-up.sh`).
+2. A single Ingress applied `rewrite-target: /$2` to both paths. The UI path
+   `/(.*)` has only one capture group, so every UI request was rewritten to `/`
+   and nginx returned `index.html` for `/config.js` and `/assets/*`. The UI and
+   API are now separate Ingress objects (`k8s/ingress.yaml`): `/` goes to the UI
+   without rewriting, `/api(/|$)(.*)` goes to the gateway with the `/api` prefix
+   stripped.
+
+Verified from the host: `GET http://localhost:8080/` returns the SPA,
+`/config.js` returns the runtime config, `/assets/index-*.js` returns
+`application/javascript`, and `/api/health` returns 200.
+
 ## Build and cluster state
 
 - Built all 16 service and job images from the repository root and tagged them `idea-validator/<name>:91864aa`.
