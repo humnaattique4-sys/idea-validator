@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "description": "Normalized idea card stored in the M6 Knowledge Base (Guide Section 2.1).",
+  "properties": {
+    "customer": {
+      "title": "Customer",
+      "type": "string"
+    },
+    "fetched_at": {
+      "minLength": 1,
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "funding_usd": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "ge": 0
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Funding Usd"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "niche_tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Niche Tags",
+      "type": "array"
+    },
+    "problem": {
+      "title": "Problem",
+      "type": "string"
+    },
+    "published_at": {
+      "minLength": 1,
+      "title": "Published At",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "stage": {
+      "default": "unknown",
+      "minLength": 1,
+      "title": "Stage",
+      "type": "string"
+    },
+    "summary": {
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "text": {
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "url": {
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "problem",
+    "customer",
+    "source",
+    "url",
+    "published_at",
+    "fetched_at",
+    "text"
+  ],
+  "title": "IdeaCard",
+  "type": "object"
+}

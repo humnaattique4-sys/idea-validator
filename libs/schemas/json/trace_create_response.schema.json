@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "description": "Acknowledgement returned by M13 POST /trace.",
+  "properties": {
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "const": "recorded",
+      "default": "recorded",
+      "title": "Status",
+      "type": "string"
+    },
+    "step_id": {
+      "minimum": 0,
+      "title": "Step Id",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run_id",
+    "step_id"
+  ],
+  "title": "TraceCreateResponse",
+  "type": "object"
+}

@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "description": "SSE event payload emitted by M3/M1 GET /runs/{id}/events.",
+  "properties": {
+    "agent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent"
+    },
+    "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+    },
+    "event": {
+      "enum": [
+        "agent_started",
+        "tool_call",
+        "llm_call",
+        "cost_update",
+        "approval_required",
+        "question",
+        "verdict",
+        "error",
+        "done"
+      ],
+      "title": "Event",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "seq": {
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "ts": {
+      "minLength": 1,
+      "title": "Ts",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "event",
+    "seq",
+    "ts"
+  ],
+  "title": "RunEvent",
+  "type": "object"
+}

@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for M1/M3 POST /discover.",
+  "properties": {
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "default": "queued",
+      "enum": [
+        "queued",
+        "running",
+        "waiting_approval",
+        "waiting_answer",
+        "completed",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id"
+  ],
+  "title": "DiscoverResponse",
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idea-validator-schemas"
+version = "0.1.0"
+description = "Shared Pydantic v2 schemas for Idea Validator"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.0,<3.0",
+]
+
+[tool.setuptools]
+package-dir = {"idea_validator_schemas" = "."}
+packages = ["idea_validator_schemas"]
