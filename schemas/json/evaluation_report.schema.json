@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    },
+    "FailureCaseSummary": {
+      "additionalProperties": false,
+      "description": "Real example where fine-tuning did not help, or explicit placeholder if unrun.",
+      "properties": {
+        "populated_from_real_results": {
+          "default": false,
+          "title": "Populated From Real Results",
+          "type": "boolean"
+        },
+        "example_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Example Id"
+        },
+        "idea_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Idea Id"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "human_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Score"
+        },
+        "finetuned_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finetuned Score"
+        },
+        "hosted_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hosted Score"
+        },
+        "base_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Score"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "explanation"
+      ],
+      "title": "FailureCaseSummary",
+      "type": "object"
+    },
+    "ModelEvalMetrics": {
+      "additionalProperties": false,
+      "description": "Aggregated evaluation metrics for a single model (Guide Section 6.3).",
+      "properties": {
+        "model_label": {
+          "enum": [
+            "base",
+            "finetuned",
+            "hosted"
+          ],
+          "title": "Model Label",
+          "type": "string"
+        },
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "total_examples": {
+          "minimum": 0,
+          "title": "Total Examples",
+          "type": "integer"
+        },
+        "mae": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mae"
+        },
+        "within_1_point_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Within 1 Point Rate",
+          "type": "number"
+        },
+        "valid_json_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Valid Json Rate",
+          "type": "number"
+        },
+        "real_evidence_id_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Real Evidence Id Rate",
+          "type": "number"
+        },
+        "avg_latency_ms": {
+          "minimum": 0.0,
+          "title": "Avg Latency Ms",
+          "type": "number"
+        },
+        "cost_per_score_usd": {
+          "minimum": 0.0,
+          "title": "Cost Per Score Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model_label",
+        "model_name",
+        "total_examples",
+        "within_1_point_rate",
+        "valid_json_rate",
+        "real_evidence_id_rate",
+        "avg_latency_ms",
+        "cost_per_score_usd"
+      ],
+      "title": "ModelEvalMetrics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full comparison report across base, fine-tuned, and hosted models.",
+  "properties": {
+    "dataset_path": {
+      "minLength": 1,
+      "title": "Dataset Path",
+      "type": "string"
+    },
+    "hand_checked_count": {
+      "minimum": 0,
+      "title": "Hand Checked Count",
+      "type": "integer"
+    },
+    "generated_at": {
+      "minLength": 1,
+      "title": "Generated At",
+      "type": "string"
+    },
+    "is_mock_run": {
+      "default": false,
+      "title": "Is Mock Run",
+      "type": "boolean"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/ModelEvalMetrics"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "failure_case": {
+      "$ref": "#/$defs/FailureCaseSummary"
+    }
+  },
+  "required": [
+    "dataset_path",
+    "hand_checked_count",
+    "generated_at",
+    "metrics",
+    "failure_case"
+  ],
+  "title": "EvaluationReport",
+  "type": "object"
+}

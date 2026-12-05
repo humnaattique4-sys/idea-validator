@@ -1,0 +1,33 @@
+# M12 Critic and Guardrails Configuration (maps to Kubernetes ConfigMap: critic-config)
+# Service URLs default to Kubernetes DNS or empty and are overridden by env vars
+# (CRITIC_JUDGE_URL, M13_URL). Never hard-code local loopback hosts or secrets.
+
+service:
+  name: "critic"
+  version: "1.0.0"
+
+claim_check:
+  min_quote_overlap: 0.25
+  enable_optional_judge: true
+
+input_rail:
+  min_chars: 1
+  max_idea_chars: 4000
+  max_answer_chars: 1500
+  # Action when user input triggers prompt-injection detection: "reject" (default) or "sanitize".
+  injection_action: "reject"
+
+guardrails:
+  strip_instruction_like_text: true
+  delimit_untrusted_data: true
+
+clients:
+  judge:
+    default_url: ""
+    timeout_s: 8.0
+    max_retries: 1
+    model_name: "critic-judge@v1"
+  m13:
+    default_url: "http://agentops:8000"
+    timeout_s: 3.0
+    max_retries: 1

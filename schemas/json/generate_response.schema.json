@@ -1,0 +1,220 @@
+{
+  "$defs": {
+    "DroppedIdea": {
+      "additionalProperties": false,
+      "description": "Rejected or Skeptic-defeated idea with explicit drop reason.",
+      "properties": {
+        "idea_id": {
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "ideator",
+            "evidence_check",
+            "hours_check",
+            "duplicate_check",
+            "gap_analyst",
+            "skeptic"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "idea_id",
+        "name",
+        "reason",
+        "stage"
+      ],
+      "title": "DroppedIdea",
+      "type": "object"
+    },
+    "ProposedIdea": {
+      "additionalProperties": false,
+      "description": "Surviving idea returned by M8 POST /generate (always cites evidence_ids).",
+      "properties": {
+        "idea_id": {
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "problem": {
+          "minLength": 1,
+          "title": "Problem",
+          "type": "string"
+        },
+        "customer": {
+          "minLength": 1,
+          "title": "Customer",
+          "type": "string"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "niche_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Niche Tags",
+          "type": "array"
+        },
+        "estimated_hours": {
+          "minimum": 0.0,
+          "title": "Estimated Hours",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "complaints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Complaints",
+          "type": "array"
+        },
+        "missing_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Features",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "idea_id",
+        "name",
+        "summary",
+        "problem",
+        "customer",
+        "estimated_hours",
+        "evidence_ids"
+      ],
+      "title": "ProposedIdea",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Output payload for M8 POST /generate.",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "surviving_ideas": {
+      "items": {
+        "$ref": "#/$defs/ProposedIdea"
+      },
+      "title": "Surviving Ideas",
+      "type": "array"
+    },
+    "dropped_ideas": {
+      "items": {
+        "$ref": "#/$defs/DroppedIdea"
+      },
+      "title": "Dropped Ideas",
+      "type": "array"
+    },
+    "rounds_used": {
+      "minimum": 0,
+      "title": "Rounds Used",
+      "type": "integer"
+    },
+    "stopped_reason": {
+      "enum": [
+        "converged",
+        "max_rounds_reached",
+        "budget_approval_required",
+        "no_candidates",
+        "model_fallback_exhausted"
+      ],
+      "title": "Stopped Reason",
+      "type": "string"
+    },
+    "approval_cost_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Cost Usd"
+    },
+    "exceeded_limits": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exceeded Limits",
+      "type": "array"
+    },
+    "trace_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Trace Ids",
+      "type": "array"
+    },
+    "injection_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Injection Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "rounds_used",
+    "stopped_reason"
+  ],
+  "title": "GenerateResponse",
+  "type": "object"
+}

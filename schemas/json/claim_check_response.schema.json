@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "ClaimCheckResult": {
+      "additionalProperties": false,
+      "description": "Per-claim verification decision from M12.",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Id"
+        },
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "valid_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Valid Evidence Ids",
+          "type": "array"
+        },
+        "invented_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Invented Evidence Ids",
+          "type": "array"
+        },
+        "quote_overlap": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Quote Overlap",
+          "type": "number"
+        },
+        "downgraded_by_judge": {
+          "default": false,
+          "title": "Downgraded By Judge",
+          "type": "boolean"
+        },
+        "judge_fallback_used": {
+          "default": false,
+          "title": "Judge Fallback Used",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "claim",
+        "supported",
+        "reason",
+        "quote_overlap"
+      ],
+      "title": "ClaimCheckResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Output payload for M12 POST /check.",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/ClaimCheckResult"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "injection_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Injection Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "results"
+  ],
+  "title": "ClaimCheckResponse",
+  "type": "object"
+}

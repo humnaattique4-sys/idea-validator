@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "description": "Explicit non-LLM inputs evaluated by M11 hard gates before scoring.",
+  "properties": {
+    "n_sources": {
+      "minimum": 0,
+      "title": "N Sources",
+      "type": "integer"
+    },
+    "n_platforms": {
+      "minimum": 0,
+      "title": "N Platforms",
+      "type": "integer"
+    },
+    "estimated_hours": {
+      "minimum": 0.0,
+      "title": "Estimated Hours",
+      "type": "number"
+    },
+    "risk_blocker": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Blocker"
+    },
+    "duplicate_product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duplicate Product"
+    }
+  },
+  "required": [
+    "n_sources",
+    "n_platforms",
+    "estimated_hours"
+  ],
+  "title": "GateInputs",
+  "type": "object"
+}
