@@ -1,0 +1,79 @@
+# M3 Orchestrator Configuration (maps to Kubernetes ConfigMap: orchestrator-config)
+# Step timeouts/retries, budget estimates, clarifying question cap, and service DNS defaults.
+
+service:
+  name: "orchestrator"
+  version: "1.0.0"
+
+workflow:
+  max_clarifying_questions: 1
+  hours_per_week_is_per_person: true
+  min_sources: 3
+  min_platforms: 2
+  duplicate_name_threshold: 0.75
+  duplicate_similarity_threshold: 0.65
+
+steps:
+  intake:
+    timeout_s: 5.0
+    max_retries: 1
+    estimated_cost_usd: 0.005
+    estimated_steps: 1
+    estimated_tokens: 200
+  evidence:
+    timeout_s: 6.0
+    max_retries: 1
+    estimated_cost_usd: 0.02
+    estimated_steps: 2
+    estimated_tokens: 800
+  scorers:
+    timeout_s: 15.0
+    max_retries: 1
+    estimated_cost_usd: 0.08
+    estimated_steps: 6
+    estimated_tokens: 4000
+  features:
+    timeout_s: 5.0
+    max_retries: 0
+    estimated_cost_usd: 0.0
+    estimated_steps: 1
+    estimated_tokens: 0
+  verdict:
+    timeout_s: 5.0
+    max_retries: 1
+    estimated_cost_usd: 0.0
+    estimated_steps: 1
+    estimated_tokens: 0
+  challenge:
+    timeout_s: 6.0
+    max_retries: 1
+    estimated_cost_usd: 0.02
+    estimated_steps: 2
+    estimated_tokens: 600
+  stability:
+    timeout_s: 5.0
+    max_retries: 1
+    estimated_cost_usd: 0.0
+    estimated_steps: 1
+    estimated_tokens: 0
+
+clients:
+  m6:
+    default_url: "http://kb:8000"
+    timeout_s: 5.0
+    top_k: 10
+  m7:
+    default_url: "http://analyst:8000"
+    timeout_s: 5.0
+  m9:
+    default_url: "http://validators:8000"
+    timeout_s: 15.0
+  m11:
+    default_url: "http://verdict:8000"
+    timeout_s: 5.0
+  m12:
+    default_url: "http://critic:8000"
+    timeout_s: 5.0
+  m13:
+    default_url: "http://agentops:8000"
+    timeout_s: 3.0

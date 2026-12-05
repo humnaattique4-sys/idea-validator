@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    },
+    "SkepticObjectionInput": {
+      "additionalProperties": false,
+      "description": "Raw Skeptic objection evaluated by M12 before passing to M11.",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension",
+        "claim"
+      ],
+      "title": "SkepticObjectionInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Input payload for POST /runs/{id}/challenge (U8 Critic re-check -> M11 update).",
+  "properties": {
+    "objections": {
+      "items": {
+        "$ref": "#/$defs/SkepticObjectionInput"
+      },
+      "minItems": 1,
+      "title": "Objections",
+      "type": "array"
+    },
+    "use_judge": {
+      "default": true,
+      "title": "Use Judge",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "objections"
+  ],
+  "title": "ChallengeRunRequest",
+  "type": "object"
+}

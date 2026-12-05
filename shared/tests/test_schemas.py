@@ -11,13 +11,16 @@ from pydantic import ValidationError
 from shared.schemas import (
     AbstainResult,
     AnalyzeRequest,
+    AnswerRequest,
     ApprovalCheckRequest,
     BudgetConfig,
     ChallengeCheckRequest,
     ChallengeObjection,
+    ChallengeRunRequest,
     ClaimCheckRequest,
     ClaimInput,
     DimensionScore,
+    DiscoverStubResponse,
     EvidenceItem,
     GateInputs,
     GenerateRequest,
@@ -26,16 +29,20 @@ from shared.schemas import (
     NicheGap,
     NicheStat,
     ProposedIdea,
+    RunStatus,
     StudentProfile,
     TraceRecord,
     TrendGrowthRequest,
     TrendGrowthResponse,
     U8ChallengeRequest,
+    ValidateRequest,
     ValidateScoresRequest,
     ValidateScoresResponse,
+    ValidateStep,
     Verdict,
     VerdictRequest,
     WhatIfRequest,
+    WhatIfRunRequest,
 )
 from shared.schemas.export import EXPORT_MODELS, export_json_schemas
 
@@ -403,6 +410,64 @@ def test_analyst_schemas_and_constraints() -> None:
         run_id="r1", matched=False, trend_growth=None, reason="No niche matched"
     )
     assert unmatched.trend_growth is None
+
+
+def test_orchestrator_schemas_and_conflicts() -> None:
+    assert ValidateStep.INTAKE.value == "intake"
+    assert RunStatus.AWAITING_APPROVAL.value == "awaiting_approval"
+
+    val_req = ValidateRequest.model_validate(
+        {
+            "idea": {
+                "id": "card_1",
+                "name": "ClinicSync",
+                "summary": "Sync tool",
+                "problem": "CSV errors",
+                "customer": "Clinics",
+                "source": "hackernews",
+                "url": "https://news.ycombinator.com/item?id=1",
+                "published_at": "2026-10-01",
+                "fetched_at": "2026-11-10",
+                "text": "Sync tool text",
+            },
+            "profile": {
+                "user_id": "u_12",
+                "skills": ["python"],
+                "hours_per_week": 10,
+                "weeks_available": 12,
+                "team_size": 1,
+                "compute": "laptop",
+                "goal": "portfolio",
+                "interests": ["devtools"],
+            },
+        }
+    )
+    assert val_req.estimated_hours is None
+
+    ans = AnswerRequest(estimated_hours=80.0, answers={"compute_confirm": "laptop"})
+    assert ans.estimated_hours == 80.0
+
+    chal = ChallengeRunRequest.model_validate(
+        {
+            "objections": [
+                {
+                    "dimension": "competition",
+                    "claim": "Incumbent exists",
+                    "evidence_ids": ["card_1#c0"],
+                }
+            ]
+        }
+    )
+    assert len(chal.objections) == 1
+
+    with pytest.raises(ValidationError, match="Cannot pass both score_overrides and score_deltas"):
+        WhatIfRunRequest(
+            score_overrides={"competition": 3.0},
+            score_deltas={"competition": 0.5},
+        )
+
+    stub = DiscoverStubResponse(detail="Not implemented")
+    assert stub.status == "not_implemented"
 
 
 def test_ideation_schemas_require_citations() -> None:

@@ -57,6 +57,16 @@ class StepIdCounter:
 
 
 @dataclass(frozen=True)
+class ScorerContext:
+    """Optional upstream context (such as M7 trend-growth) passed into scorers."""
+
+    trend_growth: float | None = None
+    trend_matched: bool | None = None
+    trend_niche: str | None = None
+    trend_status: str | None = None
+
+
+@dataclass(frozen=True)
 class ScorerOutcome:
     """Output produced by one scorer (1 or 2 dimensions)."""
 
@@ -99,7 +109,12 @@ class BaseScorer:
         self._steps = step_counter
 
     async def run(
-        self, idea: IdeaCard, profile: StudentProfile, run_id: str
+        self,
+        idea: IdeaCard,
+        profile: StudentProfile,
+        run_id: str,
+        *,
+        context: ScorerContext | None = None,
     ) -> ScorerOutcome:
         """Execute search -> sanitize -> compute features -> score + ground -> trace."""
         raise NotImplementedError
@@ -478,14 +493,42 @@ class DemandPainScorer(BaseScorer):
     dimensions = (DimensionName.DEMAND_PAIN,)
 
     async def run(
-        self, idea: IdeaCard, profile: StudentProfile, run_id: str
+        self,
+        idea: IdeaCard,
+        profile: StudentProfile,
+        run_id: str,
+        *,
+        context: ScorerContext | None = None,
     ) -> ScorerOutcome:
         query = f"demand pain complaints {idea.name} {idea.problem}"
         filters = {"niche_tags": idea.niche_tags, "top_k": self._config.clients.m6.top_k}
         evidence, flags, prompt_block, search_step, err = await self._retrieve_and_sanitize(
             run_id=run_id, query=query, filters=filters
         )
-        features = compute_demand_pain_features(evidence) if evidence else {}
+        trend_context_provided = context is not None and (
+            context.trend_growth is not None
+            or context.trend_matched is not None
+            or context.trend_niche is not None
+            or context.trend_status is not None
+        )
+        features = (
+            compute_demand_pain_features(
+                evidence,
+                trend_growth_override=context.trend_growth if context else None,
+                trend_context_provided=trend_context_provided,
+            )
+            if evidence
+            else {}
+        )
+        if evidence:
+            trend_val = features.get("trend_growth")
+            trend_str = "unknown" if trend_val is None else str(trend_val)
+            ctx_parts = [f"trend_growth={trend_str}"]
+            if context and context.trend_niche:
+                ctx_parts.append(f"niche={context.trend_niche}")
+            if context and context.trend_status:
+                ctx_parts.append(f"status={context.trend_status}")
+            prompt_block = f"TREND_CONTEXT: {', '.join(ctx_parts)}\n{prompt_block}"
         result = await self._score_dimension(
             run_id=run_id,
             parent_step=search_step,
@@ -507,8 +550,14 @@ class CompetitionDiffScorer(BaseScorer):
     dimensions = (DimensionName.COMPETITION, DimensionName.DIFFERENTIATION)
 
     async def run(
-        self, idea: IdeaCard, profile: StudentProfile, run_id: str
+        self,
+        idea: IdeaCard,
+        profile: StudentProfile,
+        run_id: str,
+        *,
+        context: ScorerContext | None = None,
     ) -> ScorerOutcome:
+        del context
         query = f"competitors alternatives gaps {idea.name} {idea.summary}"
         filters = {"niche_tags": idea.niche_tags, "top_k": self._config.clients.m6.top_k}
         evidence, flags, prompt_block, search_step, err = await self._retrieve_and_sanitize(
@@ -549,8 +598,14 @@ class FeasibilityScorer(BaseScorer):
     dimensions = (DimensionName.FEASIBILITY, DimensionName.LEARNING)
 
     async def run(
-        self, idea: IdeaCard, profile: StudentProfile, run_id: str
+        self,
+        idea: IdeaCard,
+        profile: StudentProfile,
+        run_id: str,
+        *,
+        context: ScorerContext | None = None,
     ) -> ScorerOutcome:
+        del context
         query = f"implementation effort architecture {idea.name} {' '.join(profile.skills)}"
         filters = {"niche_tags": idea.niche_tags, "top_k": self._config.clients.m6.top_k}
         evidence, flags, prompt_block, search_step, err = await self._retrieve_and_sanitize(
@@ -607,8 +662,14 @@ class RiskScorer(BaseScorer):
     dimensions = (DimensionName.RISK,)
 
     async def run(
-        self, idea: IdeaCard, profile: StudentProfile, run_id: str
+        self,
+        idea: IdeaCard,
+        profile: StudentProfile,
+        run_id: str,
+        *,
+        context: ScorerContext | None = None,
     ) -> ScorerOutcome:
+        del context
         query = f"legal privacy safety platform risk {idea.name} {idea.problem}"
         filters = {"niche_tags": idea.niche_tags, "top_k": self._config.clients.m6.top_k}
         evidence, flags, prompt_block, search_step, err = await self._retrieve_and_sanitize(

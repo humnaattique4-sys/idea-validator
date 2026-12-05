@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "description": "Input payload for POST /runs/{id}/answer resolving U5 clarifying questions.",
+  "properties": {
+    "estimated_hours": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Hours"
+    },
+    "answers": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Answers",
+      "type": "object"
+    }
+  },
+  "title": "AnswerRequest",
+  "type": "object"
+}
