@@ -116,11 +116,11 @@ spec:
                   value: /app/eval/results
               resources:
                 requests:
-                  cpu: 250m
-                  memory: 512Mi
-                limits:
                   cpu: "1"
                   memory: 1536Mi
+                limits:
+                  cpu: "2"
+                  memory: 2Gi
               securityContext:
                 allowPrivilegeEscalation: false
                 capabilities:
