@@ -17,7 +17,7 @@ def _patch_client(monkeypatch: pytest.MonkeyPatch, handler: Any) -> None:
         kwargs["transport"] = httpx.MockTransport(handler)
         return real(*args, **kwargs)
 
-    monkeypatch.setattr(hosted_openai.httpx, "AsyncClient", factory)
+    monkeypatch.setattr(httpx, "AsyncClient", factory)
 
 
 def _reply(content: str) -> httpx.Response:
