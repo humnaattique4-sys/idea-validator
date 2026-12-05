@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from eval.labelled.schema import LabelledDataset
+from eval.labelled.schema import LabelledDataset, LabelledIdeaRow
 from services.verdict.src.repositories import ConfigRepository, VerdictEngineConfig
 from services.verdict.src.services import VerdictEngine
 from shared.schemas import VerdictConfigOverride, VerdictLabel
@@ -47,6 +47,7 @@ class TuningReport:
     floor: float
     total_rows: int
     skipped_placeholder_ids: list[str]
+    skipped_draft_ids: list[str]
     evaluated_rows: int
     matched_rows: int
     accuracy: float
@@ -85,10 +86,13 @@ def evaluate_dataset(
     effective_config = _apply_in_memory_overrides(base_config, t_go=t_go, t_no=t_no, floor=floor)
 
     skipped_ids: list[str] = []
-    real_rows = []
+    skipped_draft_ids: list[str] = []
+    real_rows: list[LabelledIdeaRow] = []
     for row in dataset.rows:
         if row.is_placeholder():
             skipped_ids.append(row.idea_id)
+        elif row.is_draft() or row.expected_verdict is None:
+            skipped_draft_ids.append(row.idea_id)
         else:
             real_rows.append(row)
 
@@ -103,6 +107,7 @@ def evaluate_dataset(
     for row in real_rows:
         result = engine.evaluate(row.to_verdict_request(), effective_config)
         expected = row.expected_verdict
+        assert expected is not None
         predicted = result.verdict
         matrix[expected][predicted] += 1
         if expected == "NO-GO" and predicted == "GO":
@@ -130,6 +135,7 @@ def evaluate_dataset(
         floor=effective_config.thresholds.floor,
         total_rows=len(dataset.rows),
         skipped_placeholder_ids=skipped_ids,
+        skipped_draft_ids=skipped_draft_ids,
         evaluated_rows=evaluated_count,
         matched_rows=matched_count,
         accuracy=round(accuracy, 4),
@@ -148,12 +154,17 @@ def format_report(report: TuningReport) -> str:
         lines.append(
             f"Skipped {len(report.skipped_placeholder_ids)} PLACEHOLDER row(s): [{skipped}]"
         )
+    if report.skipped_draft_ids:
+        draft_skipped = ", ".join(report.skipped_draft_ids)
+        lines.append(
+            f"Skipped {len(report.skipped_draft_ids)} DRAFT_FOR_REVIEW row(s): [{draft_skipped}]"
+        )
 
     if report.evaluated_rows == 0:
         lines.append(
-            "No real human-labelled rows found to evaluate. Replace the PLACEHOLDER rows in "
-            f"'{report.dataset_path}' with independent Member 1 and Member 2 labels before "
-            "running tuning."
+            "No real human-labelled rows found to evaluate. Replace PLACEHOLDER or review "
+            f"DRAFT_FOR_REVIEW rows in '{report.dataset_path}' (set expected_verdict and "
+            "status='LABELLED') before running tuning."
         )
         return "\n".join(lines)
 

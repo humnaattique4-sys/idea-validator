@@ -6,9 +6,12 @@ import json
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from eval.labelled import LabelledDataset
 from eval.tune import DEFAULT_CONFIG_PATH, evaluate_dataset, format_report, main
+from services.verdict.src.repositories import ConfigRepository
+from services.verdict.src.services import VerdictEngine
 from shared.schemas import ALL_DIMENSIONS, DimensionName
 
 
@@ -17,7 +20,7 @@ def _make_row(
     status: str,
     idea_id: str,
     scores_map: dict[DimensionName, float],
-    expected_verdict: str,
+    expected_verdict: str | None,
     labelled_by: str = "member_1",
     n_sources: int = 4,
     n_platforms: int = 2,
@@ -69,7 +72,7 @@ def _uniform_scores(val: float) -> dict[DimensionName, float]:
     return {dim: val for dim in ALL_DIMENSIONS}
 
 
-def test_shipped_template_and_labelled_set_parity_and_placeholder_exit(
+def test_shipped_template_and_labelled_set_parity_and_labelled_run(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     eval_dir = Path(__file__).resolve().parents[1] / "labelled"
@@ -81,14 +84,76 @@ def test_shipped_template_and_labelled_set_parity_and_placeholder_exit(
     )
 
     assert len(template.rows) == 1
-    assert len(dataset.rows) == 5
-    assert all(row.is_placeholder() for row in dataset.rows)
+    assert len(dataset.rows) == 24
+    assert all(row.status == "LABELLED" for row in dataset.rows)
+    assert all(row.expected_verdict is not None for row in dataset.rows)
+    assert all(row.labelled_by != "UNREVIEWED" for row in dataset.rows)
+    assert not any(row.is_draft() for row in dataset.rows)
+
+    # Every labelled row must execute cleanly through M11 VerdictEngine.
+    cfg = ConfigRepository(config_path=DEFAULT_CONFIG_PATH).load()
+    engine = VerdictEngine()
+    verdicts = [engine.evaluate(row.to_verdict_request(), cfg).verdict for row in dataset.rows]
+    assert len(verdicts) == 24
 
     exit_code = main([])
     assert exit_code == 0
     out = capsys.readouterr().out
-    assert "Skipped 5 PLACEHOLDER row(s)" in out
-    assert "No real human-labelled rows found" in out
+    assert "Evaluated 24 row(s)" in out
+    assert "Skipped" not in out
+
+
+def test_tune_skips_draft_for_review_and_reports_them(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fixture = {
+        "dataset_version": "1.0",
+        "description": "Mixed status skip test.",
+        "rows": [
+            _make_row(
+                status="DRAFT_FOR_REVIEW",
+                idea_id="draft_unreviewed_1",
+                scores_map=_uniform_scores(4.0),
+                expected_verdict=None,
+                labelled_by="UNREVIEWED",
+            ),
+            _make_row(
+                status="LABELLED",
+                idea_id="labelled_go_1",
+                scores_map=_uniform_scores(4.0),
+                expected_verdict="GO",
+            ),
+        ],
+    }
+    dataset_path = tmp_path / "draft_mix.json"
+    dataset_path.write_text(json.dumps(fixture), encoding="utf-8")
+
+    report = evaluate_dataset(dataset_path=dataset_path)
+    assert report.skipped_placeholder_ids == []
+    assert report.skipped_draft_ids == ["draft_unreviewed_1"]
+    assert report.evaluated_rows == 1
+    assert report.matched_rows == 1
+
+    exit_code = main(["--dataset", str(dataset_path)])
+    assert exit_code == 0
+    out = capsys.readouterr().out
+    assert "Skipped 1 DRAFT_FOR_REVIEW row(s): [draft_unreviewed_1]" in out
+
+    # LABELLED row with expected_verdict=None must fail schema validation.
+    invalid = {
+        "dataset_version": "1.0",
+        "description": "Invalid labelled row missing verdict.",
+        "rows": [
+            _make_row(
+                status="LABELLED",
+                idea_id="bad_labelled",
+                scores_map=_uniform_scores(4.0),
+                expected_verdict=None,
+            )
+        ],
+    }
+    with pytest.raises(ValidationError, match="expected_verdict"):
+        LabelledDataset.model_validate(invalid)
 
 
 def test_tune_skips_placeholders_builds_matrix_and_reports_false_go_on_nogo(

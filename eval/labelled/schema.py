@@ -16,7 +16,7 @@ from shared.schemas import (
     VerdictRequest,
 )
 
-RowStatus = Literal["PLACEHOLDER", "LABELLED"]
+RowStatus = Literal["PLACEHOLDER", "DRAFT_FOR_REVIEW", "LABELLED"]
 
 
 class LabelledIdeaRow(BaseModel):
@@ -32,7 +32,7 @@ class LabelledIdeaRow(BaseModel):
     gate_inputs: GateInputs
     scores: list[DimensionScore]
     challenges: list[ChallengeObjection] = Field(default_factory=list)
-    expected_verdict: VerdictLabel
+    expected_verdict: VerdictLabel | None = None
     labelled_by: str = Field(min_length=1)
     notes: str = Field(min_length=1)
 
@@ -43,6 +43,8 @@ class LabelledIdeaRow(BaseModel):
         dims = [item.dimension for item in self.scores]
         if len(set(dims)) != len(ALL_DIMENSIONS):
             raise ValueError("Duplicate dimensions in scores list")
+        if self.status == "LABELLED" and self.expected_verdict is None:
+            raise ValueError("Rows with status='LABELLED' must set expected_verdict")
         return self
 
     def is_placeholder(self) -> bool:
@@ -52,6 +54,10 @@ class LabelledIdeaRow(BaseModel):
             or self.labelled_by.strip().upper().startswith("PLACEHOLDER")
             or self.idea_id.strip().upper().startswith("PLACEHOLDER")
         )
+
+    def is_draft(self) -> bool:
+        """Return True if this row is an unreviewed draft waiting for human labelling."""
+        return self.status == "DRAFT_FOR_REVIEW" or self.labelled_by.strip().upper() == "UNREVIEWED"
 
     def to_verdict_request(self, run_id: str = "eval_tune") -> VerdictRequest:
         """Convert a labelled row into an M11 VerdictRequest."""
