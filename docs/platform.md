@@ -2,56 +2,41 @@
 
 ## Build and cluster state
 
-- Built all 16 service and job images from the repository root and tagged them `idea-validator/<name>:91864aa`.
-- Created kind `idea-validator` on Kubernetes 1.32 with `disableDefaultCNI: true`; Calico v3.33.1, ingress-nginx v1.15.1, and metrics-server v0.9.1 reached Ready. Both kind nodes were Ready before application deployment.
-- Kubeconform validated the rendered Kustomize resources (50 resources, 0 invalid).
-- The application manifests were not applied. Importing the pinned Postgres image to the kind worker failed with a containerd disk I/O error. The Kubernetes API then timed out. At the time, Windows reported 12,828,672 bytes free on C: and 274,690,527,232 bytes free on D:. Moving the temporary image archive to D: avoided the host-temp write error, but did not resolve kind worker storage. No Docker data or files outside this repo were removed.
-- Consequently, application pod readiness, NetworkPolicy probes, rollback, load, and `kubectl top pods` could not be measured in this run. The values below are the starting resource requests/limits in `k8s/workloads.yaml`, not measurements.
+- Built 16 service/job images from the repository root, tagged once per image as `idea-validator/<name>:5820af3`. Sizes ranged from UI 74.2 MB to KB 1.16 GB; ingestion was 803 MB, finetune-jobs 177 MB, and the remaining services were 207?275 MB. These are Docker-reported logical image sizes.
+- Ran kind `idea-validator` with Kubernetes 1.32, `disableDefaultCNI: true`, Calico v3.33.1, ingress-nginx v1.15.1, and metrics-server v0.9.1. The full application services and StatefulSets reached Ready.
+- Kubeconform: 50 valid resources, 0 invalid; 2 unsupported resource kinds were skipped.
+- The seeded database contained 1,804 cards: GitHub 615, Hacker News 594, Product Hunt 595. Initial ingestion and model import completed.
+- Retrieval evaluation: vector recall@5 0.86, recall@10 0.88, MRR 0.8233; keyword 0.3533, 0.5533, 0.3879; hybrid 0.94, 0.96, 0.94.
 
-## Starting requests and limits
+## Load and measured resource use
 
-| Workload | CPU request | Memory request | CPU limit | Memory limit |
+Method: 120 concurrent-capable HTTP GET requests (12 workers) to the live gateway `/ready` endpoint via `kubectl port-forward service/gateway 8080:8000`; all 120 returned HTTP 200. Elapsed 5.522 seconds, throughput 21.73 requests/sec, median latency 529.4 ms, p95 697.1 ms. Immediately after load, `kubectl top pods -n idea-validator` reported the readings below. Metrics-server readings are a short-window sample, so requests include headroom and limits remain the configured safety ceilings.
+
+| Workload | Measured CPU | Measured memory | CPU request / limit | Memory request / limit |
 | --- | ---: | ---: | ---: | ---: |
-| Gateway | 100m | 192Mi | 500m | 512Mi |
-| UI | 25m | 64Mi | 200m | 128Mi |
-| Profile | 100m | 128Mi | 500m | 512Mi |
-| Orchestrator | 150m | 192Mi | 1 | 768Mi |
-| Tools (M5) | 100m | 128Mi | 500m | 384Mi |
-| KB | 250m | 512Mi | 1 | 1536Mi |
-| Analyst | 100m | 128Mi | 500m | 384Mi |
-| Ideation | 100m | 192Mi | 750m | 512Mi |
-| Validators | 150m | 192Mi | 750m | 768Mi |
-| Model server (M10) | 250m | 256Mi | 1 | 1024Mi |
-| Verdict | 100m | 128Mi | 500m | 384Mi |
-| Critic | 100m | 128Mi | 500m | 384Mi |
-| AgentOps | 100m | 192Mi | 500m | 512Mi |
-| Postgres | 250m | 384Mi | 1 | 1Gi |
-| Redis | 50m | 64Mi | 250m | 256Mi |
+| Gateway | 7m | 49Mi | 25m / 500m | 96Mi / 512Mi |
+| UI | 1m | 11Mi | 10m / 200m | 32Mi / 128Mi |
+| Profile | 5m | 78Mi | 25m / 500m | 96Mi / 512Mi |
+| Orchestrator | 6m | 44Mi | 25m / 1 | 96Mi / 768Mi |
+| Tools | 5m | 46Mi | 25m / 500m | 64Mi / 384Mi |
+| KB | 4m | 73Mi | 25m / 1 | 128Mi / 1536Mi |
+| Analyst | 4m | 45Mi | 25m / 500m | 96Mi / 384Mi |
+| Ideation | 6m | 42Mi | 25m / 750m | 64Mi / 512Mi |
+| Validators | 7m | 43Mi | 25m / 750m | 64Mi / 768Mi |
+| Model server | 5m | 43Mi | 25m / 1 | 64Mi / 1024Mi |
+| Verdict | 4m | 39Mi | 25m / 500m | 64Mi / 384Mi |
+| Critic | 5m | 42Mi | 25m / 500m | 64Mi / 384Mi |
+| AgentOps | 4m | 71Mi | 25m / 500m | 96Mi / 512Mi |
+| Postgres | 18m | 80Mi | 50m / 1 | 128Mi / 1Gi |
+| Redis | 21m | 11Mi | 50m / 250m | 32Mi / 256Mi |
 
-The Jobs and CronJobs also have per-container requests and limits in their manifests. The gateway HPA targets 70% of its CPU request, with one to three replicas.
+Ingestion and retrieval evaluation needed substantially more resources than idle services during their one-time bootstrap; those Jobs retain their measured high requests: ingestion 1 CPU/1536Mi request, 2 CPU/2Gi limit; retrieval evaluation 500m/1Gi request and 2 CPU/3Gi limit.
 
-The deployed `finetune-jobs` image is a minimal model-import utility and now contains only `jobs/model_import.py`; it does not bundle the training stack. The only `torch` import is lazy in `jobs/finetune/train_lora.py`, which is not run by the model-import Job. No deployed image installs CUDA or Torch wheels. If a training container is introduced, install Torch from `https://download.pytorch.org/whl/cpu` with `--index-url` and keep that image out of the serving runtime.
-
-## Repeatable measurement method
-
-After resolving the kind storage issue, from Git Bash at the repo root:
-
-```bash
-IMAGE_SHA=91864aa scripts/deploy.sh
-scripts/smoke_test.sh
-python scripts/load_test.py --url http://localhost:8080/ --requests 120 --concurrency 12
-kubectl top pods -n idea-validator
-```
-
-`load_test.py` reports elapsed time, requests per second, median/p95 latency, and HTTP status counts. Capture `kubectl top pods` immediately after the load. Update the table and the corresponding entries in `scripts/render_k8s_workloads.py` from those observed CPU/memory values, then regenerate `k8s/workloads.yaml`.
+The deployed `finetune-jobs` image is a minimal model-import utility and does not bundle Torch. Training code imports Torch lazily and is not run in the serving or model-import workloads. If a training image is added, use CPU-only wheels from `https://download.pytorch.org/whl/cpu`.
 
 ## Operational checks
 
-```bash
-scripts/netpol_test.sh
-scripts/rollout_demo.sh
-```
-
-The first check must print a blocked external request from analyst and a successful request from M5 tools. The rollout demo sets a bad gateway image, observes the timeout, undoes the rollout, and checks recovery.
-
-The current drift report target is `/app/eval/results/drift-YYYY-MM-DD.md` in the ingestion container, with its JSON sibling. The CronJob mounts the raw-data PVC; use `kubectl cp` to copy the report out after a successful ingestion run.
+- `scripts/netpol_test.sh`: analyst egress blocked; M5 tools external request succeeded with HTTP 200.
+- `scripts/rollout_demo.sh`: bad gateway image rollout timed out, `kubectl rollout undo` restored the Deployment, and the recovery rollout succeeded.
+- Gateway HPA targets 70% of requested CPU and scales from one to three replicas.
+- Ingestion drift reports are written under `/app/eval/results/drift-YYYY-MM-DD.md` and `.json` in the ingestion container.

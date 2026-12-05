@@ -60,8 +60,8 @@ spec:
           value: redis://redis:6379/0
         resources:
           requests:
-            cpu: 100m
-            memory: 192Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 512Mi
@@ -152,8 +152,8 @@ spec:
           value: /api
         resources:
           requests:
-            cpu: 25m
-            memory: 64Mi
+            cpu: 10m
+            memory: 32Mi
           limits:
             cpu: 200m
             memory: 128Mi
@@ -249,8 +249,8 @@ spec:
               key: DATABASE_URL
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 512Mi
@@ -353,8 +353,8 @@ spec:
           value: http://agentops:8000
         resources:
           requests:
-            cpu: 150m
-            memory: 192Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: '1'
             memory: 768Mi
@@ -447,8 +447,8 @@ spec:
           value: http://agentops:8000
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 384Mi
@@ -544,8 +544,8 @@ spec:
               key: DATABASE_URL
         resources:
           requests:
-            cpu: 250m
-            memory: 512Mi
+            cpu: 25m
+            memory: 128Mi
           limits:
             cpu: '1'
             memory: 1536Mi
@@ -642,8 +642,8 @@ spec:
           value: http://agentops:8000
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 384Mi
@@ -780,8 +780,8 @@ spec:
               optional: true
         resources:
           requests:
-            cpu: 100m
-            memory: 192Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 750m
             memory: 512Mi
@@ -900,8 +900,8 @@ spec:
               optional: true
         resources:
           requests:
-            cpu: 150m
-            memory: 192Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 750m
             memory: 768Mi
@@ -1016,8 +1016,8 @@ spec:
               optional: true
         resources:
           requests:
-            cpu: 250m
-            memory: 256Mi
+            cpu: 25m
+            memory: 64Mi
           limits:
             cpu: '1'
             memory: 1024Mi
@@ -1116,8 +1116,8 @@ spec:
           value: config/verdict.yaml
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 384Mi
@@ -1238,8 +1238,8 @@ spec:
               optional: true
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 384Mi
@@ -1343,8 +1343,8 @@ spec:
               key: DATABASE_URL
         resources:
           requests:
-            cpu: 100m
-            memory: 192Mi
+            cpu: 25m
+            memory: 96Mi
           limits:
             cpu: 500m
             memory: 512Mi
