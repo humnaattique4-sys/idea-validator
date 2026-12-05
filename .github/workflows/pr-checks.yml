@@ -3,6 +3,8 @@
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [ci/pr-checks, feat/k8s]
 
 permissions:
   contents: read
