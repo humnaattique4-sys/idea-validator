@@ -53,6 +53,27 @@ async def _post_json(
         raise ClientTransportError(f"{label} POST {path} HTTP error: {exc}") from exc
 
 
+async def _get_json(
+    base_url: str,
+    path: str,
+    params: dict[str, Any],
+    *,
+    timeout: float,
+    label: str,
+) -> Any:
+    if not base_url:
+        raise ClientTransportError(f"{label} base_url is not configured")
+    try:
+        async with httpx.AsyncClient(base_url=base_url.rstrip("/"), timeout=timeout) as client:
+            resp = await client.get(path, params=params)
+            resp.raise_for_status()
+            return resp.json()
+    except httpx.TimeoutException as exc:
+        raise ClientTimeoutError(f"{label} GET {path} timed out after {timeout}s") from exc
+    except httpx.HTTPError as exc:
+        raise ClientTransportError(f"{label} GET {path} HTTP error: {exc}") from exc
+
+
 class HttpM6Client:
     """Async HTTP client for M6 Knowledge Base."""
 
@@ -89,10 +110,12 @@ class HttpM6Client:
     ) -> list[IdeaCard]:
         timeout = timeout_s if timeout_s is not None else self._timeout_s
         try:
-            raw = await _post_json(
+            params: dict[str, Any] = {"q": query}
+            params.update({k: v for k, v in (filters or {}).items() if v is not None})
+            raw = await _get_json(
                 self._base_url,
-                "/cards/search",
-                {"query": query, "filters": filters or {}},
+                "/cards",
+                params,
                 timeout=timeout,
                 label="M6",
             )
