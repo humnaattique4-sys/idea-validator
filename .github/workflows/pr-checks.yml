@@ -1,0 +1,87 @@
+name: pr-checks
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements-dev.txt
+      - name: Lint and type check
+        run: |
+          ruff check .
+          mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src services/orchestrator/src prompts services/ideation/src jobs/finetune services/scorer/src
+      - name: Verify exported JSON schemas are up to date
+        run: |
+          python -m shared.schemas.export
+          git diff --exit-code schemas/json
+      - name: Run unit tests
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build verdict service image from repo root
+        run: docker build -f services/verdict/Dockerfile -t verdict:${{ github.sha }} .
+      - name: Scan verdict image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "verdict:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build validators service image from repo root
+        run: docker build -f services/validators/Dockerfile -t validators:${{ github.sha }} .
+      - name: Scan validators image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "validators:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build critic service image from repo root
+        run: docker build -f services/critic/Dockerfile -t critic:${{ github.sha }} .
+      - name: Scan critic image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "critic:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build analyst service image from repo root
+        run: docker build -f services/analyst/Dockerfile -t analyst:${{ github.sha }} .
+      - name: Scan analyst image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "analyst:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build orchestrator service image from repo root
+        run: docker build -f services/orchestrator/Dockerfile -t orchestrator:${{ github.sha }} .
+      - name: Scan orchestrator image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "orchestrator:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build ideation service image from repo root
+        run: docker build -f services/ideation/Dockerfile -t ideation:${{ github.sha }} .
+      - name: Scan ideation image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "ideation:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build scorer service image from repo root
+        run: docker build -f services/scorer/Dockerfile -t scorer:${{ github.sha }} .
+      - name: Scan scorer image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "scorer:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"

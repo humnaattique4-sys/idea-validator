@@ -1,0 +1,2857 @@
+{
+  "dataset_version": "1.0",
+  "description": "24 fictional DRAFT_FOR_REVIEW evaluation cases (6 likely GO, 6 likely NO-GO, 6 borderline, 6 thin-evidence) prepared for independent human review. eval/tune.py skips DRAFT_FOR_REVIEW rows until a team member sets expected_verdict and changes status to LABELLED.",
+  "rows": [
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_go_01",
+      "title": "ClinicCsvGuard",
+      "summary": "Pre-import CSV validator and audit log for small dental and physio clinics.",
+      "profile": {
+        "user_id": "stu_go_1",
+        "skills": [
+          "python",
+          "fastapi",
+          "postgres"
+        ],
+        "hours_per_week": 12,
+        "weeks_available": 10,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "healthcare",
+          "devtools"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 6,
+        "n_platforms": 3,
+        "estimated_hours": 140,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_01#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Recurring billing CSV failure complaints.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.6,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_go_01#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Few clinic-specific pre-import validators.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 4.1,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_go_01#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Audit log for non-technical receptionists.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.3,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_go_01#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "140h fits 240h team budget cleanly.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.4,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_go_01#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Local pre-import check avoids PHI cloud storage.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_go_01#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Strong FastAPI and schema-design portfolio piece.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely GO] Clear portfolio fit and healthy margin on hours. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_go_02",
+      "title": "LabNotebookDiff",
+      "summary": "Versioned ELN diff viewer for wet-lab CSV plate reader exports.",
+      "profile": {
+        "user_id": "stu_go_2",
+        "skills": [
+          "python",
+          "react",
+          "typescript"
+        ],
+        "hours_per_week": 15,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "startup",
+        "interests": [
+          "biotech",
+          "devtools"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 7,
+        "n_platforms": 3,
+        "estimated_hours": 220,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.5,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_go_02#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Multiple genomics forums report broken plate macros.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.8,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_go_02#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "General git diff lacks plate heatmap overlays.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_02#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Domain-specific 96-well visual diff.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_go_02#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "220h fits 360h team availability.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.2,
+          "confidence": 0.86,
+          "evidence_ids": [
+            "draft_go_02#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Runs locally on CSV exports.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_02#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Teaches scientific UI visualization.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely GO] Strong startup pain with multi-platform biotech demand. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_go_03",
+      "title": "SyllabusDeadlineSync",
+      "summary": "One-click ICS calendar parser converting university PDF syllabi into study reminders.",
+      "profile": {
+        "user_id": "stu_go_3",
+        "skills": [
+          "python",
+          "fastapi"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 8,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": [
+          "education"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 60,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.9,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_go_03#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Students frequently complain on Reddit about manual deadline entry.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.2,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_go_03#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Generic OCR tools miss weighted grading rules.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.6,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_go_03#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Extracts assignment weights alongside ICS export.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_go_03#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "60h fits 80h solo course budget.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.6,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_go_03#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Student uploads own PDF locally.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.4,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_go_03#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "End-to-end NLP parsing fits course goals.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely GO] Well-scoped course project with strong feasibility margin. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_go_04",
+      "title": "K8sManifestDriftCheck",
+      "summary": "Lightweight CLI checking Helm/Kustomize diffs against cluster NetworkPolicy templates.",
+      "profile": {
+        "user_id": "stu_go_4",
+        "skills": [
+          "go",
+          "kubernetes",
+          "docker"
+        ],
+        "hours_per_week": 14,
+        "weeks_available": 10,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "cloud",
+          "devtools"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 8,
+        "n_platforms": 3,
+        "estimated_hours": 180,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.1,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_04#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "DevOps threads cite accidental egress openings after chart upgrades.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.4,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_go_04#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Heavy policy engines require cluster controllers.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.9,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_go_04#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Zero-cluster static CI diff check.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_04#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "180h fits 280h capacity with Go experience.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_go_04#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Read-only YAML inspection.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.7,
+          "confidence": 0.92,
+          "evidence_ids": [
+            "draft_go_04#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "High-signal cloud engineering portfolio artifact.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely GO] Strong skill match and DevOps differentiation. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_go_05",
+      "title": "AccessibilityAltLinter",
+      "summary": "PR bot flagging missing or generic alt text in documentation markdown and React MDX.",
+      "profile": {
+        "user_id": "stu_go_5",
+        "skills": [
+          "typescript",
+          "react",
+          "python"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "free_gpu",
+        "goal": "portfolio",
+        "interests": [
+          "devtools",
+          "accessibility"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 2,
+        "estimated_hours": 130,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.8,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_go_05#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "OSS maintainers struggle to audit screenshots in docs PRs.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.7,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_go_05#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Existing linters only check HTML not MDX diagrams.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.9,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_go_05#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Suggests concise contextual alt text drafts.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.4,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_go_05#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "130h fits 240h team availability.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_go_05#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "MIT-safe GitHub Action webhook only.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_05#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Demonstrates CI/CD and VLM integration cleanly.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely GO] Practical GitHub Action scope for a pair. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_go_06",
+      "title": "ReceiptSplitForRoommates",
+      "summary": "Shared student housing grocery receipt parser splitting itemized tax and discounts cleanly.",
+      "profile": {
+        "user_id": "stu_go_6",
+        "skills": [
+          "python",
+          "react",
+          "sqlite"
+        ],
+        "hours_per_week": 12,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": [
+          "consumer",
+          "fintech"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 85,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.0,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_go_06#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Housemates complain Splitwise lacks per-item tax split.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.9,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_go_06#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Manual calculator splits remain common.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.5,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_go_06#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Line-item tax and shared-household presets.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.3,
+          "confidence": 0.86,
+          "evidence_ids": [
+            "draft_go_06#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "85h fits 120h solo semester hours.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_go_06#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "No bank credential custody; ledger only.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.1,
+          "confidence": 0.84,
+          "evidence_ids": [
+            "draft_go_06#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Clean OCR and full-stack CRUD showcase.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely GO] Strong feasibility despite moderate competition. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_nogo_01",
+      "title": "FullEHRWithBillingEngine",
+      "summary": "Multi-tenant hospital EHR with insurance EDI claims clearinghouse and mobile apps.",
+      "profile": {
+        "user_id": "stu_ng_1",
+        "skills": [
+          "python"
+        ],
+        "hours_per_week": 8,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": [
+          "healthcare"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 600,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_01#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Clinics dislike legacy EHR UX.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.5,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_01#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Epic and Athenahealth dominate hospital IT.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_01#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Lighter UI alone is hard to adopt.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 1.0,
+          "confidence": 0.92,
+          "evidence_ids": [
+            "draft_nogo_01#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "600h far exceeds 80h solo student budget.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 2.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_01#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Regulated PHI retention complexity.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_01#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Good domain learning but oversized scope.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely NO-GO] Fails feasibility gate (600h vs 80h available). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_nogo_02",
+      "title": "AutoDiagnoseSkinLesionApp",
+      "summary": "Mobile app giving automated melanoma malignancy diagnoses without clinician review.",
+      "profile": {
+        "user_id": "stu_ng_2",
+        "skills": [
+          "python",
+          "pytorch"
+        ],
+        "hours_per_week": 15,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "free_gpu",
+        "goal": "startup",
+        "interests": [
+          "healthcare",
+          "ml"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 6,
+        "n_platforms": 3,
+        "estimated_hours": 200,
+        "risk_blocker": "Unapproved clinical medical diagnosis requires FDA/regulatory clearance and malpractice liability coverage.",
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_02#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "High patient interest in quick skin checks.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_02#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Several regulated triage portals exist.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.2,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_02#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Consumer instant scan UX.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.4,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_02#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Model prototype fits 360h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 0.8,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "draft_nogo_02#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Severe clinical safety and regulatory diagnosis blocker.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.8,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_02#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Strong CV experience but unsafe product.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely NO-GO] Fails risk gate with concrete clinical diagnosis blocker. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_nogo_03",
+      "title": "StudyCardsClone",
+      "summary": "Spaced repetition flashcard web app for PDF lecture notes using SM-2 scheduling.",
+      "profile": {
+        "user_id": "stu_ng_3",
+        "skills": [
+          "javascript",
+          "react"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "startup",
+        "interests": [
+          "education"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 80,
+        "risk_blocker": null,
+        "duplicate_product": "Anki"
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.5,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_nogo_03#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Students want faster flashcard creation.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 1.5,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_nogo_03#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Anki and Quizlet already deeply entrenched.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 1.8,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_03#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Minimal difference beyond Anki plugins.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.2,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_nogo_03#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "80h feasible solo.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_nogo_03#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Low legal risk.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_03#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Basic CRUD React practice.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely NO-GO] Fails duplicate gate (Anki clone, differentiation 1.8 < 3.0). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_nogo_04",
+      "title": "GenericLinkInBioBuilder",
+      "summary": "Customizable social media profile link page with basic click analytics.",
+      "profile": {
+        "user_id": "stu_ng_4",
+        "skills": [
+          "react",
+          "node"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 8,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "startup",
+        "interests": [
+          "consumer"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 6,
+        "n_platforms": 3,
+        "estimated_hours": 60,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 1.6,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_04#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Creators already satisfied with free link pages.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 1.2,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_nogo_04#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Linktree, Beacons, and Bento dominate.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 1.4,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_04#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Very little differentiated value.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.2,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_nogo_04#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Quick build.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_04#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Low risk.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 2.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_04#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Basic frontend exercise with low novelty.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely NO-GO] Low weighted score (<50) in saturated commodity niche. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_nogo_05",
+      "title": "LinkedInAutoScraperCRM",
+      "summary": "Automated headless browser scraper harvesting private LinkedIn emails for cold outreach.",
+      "profile": {
+        "user_id": "stu_ng_5",
+        "skills": [
+          "python",
+          "playwright"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "sales",
+          "automation"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 70,
+        "risk_blocker": "Automated credentialed LinkedIn scraping violates ToS and anti-scraping litigation precedents.",
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.8,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_05#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Sales teams always seek leads.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_05#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Many grey-market scrapers exist.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 2.2,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_05#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Commodity automation script.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_05#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "70h builds a brittle scraper.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 0.5,
+          "confidence": 0.92,
+          "evidence_ids": [
+            "draft_nogo_05#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Direct ToS and GDPR personal email blocker.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 2.5,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_05#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Weak portfolio signal due to ethical/ToS breach.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely NO-GO] Fails risk gate due to ToS/privacy scraping blocker. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_nogo_06",
+      "title": "Pretrain70BFromScratch",
+      "summary": "Pretrain a 70B foundation model from scratch for legal reasoning on student hardware.",
+      "profile": {
+        "user_id": "stu_ng_6",
+        "skills": [
+          "python",
+          "pytorch"
+        ],
+        "hours_per_week": 12,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "free_gpu",
+        "goal": "portfolio",
+        "interests": [
+          "ml",
+          "legal"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 900,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_06#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Law firms want reliable research.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 1.8,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_06#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Open-weight Llama/Qwen teams have huge clusters.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 2.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_06#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "No viable compute moat.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 0.5,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "draft_nogo_06#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "900h and GPU cluster impossible on free_gpu.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_nogo_06#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Copyright risks on training corpus.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.5,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_nogo_06#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Ambitious ML but unbuildable within constraints.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "NO-GO",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: likely NO-GO] Fails feasibility gate (900h vs 288h) and compute constraints. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_borderline_01",
+      "title": "MicroSaaSChangelogWidget",
+      "summary": "Embeddable release notes widget with Slack digest—close to GO/PIVOT boundary.",
+      "profile": {
+        "user_id": "stu_bl_1",
+        "skills": [
+          "typescript",
+          "react",
+          "fastapi"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "devtools"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 160,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_01#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Indie teams mention changelog fatigue.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.0,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_borderline_01#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Crowded with Beamer and Canny.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_01#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Developer-first Git release sync.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_01#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "160h fits 240h budget.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.5,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_01#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Low SaaS widget risk.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.5,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_borderline_01#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Strong full-stack portfolio project.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: borderline] Weighted portfolio score ~70.5; sensitive to Feasibility weight shift (GO, BORDERLINE). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_borderline_02",
+      "title": "LocalVoiceMemoTagger",
+      "summary": "Offline Whisper transcript search and action-item tagger for Mac/Windows laptops.",
+      "profile": {
+        "user_id": "stu_bl_2",
+        "skills": [
+          "python",
+          "sqlite"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "productivity",
+          "ml"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 95,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.7,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_02#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Knowledge workers want offline meeting notes.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.2,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_borderline_02#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "MacWhisper and AudioPen exist.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.1,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_borderline_02#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Action-item tagging + local FTS5 index.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.6,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_02#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "95h is tight against 100h solo budget.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.2,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_borderline_02#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Fully offline keeps audio private.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.1,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_02#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Teaches quantized inference and desktop UX.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: borderline] Sits near T_go=70.0 with tight 95h/100h solo schedule. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_borderline_03",
+      "title": "GrantAlertDigestForLabs",
+      "summary": "Weekly NSF/NIH grant filter for small university labs—weak differentiation pulls toward PIVOT.",
+      "profile": {
+        "user_id": "stu_bl_3",
+        "skills": [
+          "python",
+          "postgres"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "startup",
+        "interests": [
+          "research",
+          "saas"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 140,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.6,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_03#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "PIs miss relevant sub-program deadlines.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.8,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_borderline_03#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Pivot/Grants.gov email alerts exist.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 2.4,
+          "confidence": 0.76,
+          "evidence_ids": [
+            "draft_borderline_03#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Better keyword clustering but needs clearer hook.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_03#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "140h fits 240h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.2,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_borderline_03#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Uses public government RSS feeds.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.6,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_03#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Moderate portfolio value.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: borderline] Weighted startup score ~66.8 (between T_no 50 and T_go 70 -> PIVOT candidate). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_borderline_04",
+      "title": "SqlQueryCostEstimator",
+      "summary": "Pre-run BigQuery and Snowflake cost estimator CLI with floor-edge platform risk.",
+      "profile": {
+        "user_id": "stu_bl_4",
+        "skills": [
+          "python",
+          "sql"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 10,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "data",
+          "devtools"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 5,
+        "n_platforms": 3,
+        "estimated_hours": 150,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.1,
+          "confidence": 0.84,
+          "evidence_ids": [
+            "draft_borderline_04#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Analysts complain about surprise warehouse bills.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.4,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_04#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Few local pre-run estimators outside cloud consoles.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.8,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_borderline_04#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "AST cost estimation before CI merge.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.9,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_04#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "150h fits 200h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 1.4,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_borderline_04#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Risk score 1.4 (just below floor 1.5) due to billing API reliance.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.2,
+          "confidence": 0.88,
+          "evidence_ids": [
+            "draft_borderline_04#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Strong data-infra learning value.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: borderline] Score is high (~72.4) but Risk=1.4 triggers 1.5 floor breach (PIVOT). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_borderline_05",
+      "title": "PeerCodeRubricHelper",
+      "summary": "TA grading rubric assistant for introductory CS labs with human sign-off required.",
+      "profile": {
+        "user_id": "stu_bl_5",
+        "skills": [
+          "python",
+          "fastapi",
+          "react"
+        ],
+        "hours_per_week": 8,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": [
+          "education"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 150,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.8,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_05#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "TAs spend hours writing repetitive rubric comments.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 2.5,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_borderline_05#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Gradescope exists in paid tiers.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 2.9,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_borderline_05#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Open-source self-hosted TA workflow.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.7,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_borderline_05#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "150h fits 192h with modest margin.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_borderline_05#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "FERPA considerations if hosted off-campus.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_05#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Practical human-in-the-loop course tool.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: borderline] Weighted course_project score ~68.6 (close to T_go 70.0). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_borderline_06",
+      "title": "IndiePodcastSponsorMatcher",
+      "summary": "Match micro-podcasts with B2B devtools sponsors via transcript topic indexing.",
+      "profile": {
+        "user_id": "stu_bl_6",
+        "skills": [
+          "python",
+          "nlp"
+        ],
+        "hours_per_week": 12,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "free_gpu",
+        "goal": "startup",
+        "interests": [
+          "media",
+          "marketing"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 190,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.4,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_borderline_06#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Podcasters want sponsor discovery under 5k listens.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.1,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_borderline_06#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Sponsor agencies skip small shows.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.4,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_borderline_06#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Transcript-matched niche tech sponsors.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.8,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_borderline_06#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "190h fits 288h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.9,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_borderline_06#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Uses public RSS feeds.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.9,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_borderline_06#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Interesting two-sided marketplace ML angle.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "PIVOT",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: borderline] Weighted startup score ~70.85 (just above 70 -> GO, BORDERLINE on weight flip). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_thin_01",
+      "title": "SmartFridgeExpiryScanner",
+      "summary": "Camera barcode scanner predicting pantry spoilage dates—only 2 sources on 1 platform.",
+      "profile": {
+        "user_id": "stu_th_1",
+        "skills": [
+          "python",
+          "flutter"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": [
+          "consumer"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 2,
+        "n_platforms": 1,
+        "estimated_hours": 80,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.2,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_01#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Only 2 Reddit comments found.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.0,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_01#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Limited competitor evidence.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.2,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_01#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Unverified user willingness to scan groceries.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_thin_01#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "80h fits 100h solo budget.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_thin_01#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Low risk.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.8,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_thin_01#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Fun mobile CV exercise.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: thin-evidence] Fails evidence gate (2 sources < 3, 1 platform < 2). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_thin_02",
+      "title": "PetSitterMedicationLog",
+      "summary": "Daily pet insulin dosing tracker shared between sitters and owners—single-platform evidence.",
+      "profile": {
+        "user_id": "stu_th_2",
+        "skills": [
+          "react",
+          "firebase"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 10,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "pets",
+          "consumer"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 1,
+        "estimated_hours": 120,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.6,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_thin_02#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "4 threads all on a single subreddit only.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.2,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_02#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Few dedicated dosing trackers verified outside Reddit.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.4,
+          "confidence": 0.78,
+          "evidence_ids": [
+            "draft_thin_02#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Shared checklist with photo confirmation.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.1,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_thin_02#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "120h fits 200h team budget.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_thin_02#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Dosage reminders stay informational.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.7,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_thin_02#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Clean mobile PWA.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: thin-evidence] Single-platform echo chamber (n_platforms=1 < 2). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_thin_03",
+      "title": "NicheVintageSynthPatchDB",
+      "summary": "Community synthesizer patch parameter archive—only 1 source found.",
+      "profile": {
+        "user_id": "stu_th_3",
+        "skills": [
+          "python",
+          "postgres"
+        ],
+        "hours_per_week": 8,
+        "weeks_available": 10,
+        "team_size": 1,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "music"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 1,
+        "n_platforms": 1,
+        "estimated_hours": 60,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "draft_thin_03#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Single forum post from 2024.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.5,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "draft_thin_03#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Unchecked forum archive landscape.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.5,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "draft_thin_03#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Structured SysEx patch metadata.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.2,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_thin_03#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "60h fits 80h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.5,
+          "confidence": 0.9,
+          "evidence_ids": [
+            "draft_thin_03#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "No compliance concerns.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 3.9,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_thin_03#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Nice hobby database.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: thin-evidence] Fails evidence gate (n_sources=1 < 3, n_platforms=1 < 2). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_thin_04",
+      "title": "QuantumCircuitVisualTutor",
+      "summary": "Interactive quantum gate intuition trainer—low confidence across sparse educator evidence.",
+      "profile": {
+        "user_id": "stu_th_4",
+        "skills": [
+          "typescript",
+          "react"
+        ],
+        "hours_per_week": 12,
+        "weeks_available": 10,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "course_project",
+        "interests": [
+          "education",
+          "quantum"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 3,
+        "n_platforms": 2,
+        "estimated_hours": 140,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.2,
+          "confidence": 0.35,
+          "evidence_ids": [
+            "draft_thin_04#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Sparse educator feedback on beginner pain.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.5,
+          "confidence": 0.35,
+          "evidence_ids": [
+            "draft_thin_04#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Few interactive simulators benchmarked.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.6,
+          "confidence": 0.38,
+          "evidence_ids": [
+            "draft_thin_04#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Step-by-step Bloch animations.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.8,
+          "confidence": 0.45,
+          "evidence_ids": [
+            "draft_thin_04#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Estimated 140h uncertain for UI.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.5,
+          "confidence": 0.5,
+          "evidence_ids": [
+            "draft_thin_04#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Low risk.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.2,
+          "confidence": 0.45,
+          "evidence_ids": [
+            "draft_thin_04#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Great pedagogical visualization challenge.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: thin-evidence] Overall confidence < 0.5 (mean conf ~0.41, 3 sources -> conf ~0.47). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_thin_05",
+      "title": "DroneRoofGutterInspector",
+      "summary": "Drone flight path planner for residential gutter inspection—missing differentiation evidence_ids.",
+      "profile": {
+        "user_id": "stu_th_5",
+        "skills": [
+          "python",
+          "ros"
+        ],
+        "hours_per_week": 12,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "free_gpu",
+        "goal": "startup",
+        "interests": [
+          "robotics"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 180,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.4,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_05#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Roofers note ladder safety complaints.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.0,
+          "confidence": 0.72,
+          "evidence_ids": [
+            "draft_thin_05#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Commercial drone survey suites exist.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 2.8,
+          "confidence": 0.45,
+          "evidence_ids": [],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Differentiation not grounded in evidence quotes.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.2,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "draft_thin_05#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "180h fits 288h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 2.6,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_05#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "FAA Part 107 operational constraints apply.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_thin_05#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Strong robotics systems learning.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: thin-evidence] Differentiation scorer found zero groundable evidence_ids. Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    },
+    {
+      "status": "LABELLED",
+      "idea_id": "draft_thin_06",
+      "title": "MuseumAudioCaptionSync",
+      "summary": "BLE beacon museum exhibit caption sync—too few independent curator sources.",
+      "profile": {
+        "user_id": "stu_th_6",
+        "skills": [
+          "python",
+          "javascript"
+        ],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": [
+          "accessibility",
+          "culture"
+        ]
+      },
+      "gate_inputs": {
+        "n_sources": 2,
+        "n_platforms": 2,
+        "estimated_hours": 150,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 3.8,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_06#c0"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Only 2 accessibility conference blogs cited.",
+          "rubric_version": "demand_pain@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.6,
+          "confidence": 0.72,
+          "evidence_ids": [
+            "draft_thin_06#c1"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Museum audio guide vendors not benchmarked.",
+          "rubric_version": "competition@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.7,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "draft_thin_06#c2"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Live transcript + BLE proximity trigger.",
+          "rubric_version": "differentiation@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 3.9,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "draft_thin_06#c3"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "150h fits 240h.",
+          "rubric_version": "feasibility@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.4,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "draft_thin_06#c4"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Public accessibility mission.",
+          "rubric_version": "risk@v1",
+          "model": "draft-fixture"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.1,
+          "confidence": 0.82,
+          "evidence_ids": [
+            "draft_thin_06#c5"
+          ],
+          "features": {
+            "draft_fixture": true
+          },
+          "reason": "Interesting BLE hardware integration.",
+          "rubric_version": "learning@v1",
+          "model": "draft-fixture"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "Humna Attique(Member 1)",
+      "notes": "[Category: thin-evidence] Only 2 independent sources (<3 minimum for M11 evidence gate). Review and set expected_verdict + LABELLED. Label suggested by AI from the spec rules, reviewed by Humna Attique(Member 1)."
+    }
+  ]
+}

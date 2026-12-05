@@ -1,0 +1,27 @@
+# M10 Scoring Model Service Configuration (maps to Kubernetes ConfigMap: scorer-config)
+
+service:
+  name: "scorer"
+  version: "1.0.0"
+
+model:
+  # backend: "mock" (offline deterministic), "transformers" (PEFT/merged HF path), or "http"
+  backend: "transformers"
+  model_path: "/models/scorer-lora"
+  base_model_name: "Qwen/Qwen2.5-1.5B-Instruct"
+  model_name: "scorer-lora@v1"
+  max_new_tokens: 256
+  temperature: 0.0
+  max_retries: 1
+  timeout_s: 10.0
+
+fallback:
+  default_url: ""
+  model_name: "hosted-fallback@v1"
+  timeout_s: 15.0
+  max_retries: 0
+
+guardrails:
+  strip_instruction_like_text: true
+  delimit_untrusted_data: true
+  require_valid_evidence_ids: true

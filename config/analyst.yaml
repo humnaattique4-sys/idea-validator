@@ -1,0 +1,44 @@
+# M7 Niche and Trend Analyst Configuration (maps to Kubernetes ConfigMap: analyst-config)
+# Thresholds live here, not in Python code. Service URLs use K8s DNS overridden by env vars.
+
+service:
+  name: "analyst"
+  version: "1.0.0"
+
+clustering:
+  similarity_threshold: 0.22
+  max_name_terms: 3
+  tag_weight: 2.0
+
+# Classification precedence (evaluated in order):
+#   1. rising:    size >= rising_min_size AND trend_slope >= rising_min_slope
+#   2. saturated: size >= saturated_min_size AND trend_slope <= saturated_max_slope
+#   3. flat:      otherwise
+# If a large niche (size >= saturated_min_size) also grows above rising_min_slope
+# when saturated_max_slope >= rising_min_slope, "rising" wins by precedence.
+classification:
+  rising_min_size: 2
+  rising_min_slope: 0.25
+  saturated_min_size: 5
+  saturated_max_slope: 0.15
+  launch_sources:
+    - "producthunt"
+
+gaps:
+  min_demand_mentions: 2
+  min_complaint_cards: 1
+  max_launched_competitors: 2
+  max_complaint_themes: 4
+
+trend_match:
+  min_similarity: 0.15
+
+clients:
+  m6:
+    default_url: "http://kb:8000"
+    timeout_s: 5.0
+    max_retries: 1
+  m13:
+    default_url: "http://agentops:8000"
+    timeout_s: 3.0
+    max_retries: 1
