@@ -4,7 +4,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$ROOT/tools/tmp"
 export TMPDIR="$ROOT/tools/tmp" TMP="$ROOT/tools/tmp" TEMP="$ROOT/tools/tmp"
 SHA="${IMAGE_SHA:?Set IMAGE_SHA}"
+IMAGE_NAMES=()
 while IFS='|' read -r name dockerfile; do
+  IMAGE_NAMES+=("$name")
   docker build -f "$ROOT/$dockerfile" -t "idea-validator/$name:$SHA" "$ROOT"
   "$ROOT/tools/kind.exe" load docker-image "idea-validator/$name:$SHA" --name idea-validator
 done <<'IMAGES'
@@ -25,6 +27,13 @@ agentops|services/agentops/Dockerfile
 ingestion|jobs/ingestion/Dockerfile
 finetune-jobs|jobs/finetune/Dockerfile
 IMAGES
+for name in "${IMAGE_NAMES[@]}"; do
+  while IFS= read -r tag; do
+    if [[ "$tag" != "$SHA" && "$tag" != "<none>" ]]; then
+      docker image rm "idea-validator/$name:$tag"
+    fi
+  done < <(docker image ls --format '{{.Tag}}' "idea-validator/$name")
+done
 for image in docker.io/pgvector/pgvector:pg16 docker.io/library/redis:7-alpine; do
   while IFS= read -r node; do
     echo "Pulling $image into $node"
