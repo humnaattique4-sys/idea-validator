@@ -72,7 +72,7 @@ def _uniform_scores(val: float) -> dict[DimensionName, float]:
     return {dim: val for dim in ALL_DIMENSIONS}
 
 
-def test_shipped_template_and_labelled_set_parity_and_placeholder_exit(
+def test_shipped_template_and_labelled_set_parity_and_labelled_run(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     eval_dir = Path(__file__).resolve().parents[1] / "labelled"
@@ -85,12 +85,12 @@ def test_shipped_template_and_labelled_set_parity_and_placeholder_exit(
 
     assert len(template.rows) == 1
     assert len(dataset.rows) == 24
-    assert all(row.status == "DRAFT_FOR_REVIEW" for row in dataset.rows)
-    assert all(row.labelled_by == "UNREVIEWED" for row in dataset.rows)
-    assert all(row.expected_verdict is None for row in dataset.rows)
-    assert all(row.is_draft() for row in dataset.rows)
+    assert all(row.status == "LABELLED" for row in dataset.rows)
+    assert all(row.expected_verdict is not None for row in dataset.rows)
+    assert all(row.labelled_by != "UNREVIEWED" for row in dataset.rows)
+    assert not any(row.is_draft() for row in dataset.rows)
 
-    # Every draft row must execute cleanly through M11 VerdictEngine.
+    # Every labelled row must execute cleanly through M11 VerdictEngine.
     cfg = ConfigRepository(config_path=DEFAULT_CONFIG_PATH).load()
     engine = VerdictEngine()
     verdicts = [engine.evaluate(row.to_verdict_request(), cfg).verdict for row in dataset.rows]
@@ -99,8 +99,8 @@ def test_shipped_template_and_labelled_set_parity_and_placeholder_exit(
     exit_code = main([])
     assert exit_code == 0
     out = capsys.readouterr().out
-    assert "Skipped 24 DRAFT_FOR_REVIEW row(s)" in out
-    assert "No real human-labelled rows found" in out
+    assert "Evaluated 24 row(s)" in out
+    assert "Skipped" not in out
 
 
 def test_tune_skips_draft_for_review_and_reports_them(
