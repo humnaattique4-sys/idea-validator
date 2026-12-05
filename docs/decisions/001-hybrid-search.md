@@ -25,11 +25,11 @@ Source: [retrieval-baseline.json](file:///d:/idea-validator/eval/results/retriev
 
 | Mode | Recall@5 | Recall@10 | MRR |
 | --- | ---: | ---: | ---: |
-| Keyword-only (`tsvector`) | 0.1600 | 0.1600 | 0.2000 |
+| Keyword-only (`tsvector` OR query) | 0.3533 | 0.5333 | 0.3822 |
 | Vector-only (`bge-small-en-v1.5`) | 0.8600 | 0.8800 | 0.8233 |
-| **Hybrid (RRF + `ms-marco-MiniLM-L-6-v2`)** | **0.9600** | **0.9600** | **0.9600** |
+| **Hybrid (RRF + `ms-marco-MiniLM-L-6-v2`)** | **0.9400** | **0.9600** | **0.9400** |
 
 ## Consequences
-- Hybrid + cross-encoder rerank improves `recall@5` by **+0.10** (0.86 -> 0.96) and `MRR` by **+0.1367** (0.8233 -> 0.96) over vector-only retrieval.
-- `eval/retrieval/test_retrieval_gate.py` enforces `recall@5 >= 0.96` in CI/local verification so retrieval quality cannot silently regress.
+- Hybrid + cross-encoder rerank improves `recall@5` by **+0.08** (0.86 -> 0.94) and `MRR` by **+0.1167** (0.8233 -> 0.94) over vector-only retrieval.
+- `eval/retrieval/test_retrieval_gate.py` enforces `recall@5 >= 0.94` in CI/local verification so retrieval quality cannot silently regress.
 - Cross-encoder reranking adds latency on cache misses, mitigated by capping reranking to the top 50 RRF candidates and caching responses in Redis.

@@ -117,7 +117,9 @@ class SearchService:
         else:
             qvec = self._embedder.embed_query(request.query)
             vec_hits = self._repo.vector_search(qvec, filters, limit=self._candidate_limit)
-            fts_hits = self._repo.keyword_search(request.query, filters, limit=self._candidate_limit)
+            fts_hits = self._repo.keyword_search(
+                request.query, filters, limit=self._candidate_limit
+            )
             fused = reciprocal_rank_fusion(
                 vec_hits, fts_hits, k=self._rrf_k, limit=self._candidate_limit
             )

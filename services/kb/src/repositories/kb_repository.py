@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import statistics
 from collections import Counter
 from collections.abc import Sequence
@@ -123,7 +124,9 @@ class KBRepository:
         limit: int = 50,
     ) -> list[ChunkCandidate]:
         where_sql, params = _build_filter_sql(filters)
-        params["query"] = query
+        tokens = re.findall(r"[A-Za-z0-9]+", query)
+        or_query = " OR ".join(tokens) if tokens else query
+        params["query"] = or_query
         params["limit"] = limit
 
         sql = f"""

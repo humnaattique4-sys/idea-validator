@@ -43,7 +43,7 @@ def create_app(
 
     application = FastAPI(
         title="M6 Knowledge Base",
-        description="Hybrid search (pgvector + tsvector + RRF + cross-encoder rerank) and IdeaCard API.",
+        description="Hybrid search (pgvector + tsvector + RRF + rerank) and IdeaCard API.",
         version="1.0.0",
     )
     application.include_router(build_kb_router(kb_repo, kb_cache, search_service))

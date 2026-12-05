@@ -49,7 +49,8 @@ class KBCacheRepository:
             raw = self._client.get(key)
             if not isinstance(raw, str):
                 return None
-            return json.loads(raw)
+            loaded = json.loads(raw)
+            return loaded if isinstance(loaded, dict) else None
         except (redis.RedisError, json.JSONDecodeError) as exc:
             logger.warning("Redis cache read failed: %s", exc)
             return None
