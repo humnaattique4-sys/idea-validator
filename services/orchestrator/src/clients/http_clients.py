@@ -110,8 +110,11 @@ class HttpM6Client:
     ) -> list[IdeaCard]:
         timeout = timeout_s if timeout_s is not None else self._timeout_s
         try:
-            params: dict[str, Any] = {"q": query}
-            params.update({k: v for k, v in (filters or {}).items() if v is not None})
+            allowed = {"source", "niche", "date_from", "date_to", "limit", "offset"}
+            params: dict[str, Any] = {
+                k: v for k, v in (filters or {}).items() if k in allowed and v is not None
+            }
+            params.setdefault("limit", 50)
             raw = await _get_json(
                 self._base_url,
                 "/cards",
