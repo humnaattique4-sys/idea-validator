@@ -1,0 +1,95 @@
+{
+  "dataset_version": "1.0",
+  "description": "Template for the hand-labelled M11 evaluation set (Guide Section 10). Replace PLACEHOLDER rows with independent Member 1 and Member 2 labels before running eval/tune.py. Never use for M10t training.",
+  "rows": [
+    {
+      "status": "PLACEHOLDER",
+      "idea_id": "PLACEHOLDER_01",
+      "title": "PLACEHOLDER - Fictional idea title",
+      "summary": "PLACEHOLDER - One-line description of the idea and target user.",
+      "profile": {
+        "user_id": "placeholder_user",
+        "skills": ["python", "fastapi"],
+        "hours_per_week": 10,
+        "weeks_available": 12,
+        "team_size": 2,
+        "compute": "laptop",
+        "goal": "portfolio",
+        "interests": ["devtools"]
+      },
+      "gate_inputs": {
+        "n_sources": 4,
+        "n_platforms": 2,
+        "estimated_hours": 140,
+        "risk_blocker": null,
+        "duplicate_product": null
+      },
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_CARD#c0"],
+          "features": {"n_sources": 4, "n_platforms": 2},
+          "reason": "PLACEHOLDER - Replace with human-checked evidence reason.",
+          "rubric_version": "demand_pain@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "competition",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_CARD#c1"],
+          "features": {"competitor_count": 3},
+          "reason": "PLACEHOLDER - Replace with human-checked evidence reason.",
+          "rubric_version": "competition@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "differentiation",
+          "score": 3.5,
+          "confidence": 0.8,
+          "evidence_ids": ["PLACEHOLDER_CARD#c2"],
+          "features": {"feature_gap_count": 2},
+          "reason": "PLACEHOLDER - Replace with human-checked evidence reason.",
+          "rubric_version": "differentiation@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_CARD#c3"],
+          "features": {"estimated_hours": 140, "available_hours": 240},
+          "reason": "PLACEHOLDER - Replace with human-checked evidence reason.",
+          "rubric_version": "feasibility@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "risk",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_CARD#c4"],
+          "features": {"legal_flag_count": 0},
+          "reason": "PLACEHOLDER - Replace with human-checked evidence reason.",
+          "rubric_version": "risk@v1",
+          "model": "human-label"
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.85,
+          "evidence_ids": ["PLACEHOLDER_CARD#c5"],
+          "features": {"target_skill_overlap": 0.8},
+          "reason": "PLACEHOLDER - Replace with human-checked evidence reason.",
+          "rubric_version": "learning@v1",
+          "model": "human-label"
+        }
+      ],
+      "challenges": [],
+      "expected_verdict": "GO",
+      "labelled_by": "PLACEHOLDER",
+      "notes": "PLACEHOLDER - Replace status with LABELLED and fill in independent human labeler name and rationale."
+    }
+  ]
+}

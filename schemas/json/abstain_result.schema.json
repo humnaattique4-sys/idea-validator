@@ -1,0 +1,42 @@
+{
+  "$defs": {
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured abstention emitted when a scorer lacks grounded evidence or valid output.",
+  "properties": {
+    "dimension": {
+      "$ref": "#/$defs/DimensionName"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "missing": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dimension",
+    "reason"
+  ],
+  "title": "AbstainResult",
+  "type": "object"
+}

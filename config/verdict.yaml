@@ -1,0 +1,76 @@
+# M11 Verdict Engine Configuration (maps to Kubernetes ConfigMap: verdict-config)
+# All weights, thresholds, floors, gate rules, and sensitivity settings live here.
+
+versions:
+  engine: "m11@v1"
+  profile_weights: "w1"
+  default_rubrics: "r1"
+
+# Profile goal weights (must sum to 100.0 per goal) - Project.pdf Section 5.3
+weights:
+  startup:
+    demand_pain: 25.0
+    competition: 20.0
+    differentiation: 20.0
+    feasibility: 15.0
+    risk: 15.0
+    learning: 5.0
+  portfolio:
+    demand_pain: 15.0
+    competition: 15.0
+    differentiation: 15.0
+    feasibility: 25.0
+    risk: 10.0
+    learning: 20.0
+  course_project:
+    demand_pain: 10.0
+    competition: 10.0
+    differentiation: 15.0
+    feasibility: 35.0
+    risk: 10.0
+    learning: 20.0
+
+# Thresholds - Project.pdf Section 5.3
+thresholds:
+  T_go: 70.0
+  T_no: 50.0
+  floor: 1.5  # Enforced on the first 5 dimensions only (learning is exempt)
+
+# Confidence formula: 0.7 * mean(dim_confidence) + 0.3 * min(1, n_sources / source_norm)
+confidence:
+  dimension_weight: 0.7
+  source_weight: 0.3
+  source_norm: 5
+  min_confidence: 0.5  # Below this threshold, M11 outputs INSUFFICIENT_EVIDENCE
+
+# Hard gates checked before scoring - Project.pdf Section 5.2
+gates:
+  evidence:
+    min_sources: 3
+    min_platforms: 2
+    require_dimension_evidence_ids: true
+  feasibility:
+    # When true: available_hours = hours_per_week * weeks_available * team_size
+    # (hours_per_week in StudentProfile is per team member).
+    # When false: available_hours = hours_per_week * weeks_available.
+    hours_per_week_is_per_person: true
+  duplicate:
+    min_differentiation_bypass: 3.0
+
+# Critic-accepted evidence-backed challenge deductions (applied BEFORE gates and score)
+# Score deduction is -0.5 per accepted objection, capped at -1.0 per dimension (floored at 0.0).
+# Confidence deduction is -0.1 per accepted objection, floored at 0.0.
+challenge:
+  score_penalty_per_objection: 0.5
+  max_score_penalty_per_dimension: 1.0
+  confidence_penalty_per_objection: 0.1
+
+# Sensitivity checks - Project.pdf Section 5.3 (12 weight runs + 2 score runs = 14 runs)
+sensitivity:
+  weight_delta_pct: 0.20
+  score_delta: 1.0
+
+# Minimal change search parameters for what_would_make_go
+whatif:
+  score_step: 0.1
+  max_suggestions: 3

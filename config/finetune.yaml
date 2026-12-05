@@ -1,0 +1,34 @@
+# M10t Fine-Tuning Pipeline Configuration (dataset building, LoRA settings, evaluation)
+
+dataset:
+  snapshot_path: "data/snapshots/cards_snapshot.json"
+  eval_labelled_path: "eval/labelled/labelled_set.json"
+  eval_template_path: "eval/labelled/labelled_set.template.json"
+  output_dir: "data/finetune"
+  min_examples: 300
+  train_ratio: 0.8
+  target_hand_checked: 60
+  seed: 42
+
+training:
+  base_model_name: "Qwen/Qwen2.5-1.5B-Instruct"
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  learning_rate: 0.0002
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  max_seq_length: 1024
+  use_qlora_4bit: true
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+
+evaluation:
+  results_dir: "eval/results"
+  hosted_cost_per_score_usd: 0.0012
+  finetuned_cost_per_score_usd: 0.0001
+  base_cost_per_score_usd: 0.0001

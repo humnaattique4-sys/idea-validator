@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "Monthly time-series record per niche matching Guide Figure 1 (`niche_stats`).",
+  "properties": {
+    "niche_id": {
+      "minLength": 1,
+      "title": "Niche Id",
+      "type": "string"
+    },
+    "month": {
+      "pattern": "^\\d{4}-\\d{2}$",
+      "title": "Month",
+      "type": "string"
+    },
+    "launches": {
+      "minimum": 0,
+      "title": "Launches",
+      "type": "integer"
+    },
+    "mentions": {
+      "minimum": 0,
+      "title": "Mentions",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "niche_id",
+    "month",
+    "launches",
+    "mentions"
+  ],
+  "title": "NicheStat",
+  "type": "object"
+}

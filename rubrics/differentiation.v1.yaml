@@ -1,0 +1,71 @@
+dimension: differentiation
+version: 1
+scale: 0-5   # higher is better for the student
+anchors:
+  0: "Pure clone: feature_gap_count == 0, overlap_ratio >= 0.90 with an existing product for the same user, unique_pain_count == 0, and workflow_delta <= 0.05."
+  1: "Cosmetic difference only: feature_gap_count == 1 minor UI tweak, overlap_ratio is 0.75-0.89, unique_pain_count == 0, and workflow_delta is 0.06-0.19."
+  2: "Narrow variation: feature_gap_count is 1-2 secondary features, overlap_ratio is 0.55-0.74, unique_pain_count == 1, and workflow_delta is 0.20-0.34 (insufficient to bypass duplicate gate)."
+  3: "Clear targeted wedge: feature_gap_count >= 2 core unaddressed capabilities, overlap_ratio is 0.35-0.54, unique_pain_count >= 2, and workflow_delta >= 0.35 (clears duplicate bypass threshold 3.0)."
+  4: "Strong structural gap: feature_gap_count >= 3 verified gaps, overlap_ratio is 0.15-0.34, unique_pain_count >= 3, and workflow_delta >= 0.55 reducing manual steps by >= 50%."
+  5: "Category-defining wedge: feature_gap_count >= 4 unserved workflows, overlap_ratio < 0.15, unique_pain_count >= 4, and workflow_delta >= 0.75 backed by competitor cards."
+features:
+  - feature_gap_count
+  - overlap_ratio
+  - unique_pain_count
+  - workflow_delta
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: >
+      FICTIONAL IDEA: StarTodo (general personal task manager app).
+      FEATURES: feature_gap_count=0, overlap_ratio=0.95, unique_pain_count=0, workflow_delta=0.02.
+      EVIDENCE: [card_sample_df0#c0] 'Feature list mirrors TodoClone exactly for the same student persona.'
+    expected:
+      score: 0
+      confidence: 0.90
+      evidence_ids: ["card_sample_df0#c0"]
+      reason: "Feature overlap is 0.95 with zero verified gaps beyond existing clones (card_sample_df0#c0)."
+  - input: >
+      FICTIONAL IDEA: DarkNotePad (markdown notes with custom pastel themes).
+      FEATURES: feature_gap_count=1, overlap_ratio=0.84, unique_pain_count=0, workflow_delta=0.10.
+      EVIDENCE: [card_sample_df1#c0] 'Differs only by preset CSS themes compared to three KB note apps.'
+    expected:
+      score: 1
+      confidence: 0.85
+      evidence_ids: ["card_sample_df1#c0"]
+      reason: "Only cosmetic theme differences exist with 0.84 overlap and zero unique pains solved (card_sample_df1#c0)."
+  - input: >
+      FICTIONAL IDEA: ChalkBoardBot (AI flashcard app with spaced email reminders).
+      FEATURES: feature_gap_count=1, overlap_ratio=0.65, unique_pain_count=1, workflow_delta=0.25.
+      EVIDENCE: [card_sample_df2#c0] 'Adds email digests, but core deck generation overlaps 65% with FlashDeck.'
+    expected:
+      score: 2
+      confidence: 0.76
+      evidence_ids: ["card_sample_df2#c0"]
+      reason: "One secondary reminder feature is new, but 0.65 overlap leaves differentiation below 3.0 (card_sample_df2#c0)."
+  - input: >
+      FICTIONAL IDEA: KiteRoster (shift-swap coordinator for campus clinics).
+      FEATURES: feature_gap_count=2, overlap_ratio=0.45, unique_pain_count=2, workflow_delta=0.42.
+      EVIDENCE: [card_sample_df3#c0] 'No incumbent supports credential-matched student swap rules.' [card_sample_df3#c1] 'Automated academic calendar sync is missing across competitors.'
+    expected:
+      score: 3
+      confidence: 0.80
+      evidence_ids: ["card_sample_df3#c0", "card_sample_df3#c1"]
+      reason: "Two core gaps (credential rules and academic sync) yield 0.45 overlap and a clear wedge (card_sample_df3#c0, card_sample_df3#c1)."
+  - input: >
+      FICTIONAL IDEA: TimberTrace (freight detention invoice matcher).
+      FEATURES: feature_gap_count=3, overlap_ratio=0.26, unique_pain_count=3, workflow_delta=0.64.
+      EVIDENCE: [card_sample_df4#c0] 'Generic OCR lacks ELD timestamp cross-checking.' [card_sample_df4#c1] 'Broker-carrier dispute packet export is absent in all 4 rivals.'
+    expected:
+      score: 4
+      confidence: 0.86
+      evidence_ids: ["card_sample_df4#c0", "card_sample_df4#c1"]
+      reason: "Three domain-specific gaps and 0.26 overlap cut manual reconciliation steps dramatically (card_sample_df4#c0, card_sample_df4#c1)."
+  - input: >
+      FICTIONAL IDEA: ReefSensorQA (automated drift calibrator for DIY reef probes).
+      FEATURES: feature_gap_count=4, overlap_ratio=0.08, unique_pain_count=4, workflow_delta=0.82.
+      EVIDENCE: [card_sample_df5#c0] 'Zero tools perform multi-point ionic drift compensation or probe fault alerts.'
+    expected:
+      score: 5
+      confidence: 0.89
+      evidence_ids: ["card_sample_df5#c0"]
+      reason: "Four unique automated workflows with 0.08 overlap establish a novel category wedge (card_sample_df5#c0)."
