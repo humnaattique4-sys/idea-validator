@@ -142,13 +142,148 @@ services:
       timeout: 5s
       retries: 5
 
+  analyst:
+    build:
+      context: .
+      dockerfile: services/analyst/Dockerfile
+    environment:
+      ANALYST_CONFIG_PATH: config/analyst.yaml
+      ANALYST_USE_MOCKS: ${ANALYST_USE_MOCKS:-false}
+      M6_URL: http://kb:8000
+      M13_URL: http://agentops:8000
+    ports:
+      - "8007:8000"
+    depends_on:
+      kb:
+        condition: service_healthy
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  scorer:
+    build:
+      context: .
+      dockerfile: services/scorer/Dockerfile
+    environment:
+      SCORER_CONFIG_PATH: config/scorer.yaml
+      SCORER_USE_MOCKS: ${SCORER_USE_MOCKS:-false}
+      SCORER_MODEL_PATH: ${SCORER_MODEL_PATH:-/models/scorer-lora}
+      HOSTED_MODEL_URL: ${HOSTED_MODEL_URL:-}
+      HOSTED_MODEL_API_KEY: ${HOSTED_MODEL_API_KEY:-}
+    ports:
+      - "8010:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  validators:
+    build:
+      context: .
+      dockerfile: services/validators/Dockerfile
+    environment:
+      VALIDATORS_CONFIG_PATH: config/validators.yaml
+      VALIDATORS_USE_MOCKS: ${VALIDATORS_USE_MOCKS:-false}
+      M6_URL: http://kb:8000
+      M10_URL: http://scorer:8000
+      M13_URL: http://agentops:8000
+      HOSTED_MODEL_URL: ${HOSTED_MODEL_URL:-}
+      HOSTED_MODEL_API_KEY: ${HOSTED_MODEL_API_KEY:-}
+    ports:
+      - "8009:8000"
+    depends_on:
+      kb:
+        condition: service_healthy
+      scorer:
+        condition: service_healthy
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  verdict:
+    build:
+      context: .
+      dockerfile: services/verdict/Dockerfile
+    environment:
+      VERDICT_CONFIG_PATH: config/verdict.yaml
+    ports:
+      - "8011:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  critic:
+    build:
+      context: .
+      dockerfile: services/critic/Dockerfile
+    environment:
+      CRITIC_CONFIG_PATH: config/critic.yaml
+      BUDGETS_CONFIG_PATH: config/budgets.yaml
+      CRITIC_USE_MOCKS: ${CRITIC_USE_MOCKS:-false}
+      CRITIC_JUDGE_URL: ${CRITIC_JUDGE_URL:-}
+      CRITIC_JUDGE_API_KEY: ${CRITIC_JUDGE_API_KEY:-}
+      M13_URL: http://agentops:8000
+    ports:
+      - "8012:8000"
+    depends_on:
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ideation:
+    build:
+      context: .
+      dockerfile: services/ideation/Dockerfile
+    environment:
+      IDEATION_CONFIG_PATH: config/ideation.yaml
+      IDEATION_USE_MOCKS: ${IDEATION_USE_MOCKS:-false}
+      IDEATION_MODEL_URL: ${IDEATION_MODEL_URL:-}
+      IDEATION_MODEL_API_KEY: ${IDEATION_MODEL_API_KEY:-}
+      IDEATION_FALLBACK_URL: ${IDEATION_FALLBACK_URL:-}
+      IDEATION_FALLBACK_API_KEY: ${IDEATION_FALLBACK_API_KEY:-}
+      M6_URL: http://kb:8000
+      M7_URL: http://analyst:8000
+      M12_URL: http://critic:8000
+      M13_URL: http://agentops:8000
+    ports:
+      - "8008:8000"
+    depends_on:
+      kb:
+        condition: service_healthy
+      analyst:
+        condition: service_healthy
+      critic:
+        condition: service_healthy
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   orchestrator:
     build:
       context: .
       dockerfile: services/orchestrator/Dockerfile
     environment:
       ORCHESTRATOR_CONFIG_PATH: config/orchestrator.yaml
-      ORCHESTRATOR_USE_MOCKS: ${ORCHESTRATOR_USE_MOCKS:-true}
+      ORCHESTRATOR_USE_MOCKS: ${ORCHESTRATOR_USE_MOCKS:-false}
       M6_URL: http://kb:8000
       M7_URL: http://analyst:8000
       M9_URL: http://validators:8000
@@ -159,6 +294,14 @@ services:
       - "8003:8000"
     depends_on:
       kb:
+        condition: service_healthy
+      analyst:
+        condition: service_healthy
+      validators:
+        condition: service_healthy
+      verdict:
+        condition: service_healthy
+      critic:
         condition: service_healthy
       agentops:
         condition: service_healthy

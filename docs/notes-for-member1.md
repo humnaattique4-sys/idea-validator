@@ -26,3 +26,8 @@ Action items and interface decisions needed before Phase 2 integration.
   - `services/ideation/src/services/ideation_service.py:495` (`E501` line > 100 chars)
 - **Problem:** `ruff check .` fails with 3 errors on `feat/m8-ideation`.
 - **Suggested fix:** Run `ruff check --fix` and wrap the two long lines before opening the M8 PR.
+
+## 5. Local real-service validation needs hosted scoring configuration
+- **Observed:** The full Docker stack starts with mocks disabled and all `/ready` checks pass. A gateway `/validate` run reaches M9 but all six dimensions abstain with `HostedModel base_url is not configured`; no local scorer weights are mounted, and the composed `HOSTED_MODEL_URL` / `HOSTED_MODEL_API_KEY` values are empty. The run therefore returns `INSUFFICIENT_EVIDENCE` rather than a scored verdict.
+- **Evidence gate:** This run retrieved 9 evidence items, but all were from one platform; M11 requires at least 2 platforms. A broader or differently scoped query is needed to exercise a normal verdict.
+- **Needed for UI end-to-end:** Configure a real hosted scoring endpoint and credentials (or provide real M10 weights and mount them at `SCORER_MODEL_PATH`), then rerun. No Member 1 service code was changed for this finding.

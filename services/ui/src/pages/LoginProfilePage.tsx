@@ -124,7 +124,7 @@ export function LoginProfilePage({ onAuthChange }: { onAuthChange: () => void })
           <input value={skills} onChange={(e) => setSkills(e.target.value)} />
           <div className="row">
             <div className="col">
-              <label>Hours / Week</label>
+              <label>Hours / Week (per person)</label>
               <input
                 type="number"
                 value={hoursPerWeek}
