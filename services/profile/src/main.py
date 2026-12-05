@@ -37,7 +37,10 @@ def create_app(
 
     application = FastAPI(
         title="M2 Profile, Session and Cache",
-        description="Postgres persistence and versioned Redis caching for profiles, ideas, runs, and verdicts.",
+        description=(
+            "Postgres persistence and versioned Redis caching for profiles, ideas, runs, "
+            "and verdicts."
+        ),
         version="1.0.0",
     )
     application.dependency_overrides[get_session_factory] = lambda: session_factory
