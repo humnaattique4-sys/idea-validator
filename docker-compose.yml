@@ -142,6 +142,60 @@ services:
       timeout: 5s
       retries: 5
 
+  orchestrator:
+    build:
+      context: .
+      dockerfile: services/orchestrator/Dockerfile
+    environment:
+      ORCHESTRATOR_CONFIG_PATH: config/orchestrator.yaml
+      ORCHESTRATOR_USE_MOCKS: ${ORCHESTRATOR_USE_MOCKS:-true}
+      M6_URL: http://kb:8000
+      M7_URL: http://analyst:8000
+      M9_URL: http://validators:8000
+      M11_URL: http://verdict:8000
+      M12_URL: http://critic:8000
+      M13_URL: http://agentops:8000
+    ports:
+      - "8003:8000"
+    depends_on:
+      kb:
+        condition: service_healthy
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    environment:
+      M2_URL: http://profile:8000
+      M3_URL: http://orchestrator:8000
+      M6_URL: http://kb:8000
+      M7_URL: http://analyst:8000
+      M8_URL: http://ideation:8000
+      M11_URL: http://verdict:8000
+      M12_URL: http://critic:8000
+      M13_URL: http://agentops:8000
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-in-prod}
+    ports:
+      - "8001:8000"
+    depends_on:
+      profile:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pgdata:
   redisdata:
