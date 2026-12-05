@@ -51,6 +51,12 @@ from shared.schemas.orchestrator import (
     ValidateRequest,
     WhatIfRunRequest,
 )
+from shared.schemas.scorer import (
+    EvaluationReport,
+    FinetuneExample,
+    LoraTrainingSettings,
+    ScoreRequest,
+)
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
 from shared.schemas.validators import (
@@ -115,6 +121,10 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "proposed_idea": ProposedIdea,
     "generate_request": GenerateRequest,
     "generate_response": GenerateResponse,
+    "score_request": ScoreRequest,
+    "finetune_example": FinetuneExample,
+    "lora_training_settings": LoraTrainingSettings,
+    "evaluation_report": EvaluationReport,
 }
 
 
