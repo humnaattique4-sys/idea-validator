@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "SpendSnapshot": {
+      "additionalProperties": false,
+      "description": "Cumulative spend counters tracked across an orchestrated run.",
+      "properties": {
+        "cost_usd": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "steps": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tokens",
+          "type": "integer"
+        },
+        "pages": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pages",
+          "type": "integer"
+        }
+      },
+      "title": "SpendSnapshot",
+      "type": "object"
+    },
+    "ValidateStep": {
+      "description": "Explicit state machine stages matching Project.pdf Figure 3.",
+      "enum": [
+        "intake",
+        "evidence",
+        "scorers",
+        "features",
+        "verdict",
+        "challenge",
+        "stability",
+        "card"
+      ],
+      "title": "ValidateStep",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Live progress stream payload served by GET /runs/{id}/events (SSE).",
+  "properties": {
+    "event_id": {
+      "minimum": 1,
+      "title": "Event Id",
+      "type": "integer"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "state",
+        "agent",
+        "tool_call",
+        "spend",
+        "clarify",
+        "approval_required",
+        "card",
+        "error",
+        "done"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "step": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValidateStep"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "agent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent"
+    },
+    "tool": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tool"
+    },
+    "message": {
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "spend": {
+      "$ref": "#/$defs/SpendSnapshot"
+    },
+    "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+    },
+    "ts": {
+      "minLength": 1,
+      "title": "Ts",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "run_id",
+    "event_type",
+    "message",
+    "ts"
+  ],
+  "title": "ProgressEvent",
+  "type": "object"
+}

@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "StudentProfile": {
+      "additionalProperties": false,
+      "description": "Student constraints and goal stored in M2 (Guide Section 2.1).",
+      "properties": {
+        "user_id": {
+          "minLength": 1,
+          "title": "User Id",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "hours_per_week": {
+          "exclusiveMinimum": 0,
+          "maximum": 168,
+          "title": "Hours Per Week",
+          "type": "number"
+        },
+        "weeks_available": {
+          "exclusiveMinimum": 0,
+          "maximum": 520,
+          "title": "Weeks Available",
+          "type": "number"
+        },
+        "team_size": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Team Size",
+          "type": "integer"
+        },
+        "compute": {
+          "enum": [
+            "laptop",
+            "free_gpu",
+            "paid"
+          ],
+          "title": "Compute",
+          "type": "string"
+        },
+        "goal": {
+          "enum": [
+            "startup",
+            "portfolio",
+            "course_project"
+          ],
+          "title": "Goal",
+          "type": "string"
+        },
+        "interests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interests",
+          "type": "array"
+        }
+      },
+      "required": [
+        "user_id",
+        "hours_per_week",
+        "weeks_available",
+        "team_size",
+        "compute",
+        "goal"
+      ],
+      "title": "StudentProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Placeholder contract for POST /discover (implemented by M8 in a later milestone).",
+  "properties": {
+    "profile": {
+      "$ref": "#/$defs/StudentProfile"
+    },
+    "niche": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Niche"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    }
+  },
+  "required": [
+    "profile"
+  ],
+  "title": "DiscoverRequest",
+  "type": "object"
+}

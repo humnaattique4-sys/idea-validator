@@ -40,6 +40,23 @@ from shared.schemas.ideation import (
     ProposedIdea,
     SkepticOutput,
 )
+from shared.schemas.orchestrator import (
+    AnswerRequest,
+    ApprovalDecisionRequest,
+    ChallengeRunRequest,
+    DiscoverRequest,
+    DiscoverStubResponse,
+    ProgressEvent,
+    RunSnapshot,
+    ValidateRequest,
+    WhatIfRunRequest,
+)
+from shared.schemas.scorer import (
+    EvaluationReport,
+    FinetuneExample,
+    LoraTrainingSettings,
+    ScoreRequest,
+)
 from shared.schemas.scoring import DimensionScore
 from shared.schemas.trace import TraceRecord
 from shared.schemas.validators import (
@@ -89,12 +106,25 @@ EXPORT_MODELS: dict[str, type[BaseModel]] = {
     "gaps_list_response": GapsListResponse,
     "trend_growth_request": TrendGrowthRequest,
     "trend_growth_response": TrendGrowthResponse,
+    "validate_request": ValidateRequest,
+    "answer_request": AnswerRequest,
+    "approval_decision_request": ApprovalDecisionRequest,
+    "challenge_run_request": ChallengeRunRequest,
+    "whatif_run_request": WhatIfRunRequest,
+    "run_snapshot": RunSnapshot,
+    "progress_event": ProgressEvent,
+    "discover_request": DiscoverRequest,
+    "discover_stub_response": DiscoverStubResponse,
     "ideator_output": IdeatorOutput,
     "gap_analyst_output": GapAnalystOutput,
     "skeptic_output": SkepticOutput,
     "proposed_idea": ProposedIdea,
     "generate_request": GenerateRequest,
     "generate_response": GenerateResponse,
+    "score_request": ScoreRequest,
+    "finetune_example": FinetuneExample,
+    "lora_training_settings": LoraTrainingSettings,
+    "evaluation_report": EvaluationReport,
 }
 
 

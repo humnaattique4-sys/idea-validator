@@ -113,7 +113,12 @@ def _tokenize(text: str) -> set[str]:
     return {tok for tok in re.findall(r"[a-z0-9]{3,}", text.lower())}
 
 
-def compute_demand_pain_features(evidence: list[EvidenceItem]) -> dict[str, Any]:
+def compute_demand_pain_features(
+    evidence: list[EvidenceItem],
+    *,
+    trend_growth_override: float | None = None,
+    trend_context_provided: bool = False,
+) -> dict[str, Any]:
     """Compute features matching rubrics/demand_pain.v1.yaml."""
     n_sources = len({item.card_id for item in evidence})
     n_platforms = len({item.source for item in evidence})
@@ -125,17 +130,22 @@ def compute_demand_pain_features(evidence: list[EvidenceItem]) -> dict[str, Any]
         if matches > 0:
             complaint_count += matches
 
-    timestamps = sorted(item.retrieved_at for item in evidence if item.retrieved_at)
-    if len(timestamps) >= 2:
-        midpoint = len(timestamps) // 2
-        older = timestamps[:midpoint]
-        recent = timestamps[midpoint:]
-        trend_growth = round((len(recent) - len(older)) / max(1, len(older)), 3)
-        # Positive spread across unique dates indicates accelerating recency when recent >= older.
-        if trend_growth == 0.0 and timestamps[-1] > timestamps[0]:
-            trend_growth = 0.15
+    trend_growth: float | None
+    if trend_context_provided or trend_growth_override is not None:
+        # M7 trend context explicitly overrides timestamp heuristics; None means unknown.
+        trend_growth = trend_growth_override
     else:
-        trend_growth = 0.0
+        timestamps = sorted(item.retrieved_at for item in evidence if item.retrieved_at)
+        if len(timestamps) >= 2:
+            midpoint = len(timestamps) // 2
+            older = timestamps[:midpoint]
+            recent = timestamps[midpoint:]
+            trend_growth = round((len(recent) - len(older)) / max(1, len(older)), 3)
+            # Positive spread across unique dates indicates accelerating recency.
+            if trend_growth == 0.0 and timestamps[-1] > timestamps[0]:
+                trend_growth = 0.15
+        else:
+            trend_growth = None
 
     return {
         "n_sources": n_sources,

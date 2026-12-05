@@ -17,7 +17,7 @@ jobs:
       - name: Lint and type check
         run: |
           ruff check .
-          mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src prompts services/ideation/src
+          mypy shared services/verdict/src rubrics eval services/validators/src services/critic/src services/analyst/src services/orchestrator/src prompts services/ideation/src jobs/finetune services/scorer/src
       - name: Verify exported JSON schemas are up to date
         run: |
           python -m shared.schemas.export
@@ -61,11 +61,27 @@ jobs:
           image-ref: "analyst:${{ github.sha }}"
           exit-code: "1"
           severity: "CRITICAL"
+      - name: Build orchestrator service image from repo root
+        run: docker build -f services/orchestrator/Dockerfile -t orchestrator:${{ github.sha }} .
+      - name: Scan orchestrator image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "orchestrator:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
       - name: Build ideation service image from repo root
         run: docker build -f services/ideation/Dockerfile -t ideation:${{ github.sha }} .
       - name: Scan ideation image for critical vulnerabilities
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "ideation:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+      - name: Build scorer service image from repo root
+        run: docker build -f services/scorer/Dockerfile -t scorer:${{ github.sha }} .
+      - name: Scan scorer image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "scorer:${{ github.sha }}"
           exit-code: "1"
           severity: "CRITICAL"

@@ -15,3 +15,10 @@ rubrics/tests/
 eval/tests/
 prompts/tests/
 idea-validator.zip
+*.zip
+models/
+data/
+*.safetensors
+*.gguf
+*.bin
+*.pt
