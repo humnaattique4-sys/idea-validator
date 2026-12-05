@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T12:49:09.060070+00:00",
+  "total_cards": 1804,
+  "cards_per_source": {
+    "github": 615,
+    "hackernews": 594,
+    "producthunt": 595
+  },
+  "freshness": {
+    "buckets": {
+      "0_7d": 725,
+      "8_30d": 468,
+      "31_90d": 16,
+      "91_365d": 124,
+      "gt_365d": 471
+    },
+    "min_age_days": 1,
+    "median_age_days": 16.0,
+    "max_age_days": 6308
+  },
+  "niche_coverage": {
+    "distinct_niches": 1925,
+    "top_niches": [
+      {
+        "niche": "ai-agents",
+        "count": 775,
+        "share": 0.4296
+      },
+      {
+        "niche": "devtools",
+        "count": 686,
+        "share": 0.3803
+      },
+      {
+        "niche": "artificial-intelligence",
+        "count": 381,
+        "share": 0.2112
+      },
+      {
+        "niche": "developer-tools",
+        "count": 365,
+        "share": 0.2023
+      },
+      {
+        "niche": "productivity",
+        "count": 342,
+        "share": 0.1896
+      },
+      {
+        "niche": "saas",
+        "count": 266,
+        "share": 0.1475
+      },
+      {
+        "niche": "media",
+        "count": 229,
+        "share": 0.1269
+      },
+      {
+        "niche": "infrastructure",
+        "count": 223,
+        "share": 0.1236
+      },
+      {
+        "niche": "cli",
+        "count": 218,
+        "share": 0.1208
+      },
+      {
+        "niche": "open-source",
+        "count": 210,
+        "share": 0.1164
+      },
+      {
+        "niche": "marketing",
+        "count": 163,
+        "share": 0.0904
+      },
+      {
+        "niche": "general",
+        "count": 139,
+        "share": 0.0771
+      },
+      {
+        "niche": "education",
+        "count": 130,
+        "share": 0.0721
+      },
+      {
+        "niche": "github",
+        "count": 108,
+        "share": 0.0599
+      },
+      {
+        "niche": "ai",
+        "count": 90,
+        "share": 0.0499
+      }
+    ]
+  },
+  "verdict_distribution": {
+    "current": {},
+    "previous": {},
+    "delta": {},
+    "note": "No verdicts recorded yet."
+  }
+}

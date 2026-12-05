@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: service-config
+  namespace: idea-validator
+data:
+  POSTGRES_USER: postgres
+  POSTGRES_DB: idea_validator
+  REDIS_URL: redis://redis:6379/0
+  M1_URL: http://gateway:8000
+  M2_URL: http://profile:8000
+  M3_URL: http://orchestrator:8000
+  M4_URL: http://scouts:8000
+  M5_URL: http://tools:8000
+  M6_URL: http://kb:8000
+  M7_URL: http://analyst:8000
+  M8_URL: http://ideation:8000
+  M9_URL: http://validators:8000
+  M10_URL: http://model-server:8000
+  M11_URL: http://verdict:8000
+  M12_URL: http://critic:8000
+  M13_URL: http://agentops:8000
+  ORCHESTRATOR_USE_MOCKS: "false"
+  ANALYST_USE_MOCKS: "false"
+  IDEATION_USE_MOCKS: "false"
+  VALIDATORS_USE_MOCKS: "false"
+  SCORER_USE_MOCKS: "false"
+  CRITIC_USE_MOCKS: "false"
+  SCORER_MODEL_PATH: /models/scorer-lora
+  FINETUNE_SNAPSHOT_PATH: data/snapshots/cards_snapshot.json
+  WEIGHTS_CONFIG: '{"demand_pain":0.25,"competition":0.15,"differentiation":0.20,"feasibility":0.20,"risk":0.10,"learning":0.10}'
+  THRESHOLDS_CONFIG: '{"go":3.5,"pivot":2.5}'
+  FLOORS_CONFIG: '{"evidence_sources":3,"evidence_platforms":2}'
+  RUBRIC_VERSIONS: '{"demand_pain":"r1","competition":"r1","differentiation":"r1","feasibility":"r1","risk":"r1","learning":"r1"}'
+  BUDGETS_CONFIG: '{"max_cost_usd":0.5,"max_steps":40,"max_tokens":40000,"max_pages":30}'
+  CONTACT_EMAIL: replace-with-operator-email
