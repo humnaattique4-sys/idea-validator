@@ -32,7 +32,7 @@ pipeline {
             steps {
                 script {
                     checkout scm
-                    env.TAG = env.GIT_COMMIT.take(7)
+                    env.TAG = sh(script: 'git rev-parse --short=7 HEAD', returnStdout: true).trim()
                     echo "Building commit ${env.GIT_COMMIT} as tag ${env.TAG}"
                 }
             }
@@ -52,6 +52,7 @@ pipeline {
         }
 
         stage('Push') {
+            when { expression { params.REGISTRY?.trim() } }
             steps {
                 sh '''
                     set -e
