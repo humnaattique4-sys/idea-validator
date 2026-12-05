@@ -9,3 +9,10 @@ venv/
 *.egg-info/
 node_modules/
 idea-validator.zip
+*.safetensors
+*.gguf
+*.bin
+*.pt
+models/
+data/finetune/outputs/
+adapter_model.*
