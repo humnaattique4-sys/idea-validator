@@ -73,6 +73,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/idea_validator
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
       FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/huggingface
+      RAW_DATA_DIR: ${{ github.workspace }}/eval/retrieval/corpus
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -87,7 +88,7 @@ jobs:
       - run: python -m pip install -r requirements-ci.txt
       - run: python -m pip install -e libs/schemas
       - name: Ingest tracked retrieval corpus
-        run: python -m jobs.ingestion.src.cli --hash-embedder --skip-snapshot --skip-drift
+        run: python -m jobs.ingestion.src.cli --skip-snapshot --skip-drift
       - name: Enforce hybrid recall baseline
         run: pytest -q eval/retrieval/test_retrieval_gate.py
 
@@ -101,6 +102,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # The full raw corpus is intentionally local-only; supply the source path for Docker COPY.
+          mkdir -p data/raw
+          touch data/raw/.keep
           while IFS='|' read -r name dockerfile; do
             docker buildx build --load --cache-from type=gha,scope="$name" \
               --cache-to type=gha,mode=max,scope="$name" \
