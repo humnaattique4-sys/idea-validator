@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "DimensionName": {
+      "description": "Canonical six dimensions evaluated for every idea (Project.pdf Section 5.1).",
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "DimensionName",
+      "type": "string"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "Retrieved evidence chunk citing its parent card (Guide Section 2.2).",
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "card_id": {
+          "minLength": 1,
+          "title": "Card Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "minLength": 1,
+          "title": "Retrieved At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "card_id",
+        "quote",
+        "source",
+        "url",
+        "retrieved_at"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "SkepticObjectionInput": {
+      "additionalProperties": false,
+      "description": "Raw Skeptic objection evaluated by M12 before passing to M11.",
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/DimensionName"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension",
+        "claim"
+      ],
+      "title": "SkepticObjectionInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Input payload for M12 POST /challenge (returns M11-ready ChallengeObjections).",
+  "properties": {
+    "run_id": {
+      "default": "critic_run",
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "objections": {
+      "items": {
+        "$ref": "#/$defs/SkepticObjectionInput"
+      },
+      "title": "Objections",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "use_judge": {
+      "default": true,
+      "title": "Use Judge",
+      "type": "boolean"
+    }
+  },
+  "title": "ChallengeCheckRequest",
+  "type": "object"
+}

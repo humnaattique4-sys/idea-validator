@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for M12 POST /approval-check.",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "allow",
+        "require_approval"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "current_cost_usd": {
+      "title": "Current Cost Usd",
+      "type": "number"
+    },
+    "estimated_next_cost_usd": {
+      "title": "Estimated Next Cost Usd",
+      "type": "number"
+    },
+    "projected_cost_usd": {
+      "title": "Projected Cost Usd",
+      "type": "number"
+    },
+    "budget_limit_cost_usd": {
+      "title": "Budget Limit Cost Usd",
+      "type": "number"
+    },
+    "exceeded_limits": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exceeded Limits",
+      "type": "array"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "decision",
+    "current_cost_usd",
+    "estimated_next_cost_usd",
+    "projected_cost_usd",
+    "budget_limit_cost_usd",
+    "reason"
+  ],
+  "title": "ApprovalCheckResponse",
+  "type": "object"
+}

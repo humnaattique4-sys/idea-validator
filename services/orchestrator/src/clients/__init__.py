@@ -1,0 +1,61 @@
+"""Client interfaces, HTTP clients, and deterministic mocks for M3 Orchestrator."""
+
+from services.orchestrator.src.clients.http_clients import (
+    HttpM6Client,
+    HttpM7Client,
+    HttpM9Client,
+    HttpM11Client,
+    HttpM12Client,
+    HttpM13Client,
+)
+from services.orchestrator.src.clients.mocks import (
+    MockM6Client,
+    MockM7Client,
+    MockM9Client,
+    MockM11Client,
+    MockM12Client,
+    MockM13Client,
+    StubDiscoverWorkflow,
+    default_fixture_cards,
+    default_fixture_evidence,
+    make_timeout_error,
+)
+from services.orchestrator.src.clients.protocols import (
+    ClientTimeoutError,
+    ClientTransportError,
+    DiscoverWorkflow,
+    M6Client,
+    M7Client,
+    M9Client,
+    M11Client,
+    M12Client,
+    M13Client,
+)
+
+__all__ = [
+    "ClientTimeoutError",
+    "ClientTransportError",
+    "DiscoverWorkflow",
+    "HttpM6Client",
+    "HttpM7Client",
+    "HttpM9Client",
+    "HttpM11Client",
+    "HttpM12Client",
+    "HttpM13Client",
+    "M6Client",
+    "M7Client",
+    "M9Client",
+    "M11Client",
+    "M12Client",
+    "M13Client",
+    "MockM6Client",
+    "MockM7Client",
+    "MockM9Client",
+    "MockM11Client",
+    "MockM12Client",
+    "MockM13Client",
+    "StubDiscoverWorkflow",
+    "default_fixture_cards",
+    "default_fixture_evidence",
+    "make_timeout_error",
+]

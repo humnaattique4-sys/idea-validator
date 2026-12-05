@@ -1,0 +1,71 @@
+dimension: feasibility
+version: 1
+scale: 0-5   # higher is better for the student
+anchors:
+  0: "Unfeasible for profile: estimated_hours > 1.50 * available_hours OR compute_fit == 0.0 (requires hardware outside student budget), with skill_match_ratio < 0.20."
+  1: "Severe over-scope: estimated_hours is 1.01-1.50 * available_hours (fails hours gate), OR skill_match_ratio is 0.20-0.39 across core modules."
+  2: "High schedule risk: estimated_hours is 0.91-1.00 * available_hours (< 10% buffer), skill_match_ratio is 0.40-0.54, and compute_fit >= 0.50."
+  3: "Feasible with tight scope: estimated_hours is 0.75-0.90 * available_hours (10-25% buffer), skill_match_ratio is 0.55-0.74, and compute_fit >= 0.75."
+  4: "Comfortable fit: estimated_hours is 0.50-0.74 * available_hours (>= 25% buffer), skill_match_ratio is 0.75-0.89, and compute_fit == 1.0."
+  5: "Ideal execution fit: estimated_hours < 0.50 * available_hours (>= 50% buffer), skill_match_ratio >= 0.90 across required stack, and compute_fit == 1.0."
+features:
+  - estimated_hours
+  - available_hours
+  - skill_match_ratio
+  - compute_fit
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: >
+      FICTIONAL IDEA: HyperMesh3D (custom foundation video-to-CAD trainer from scratch).
+      FEATURES: estimated_hours=900, available_hours=120, skill_match_ratio=0.15, compute_fit=0.0.
+      EVIDENCE: [card_sample_fb0#c0] 'Comparable 3D training runs required 8x A100 nodes and 6+ months.'
+    expected:
+      score: 0
+      confidence: 0.95
+      evidence_ids: ["card_sample_fb0#c0"]
+      reason: "Estimated 900h vastly exceeds 120h capacity and requires unavailable GPU cluster (card_sample_fb0#c0)."
+  - input: >
+      FICTIONAL IDEA: ClinicEHRBridge (multi-vendor HL7/FHIR sync engine).
+      FEATURES: estimated_hours=280, available_hours=220, skill_match_ratio=0.33, compute_fit=1.0.
+      EVIDENCE: [card_sample_fb1#c0] 'Connector builds averaged 260-320 engineering hours across 3 integrations.'
+    expected:
+      score: 1
+      confidence: 0.85
+      evidence_ids: ["card_sample_fb1#c0"]
+      reason: "Estimated 280h exceeds 220h available and matches only 33% of team skills (card_sample_fb1#c0)."
+  - input: >
+      FICTIONAL IDEA: TimberTrace (invoice matcher with custom OCR post-processor).
+      FEATURES: estimated_hours=225, available_hours=240, skill_match_ratio=0.50, compute_fit=0.80.
+      EVIDENCE: [card_sample_fb2#c0] 'MVP delivery took two engineers ~220h with hosted OCR APIs.'
+    expected:
+      score: 2
+      confidence: 0.75
+      evidence_ids: ["card_sample_fb2#c0"]
+      reason: "Estimated 225h uses 94% of the 240h budget with modest 0.50 skill overlap (card_sample_fb2#c0)."
+  - input: >
+      FICTIONAL IDEA: MothDeploy (preview-branch Postgres seeder CLI + webhook).
+      FEATURES: estimated_hours=190, available_hours=240, skill_match_ratio=0.67, compute_fit=1.0.
+      EVIDENCE: [card_sample_fb3#c0] 'CLI + GitHub webhook seeders typically ship in 180-200h.'
+    expected:
+      score: 3
+      confidence: 0.80
+      evidence_ids: ["card_sample_fb3#c0"]
+      reason: "Estimated 190h leaves a 21% buffer out of 240h with 0.67 skill match (card_sample_fb3#c0)."
+  - input: >
+      FICTIONAL IDEA: KiteRoster (campus clinic shift-swap web app).
+      FEATURES: estimated_hours=150, available_hours=240, skill_match_ratio=0.82, compute_fit=1.0.
+      EVIDENCE: [card_sample_fb4#c0] 'FastAPI + React scheduling MVP documented at ~140-160h.'
+    expected:
+      score: 4
+      confidence: 0.88
+      evidence_ids: ["card_sample_fb4#c0"]
+      reason: "Estimated 150h sits at 62.5% of 240h capacity with 0.82 stack match on laptop compute (card_sample_fb4#c0)."
+  - input: >
+      FICTIONAL IDEA: CrumbLedger (bakery ingredient & allergen label generator).
+      FEATURES: estimated_hours=95, available_hours=240, skill_match_ratio=0.95, compute_fit=1.0.
+      EVIDENCE: [card_sample_fb5#c0] 'Static rules + PDF label export MVPs shipped in under 100h.'
+    expected:
+      score: 5
+      confidence: 0.92
+      evidence_ids: ["card_sample_fb5#c0"]
+      reason: "Estimated 95h is under 40% of capacity with 0.95 skill match and zero special compute needs (card_sample_fb5#c0)."

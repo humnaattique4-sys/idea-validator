@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "description": "Output payload for U8 single-claim Challenge re-check.",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "defend",
+        "remove"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "supported": {
+      "title": "Supported",
+      "type": "boolean"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "valid_evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Valid Evidence Ids",
+      "type": "array"
+    },
+    "invented_evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Invented Evidence Ids",
+      "type": "array"
+    },
+    "injection_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Injection Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "decision",
+    "supported",
+    "reason"
+  ],
+  "title": "U8ChallengeResponse",
+  "type": "object"
+}
