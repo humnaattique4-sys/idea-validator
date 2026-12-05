@@ -12,6 +12,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from rubrics.loader import RubricSpec
+from shared.hosted_openai import chat_json, openai_mode_enabled
 from shared.schemas import EvidenceItem, IdeaCard
 
 
@@ -127,6 +128,31 @@ class HttpHostedModelClient:
         del target_level
         if not self._base_url:
             raise RuntimeError("HOSTED_MODEL_URL is not configured")
+        if openai_mode_enabled():
+            anchors = "\n".join(f"{k}: {v}" for k, v in sorted(rubric.anchors.items()))
+            lines = [f"[{e.evidence_id}] {e.quote}" for e in evidence] or ["(none)"]
+            messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        f"Score the idea on {rubric.dimension.value} using rubric "
+                        f"{rubric.version_string}. Reply with JSON only using the keys "
+                        "score, confidence, evidence_ids, reason. Cite only listed "
+                        f"evidence ids.\nANCHORS:\n{anchors}"
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        f"IDEA: {idea.name}. {idea.summary}\nPROBLEM: {idea.problem}\n"
+                        "EVIDENCE:\n" + "\n".join(lines)
+                    ),
+                },
+            ]
+            result = await chat_json(self._base_url, self._api_key, messages, timeout_s=timeout_s)
+            if isinstance(result, dict):
+                return result
+            raise ValueError("hosted model reply is not a JSON object")
         headers: dict[str, str] = {}
         if self._api_key:
             headers["Authorization"] = f"Bearer {self._api_key}"
