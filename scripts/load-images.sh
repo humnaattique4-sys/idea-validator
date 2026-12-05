@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$ROOT/tools/tmp"
+export TMPDIR="$ROOT/tools/tmp" TMP="$ROOT/tools/tmp" TEMP="$ROOT/tools/tmp"
 SHA="${IMAGE_SHA:?Set IMAGE_SHA}"
 while IFS='|' read -r name dockerfile; do
   docker build -f "$ROOT/$dockerfile" -t "idea-validator/$name:$SHA" "$ROOT"
@@ -23,3 +25,6 @@ agentops|services/agentops/Dockerfile
 ingestion|jobs/ingestion/Dockerfile
 finetune-jobs|jobs/finetune/Dockerfile
 IMAGES
+for image in pgvector/pgvector:pg16 redis:7-alpine; do
+  "$ROOT/tools/kind.exe" load docker-image "$image" --name idea-validator
+done
