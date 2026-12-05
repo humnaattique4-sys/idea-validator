@@ -1,0 +1,881 @@
+{
+  "generated_at": "2026-12-05T12:54:55.352399+00:00",
+  "num_queries": 25,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "modes": {
+    "vector": {
+      "recall@5": 0.86,
+      "recall@10": 0.88,
+      "mrr": 0.8233
+    },
+    "keyword": {
+      "recall@5": 0.16,
+      "recall@10": 0.16,
+      "mrr": 0.2
+    },
+    "hybrid": {
+      "recall@5": 0.96,
+      "recall@10": 0.96,
+      "mrr": 0.96
+    }
+  },
+  "details": {
+    "vector": {
+      "recall@5": 0.86,
+      "recall@10": 0.88,
+      "mrr": 0.8233,
+      "per_query": [
+        {
+          "id": "q01",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_d07066251c23",
+            "card_886299adc4b7",
+            "card_2a7f0fddd2da",
+            "card_576c6507cbdd",
+            "card_23746973c38c"
+          ]
+        },
+        {
+          "id": "q02",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_7abe800ae630",
+            "card_b696baa437e9",
+            "card_0d87aba16631",
+            "card_6eac6ab7cb25",
+            "card_96f5802abc8b"
+          ]
+        },
+        {
+          "id": "q03",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_2ea2c9fd1ffb",
+            "card_35814bff511c",
+            "card_e7d4378133bd",
+            "card_713f1030fe3b",
+            "card_bb1732dd6a98"
+          ]
+        },
+        {
+          "id": "q04",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_6c62a3115224",
+            "card_50d21394d7c1",
+            "card_1bc6057646c2",
+            "card_d2c1461bdf73",
+            "card_622131df5f68"
+          ]
+        },
+        {
+          "id": "q05",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": [
+            "card_5257c6ab6e42",
+            "card_651dea7733e6",
+            "card_5b77ba33d5d8",
+            "card_59ca34eac48b",
+            "card_84a44588384d"
+          ]
+        },
+        {
+          "id": "q06",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "top_cards": [
+            "card_bb1f1ff2d61b",
+            "card_6841881efc62",
+            "card_58c88057e02c",
+            "card_1df5ee149517",
+            "card_e145d3d711fb"
+          ]
+        },
+        {
+          "id": "q07",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333,
+          "top_cards": [
+            "card_ae09d289d479",
+            "card_54e72f786b21",
+            "card_4ad4127d3124",
+            "card_79b0fb819776",
+            "card_08a7c4d7cf3f"
+          ]
+        },
+        {
+          "id": "q08",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_577d91c08063",
+            "card_577d91c08063",
+            "card_462ac137f9fa",
+            "card_b0570ce4295f",
+            "card_42bfab77e5d3"
+          ]
+        },
+        {
+          "id": "q09",
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_ad4fec82cec4",
+            "card_a642b2ce3954",
+            "card_f74d5b6b78b8",
+            "card_e93a09607ae0",
+            "card_30228db65b83"
+          ]
+        },
+        {
+          "id": "q10",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_501464d0fa36",
+            "card_88d93d147731",
+            "card_6b52c7acc45c",
+            "card_d75edf83d29d",
+            "card_1072bd2dd25e"
+          ]
+        },
+        {
+          "id": "q11",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_4d580bed8a56",
+            "card_59ca34eac48b",
+            "card_d57d1eca7f16",
+            "card_8393f1b51428",
+            "card_e186fe57e1dd"
+          ]
+        },
+        {
+          "id": "q12",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_5e0ef5b0ad66",
+            "card_a2795f1a6852",
+            "card_9cbbec14dfb1",
+            "card_6f8bc253fb88",
+            "card_91ccf3bbddb2"
+          ]
+        },
+        {
+          "id": "q13",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_99d7280499d0",
+            "card_7eeaea405037",
+            "card_eea8135d9d9f",
+            "card_85770dc56113",
+            "card_23746973c38c"
+          ]
+        },
+        {
+          "id": "q14",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": [
+            "card_9ee5bde2fd7f",
+            "card_c4adf2930080",
+            "card_1a5ed71d5eef",
+            "card_589e8490dd85",
+            "card_5b77ba33d5d8"
+          ]
+        },
+        {
+          "id": "q15",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "top_cards": [
+            "card_6f16013bf2fe",
+            "card_ebf2e09d9639",
+            "card_88d93d147731",
+            "card_90500fbd9584",
+            "card_9b7447d8cd15"
+          ]
+        },
+        {
+          "id": "q16",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_e6df865a2f06",
+            "card_c9101243c739",
+            "card_576c6507cbdd",
+            "card_e4bbb9f93b61",
+            "card_29a1162e967a"
+          ]
+        },
+        {
+          "id": "q17",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "top_cards": [
+            "card_3da894744ec3",
+            "card_cfe6315f418e",
+            "card_cefd8783e289",
+            "card_687fa1434ba2",
+            "card_511a5089717f"
+          ]
+        },
+        {
+          "id": "q18",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_5b162e80b27e",
+            "card_5b162e80b27e",
+            "card_25bff0b4a0ec",
+            "card_abf991f9c29d",
+            "card_de186a7e0c6f"
+          ]
+        },
+        {
+          "id": "q19",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_10970fac9bf9",
+            "card_87401275d58a",
+            "card_59ca34eac48b",
+            "card_d87d8bdbf679",
+            "card_9b7447d8cd15"
+          ]
+        },
+        {
+          "id": "q20",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_b5f9d269ead6",
+            "card_0596a6fc0338",
+            "card_c0f18e64eda8",
+            "card_61b6cdffb1e6",
+            "card_23136ac65c6f"
+          ]
+        },
+        {
+          "id": "q21",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_1c867408f7f8",
+            "card_84288927cdb6",
+            "card_88d93d147731",
+            "card_1922d9d520f9",
+            "card_fa0e72b8e05b"
+          ]
+        },
+        {
+          "id": "q22",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_5bc0a032c11f",
+            "card_42bfab77e5d3",
+            "card_2b4ec9455bad",
+            "card_5d6392635f45",
+            "card_79b0fb819776"
+          ]
+        },
+        {
+          "id": "q23",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_cd4e3e32a9f4",
+            "card_f7626b47ccbf",
+            "card_523c3c8f1941",
+            "card_b36be7710431",
+            "card_9b8fb32d5892"
+          ]
+        },
+        {
+          "id": "q24",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_48c31e1ffa04",
+            "card_c2d68ca569ab",
+            "card_7bc537b38e86",
+            "card_daa9d68a64d5",
+            "card_2a86bfec4501"
+          ]
+        },
+        {
+          "id": "q25",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_6d54bc6612de",
+            "card_59f828ed3d49",
+            "card_2a86bfec4501",
+            "card_98c8fddc1714",
+            "card_72d897f26227"
+          ]
+        }
+      ]
+    },
+    "keyword": {
+      "recall@5": 0.16,
+      "recall@10": 0.16,
+      "mrr": 0.2,
+      "per_query": [
+        {
+          "id": "q01",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q02",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q03",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_2ea2c9fd1ffb"
+          ]
+        },
+        {
+          "id": "q04",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q05",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q06",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q07",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q08",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q09",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_c290a2acf859"
+          ]
+        },
+        {
+          "id": "q10",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q11",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q12",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q13",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q14",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q15",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_90500fbd9584"
+          ]
+        },
+        {
+          "id": "q16",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q17",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q18",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q19",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q20",
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_dff5b13c1f00"
+          ]
+        },
+        {
+          "id": "q21",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_1c867408f7f8"
+          ]
+        },
+        {
+          "id": "q22",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q23",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q24",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        },
+        {
+          "id": "q25",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": []
+        }
+      ]
+    },
+    "hybrid": {
+      "recall@5": 0.96,
+      "recall@10": 0.96,
+      "mrr": 0.96,
+      "per_query": [
+        {
+          "id": "q01",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_d07066251c23",
+            "card_886299adc4b7",
+            "card_ad49e0d309b2",
+            "card_23746973c38c",
+            "card_c1acd1bd0dd1"
+          ]
+        },
+        {
+          "id": "q02",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_7abe800ae630",
+            "card_f81940d4f4a3",
+            "card_b696baa437e9",
+            "card_018f04df1056",
+            "card_e0a25d13fa6e"
+          ]
+        },
+        {
+          "id": "q03",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_2ea2c9fd1ffb",
+            "card_4c4e073ca602",
+            "card_e7d4378133bd",
+            "card_a99f8246fb11",
+            "card_35814bff511c"
+          ]
+        },
+        {
+          "id": "q04",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_1bc6057646c2",
+            "card_6c62a3115224",
+            "card_d2c1461bdf73",
+            "card_fae7e9e22c64",
+            "card_50d21394d7c1"
+          ]
+        },
+        {
+          "id": "q05",
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "top_cards": [
+            "card_5257c6ab6e42",
+            "card_eda4820379b3",
+            "card_651dea7733e6",
+            "card_84a44588384d",
+            "card_2ce10630f294"
+          ]
+        },
+        {
+          "id": "q06",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_58c88057e02c",
+            "card_6841881efc62",
+            "card_bb1f1ff2d61b",
+            "card_e8a0bae3f8b1",
+            "card_cdb537dc6efc"
+          ]
+        },
+        {
+          "id": "q07",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_4ad4127d3124",
+            "card_08a7c4d7cf3f",
+            "card_837238ababa3",
+            "card_79b0fb819776",
+            "card_2fb260469000"
+          ]
+        },
+        {
+          "id": "q08",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_577d91c08063",
+            "card_577d91c08063",
+            "card_fbf2d7a86b91",
+            "card_fcfb2705bffa",
+            "card_79b0fb819776"
+          ]
+        },
+        {
+          "id": "q09",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_c290a2acf859",
+            "card_ad4fec82cec4",
+            "card_f74d5b6b78b8",
+            "card_ef789c16b9ac",
+            "card_4dc0f233c042"
+          ]
+        },
+        {
+          "id": "q10",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_501464d0fa36",
+            "card_7b2c2d1f12ad",
+            "card_f9b6152b4472",
+            "card_ea0caf114089",
+            "card_88d93d147731"
+          ]
+        },
+        {
+          "id": "q11",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_4d580bed8a56",
+            "card_db91f0f6f329",
+            "card_59ca34eac48b",
+            "card_e186fe57e1dd",
+            "card_c32f37ccaa73"
+          ]
+        },
+        {
+          "id": "q12",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_5e0ef5b0ad66",
+            "card_5d36233fc3bc",
+            "card_90f59d100e19",
+            "card_1758b82695bf",
+            "card_a2795f1a6852"
+          ]
+        },
+        {
+          "id": "q13",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_85770dc56113",
+            "card_7eeaea405037",
+            "card_99d7280499d0",
+            "card_050f8ddf3c0c",
+            "card_eda4820379b3"
+          ]
+        },
+        {
+          "id": "q14",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_512b4e75b22d",
+            "card_9de21607070e",
+            "card_edb3a6268757",
+            "card_92cc719e7252",
+            "card_eda4820379b3"
+          ]
+        },
+        {
+          "id": "q15",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_90500fbd9584",
+            "card_90500fbd9584",
+            "card_9ec1bbbcf5ca",
+            "card_1b502f672263",
+            "card_ebf2e09d9639"
+          ]
+        },
+        {
+          "id": "q16",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_e6df865a2f06",
+            "card_4f721f7c1831",
+            "card_438083b2e386",
+            "card_f81940d4f4a3",
+            "card_5a43a54858bd"
+          ]
+        },
+        {
+          "id": "q17",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_cfe6315f418e",
+            "card_687fa1434ba2",
+            "card_4b29db181f7d",
+            "card_cefd8783e289",
+            "card_504716123b84"
+          ]
+        },
+        {
+          "id": "q18",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_5b162e80b27e",
+            "card_5b162e80b27e",
+            "card_5fb6c6a5f292",
+            "card_61b3e69d5812",
+            "card_82e41b6556aa"
+          ]
+        },
+        {
+          "id": "q19",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_6ac43f9ad3d4",
+            "card_87b60eb6c935",
+            "card_10970fac9bf9",
+            "card_87401275d58a",
+            "card_7c70ffacda7a"
+          ]
+        },
+        {
+          "id": "q20",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_dff5b13c1f00",
+            "card_b5f9d269ead6",
+            "card_23136ac65c6f",
+            "card_ce3bf530c355",
+            "card_8b250b9aff65"
+          ]
+        },
+        {
+          "id": "q21",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_1c867408f7f8",
+            "card_88d93d147731",
+            "card_fa0e72b8e05b",
+            "card_438083b2e386",
+            "card_84288927cdb6"
+          ]
+        },
+        {
+          "id": "q22",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_5bc0a032c11f",
+            "card_2f3c8e9fa2d3",
+            "card_dd229b9c843c",
+            "card_dd229b9c843c",
+            "card_afdfd5806ae1"
+          ]
+        },
+        {
+          "id": "q23",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_cd4e3e32a9f4",
+            "card_26261b367b71",
+            "card_25bff0b4a0ec",
+            "card_a5d9b21894aa",
+            "card_79e38eacf1d7"
+          ]
+        },
+        {
+          "id": "q24",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_48c31e1ffa04",
+            "card_dbbcb182b33b",
+            "card_c2d68ca569ab",
+            "card_7bc537b38e86",
+            "card_0eeaaf4c87a4"
+          ]
+        },
+        {
+          "id": "q25",
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "top_cards": [
+            "card_6d54bc6612de",
+            "card_98c8fddc1714",
+            "card_7284c589192c",
+            "card_59f828ed3d49",
+            "card_2a86bfec4501"
+          ]
+        }
+      ]
+    }
+  }
+}
