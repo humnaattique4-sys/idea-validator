@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import httpx
+from pydantic import BaseModel
 
 from prompts.loader import PromptSpec
 from services.ideation.src.clients.protocols import (
     IdeationClientTimeoutError,
     IdeationClientTransportError,
 )
+from shared.hosted_openai import chat_json, openai_mode_enabled
 from shared.schemas import (
     ApprovalCheckRequest,
     ApprovalCheckResponse,
@@ -19,11 +22,14 @@ from shared.schemas import (
     ClaimCheckRequest,
     ClaimCheckResponse,
     EvidenceItem,
+    GapAnalystOutput,
     GapsListResponse,
     IdeaCard,
+    IdeatorOutput,
     NicheGap,
     NichesListResponse,
     NicheSummary,
+    SkepticOutput,
     TraceRecord,
 )
 
@@ -167,6 +173,37 @@ class HttpM13Client:
             raise IdeationClientTransportError(f"M13 /trace HTTP error: {exc}") from exc
 
 
+_IDEATION_OUTPUT_SCHEMAS: dict[str, type[BaseModel]] = {
+    "ideator": IdeatorOutput,
+    "gap_analyst": GapAnalystOutput,
+    "skeptic": SkepticOutput,
+}
+
+
+def _build_ideation_messages(prompt: PromptSpec, payload: dict[str, Any]) -> list[dict[str, str]]:
+    schema_cls = _IDEATION_OUTPUT_SCHEMAS.get(prompt.agent)
+    schema_hint = ""
+    if schema_cls is not None:
+        schema_hint = (
+            f"\n\nRequired JSON schema ({prompt.output_schema}):\n"
+            f"{json.dumps(schema_cls.model_json_schema(), indent=2)}\n"
+            "Return a single JSON object matching this schema with no markdown or extra keys."
+        )
+    system_content = f"{prompt.system_prompt.strip()}{schema_hint}"
+    evidence_block = payload.get("evidence_block")
+    structured = {k: v for k, v in payload.items() if k != "evidence_block"}
+    parts = [
+        f"PROMPT_VERSION: {prompt.version_string}",
+        f"INPUT_JSON:\n{json.dumps(structured, indent=2)}",
+    ]
+    if isinstance(evidence_block, str) and evidence_block.strip():
+        parts.append(f"EVIDENCE:\n{evidence_block}")
+    return [
+        {"role": "system", "content": system_content},
+        {"role": "user", "content": "\n\n".join(parts)},
+    ]
+
+
 class HttpIdeationModelClient:
     """Async HTTP client for primary and fallback ideation LLM endpoints."""
 
@@ -192,6 +229,18 @@ class HttpIdeationModelClient:
         if not self._base_url:
             raise IdeationClientTransportError(f"{self._label} URL is not configured")
         timeout = timeout_s if timeout_s is not None else self._default_timeout_s
+        if openai_mode_enabled():
+            messages = _build_ideation_messages(prompt, payload)
+            try:
+                return await chat_json(self._base_url, self._api_key, messages, timeout_s=timeout)
+            except httpx.TimeoutException as exc:
+                raise IdeationClientTimeoutError(
+                    f"{self._label} /chat/completions timed out after {timeout}s"
+                ) from exc
+            except (httpx.HTTPError, KeyError, IndexError, ValueError, RuntimeError) as exc:
+                raise IdeationClientTransportError(
+                    f"{self._label} /chat/completions HTTP error: {exc}"
+                ) from exc
         headers: dict[str, str] = {}
         if self._api_key:
             headers["Authorization"] = f"Bearer {self._api_key}"
