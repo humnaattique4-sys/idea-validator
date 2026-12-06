@@ -64,7 +64,7 @@ def get_judge_client(
         return HttpCriticJudgeClient(
             cfg.judge_url,
             default_timeout_s=cfg.clients.judge.timeout_s,
-            api_key=os.getenv("CRITIC_JUDGE_API_KEY") or None,
+            api_key=os.getenv("CRITIC_JUDGE_API_KEY") or os.getenv("HOSTED_MODEL_API_KEY") or None,
         )
     return None
 
