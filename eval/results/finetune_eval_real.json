@@ -1,0 +1,19 @@
+{
+  "base": {
+    "n": 62,
+    "valid_json_pct": 45.2,
+    "MAE": 2.429,
+    "within_1_pct": 16.1,
+    "real_evidence_ids_pct": 45.2,
+    "avg_latency_ms": 4261.0
+  },
+  "finetuned": {
+    "n": 62,
+    "valid_json_pct": 87.1,
+    "MAE": 1.315,
+    "within_1_pct": 53.2,
+    "real_evidence_ids_pct": 87.1,
+    "avg_latency_ms": 2127.0
+  },
+  "hosted": "not run"
+}
