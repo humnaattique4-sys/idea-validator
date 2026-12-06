@@ -26,3 +26,26 @@ Action items and interface decisions needed before Phase 2 integration.
   - `services/ideation/src/services/ideation_service.py:495` (`E501` line > 100 chars)
 - **Problem:** `ruff check .` fails with 3 errors on `feat/m8-ideation`.
 - **Suggested fix:** Run `ruff check --fix` and wrap the two long lines before opening the M8 PR.
+
+## 5. Local real-service validation needs hosted scoring configuration
+- **Observed:** The full Docker stack starts with mocks disabled and all `/ready` checks pass. A gateway `/validate` run reaches M9 but all six dimensions abstain with `HostedModel base_url is not configured`; no local scorer weights are mounted, and the composed `HOSTED_MODEL_URL` / `HOSTED_MODEL_API_KEY` values are empty. The run therefore returns `INSUFFICIENT_EVIDENCE` rather than a scored verdict.
+- **Evidence gate:** This run retrieved 9 evidence items, but all were from one platform; M11 requires at least 2 platforms. A broader or differently scoped query is needed to exercise a normal verdict.
+- **Discover generation:** The real M8 service also has empty primary and fallback model URLs in `config/ideation.yaml`, and the compose environment supplies no hosted endpoint or key. The Discover page can list KB cards, but its Generate action has no configured real model to call.
+- **Needed for UI end-to-end:** Configure a real hosted scoring endpoint and credentials (or provide real M10 weights and mount them at `SCORER_MODEL_PATH`), then rerun. No Member 1 service code was changed for this finding.
+
+## 6. Phase 6 Dockerfile audit (Guide 4.4)
+- **Checked:** Every `services/*/Dockerfile` plus the M6i ingestion image. Module requirements files use exact `==` package pins, and service images use a repo-root build context.
+- **Member 1 follow-ups:** `services/gateway/Dockerfile` uses a mutable `python:3.12-slim` tag, has no `services/gateway/.dockerignore`, and upgrades pip without a version pin. The gateway app image should pin the base by digest and pin its build toolchain.
+- **UI follow-ups:** `services/ui/Dockerfile` still uses mutable `node:20-alpine` and `nginx:1.27-alpine` tags and runs `npm install` instead of `npm ci`. I added a Dockerfile-specific ignore file, exact direct npm versions, and a lockfile. The ignore file addresses the workstation `node_modules` collision in this root-context build; switch the Dockerfile to digest-pinned bases and `npm ci`.
+- **Other Member 1 services:** `services/analyst`, `critic`, `ideation`, `orchestrator`, `scorer`, `validators`, and `verdict` use multi-stage builds and non-root runtime users, but their Python base references are floating tags rather than digests. Their dependency requirements are exact pins.
+- **Member 2 fixes in this phase:** Pinned Python bases by digest in profile, KB, AgentOps, tools, scouts, and ingestion; added KB and ingestion Dockerfile-specific ignore files; added a pinned, non-root M10t job image. All images continue to build from the repository root.
+
+---
+
+## Live Cluster & Groq Integration Findings (`2026-12-06`)
+
+1. **M9 `HttpHostedModelClient` does not support `HOSTED_MODEL_MODE=openai` (blocks real verdicts):**
+   - `services/scorer/src/clients/clients.py` (M10) uses `shared.hosted_openai.chat_json` and successfully scored `competition` and `feasibility` via Groq (`openai/gpt-oss-20b`, `200 OK`).
+   - However, `services/validators/src/clients/http_clients.py` (M9) still posts to `{HOSTED_MODEL_URL}/score` for `demand_pain`, `differentiation`, `risk`, and `learning`, returning `Client error '404 Not Found' for url 'https://api.groq.com/openai/v1/score'` and forcing M3 to return `INSUFFICIENT_EVIDENCE` even when `evidence_gate` passes (`n_sources=10, n_platforms=3`).
+   - **Fix needed:** Wire `shared.hosted_openai.chat_json` (when `openai_mode_enabled()`) into `services/validators/src/clients/http_clients.py` (`HttpHostedModelClient`), `services/ideation/src/clients/http_clients.py` (currently posts to `/generate`), and `services/critic/src/clients/http_clients.py` (currently posts to `/judge`).
+2. **M3 `estimated_hours` in `ValidateRequest`:** When `estimated_hours` is omitted by the UI, `insufficient_evidence.missing_fields` reports `["estimated_hours"]`; M3 or the UI should either provide a default/estimated value or accept `estimated_hours` from the form.

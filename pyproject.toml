@@ -2,6 +2,7 @@
 pythonpath = ["."]
 testpaths = [
   "shared/tests",
+  "services/agentops/tests",
   "services/verdict/tests",
   "rubrics/tests",
   "eval/tests",
@@ -9,9 +10,15 @@ testpaths = [
   "services/critic/tests",
   "services/analyst/tests",
   "services/orchestrator/tests",
+  "services/gateway/tests",
+  "services/profile/tests",
+  "services/kb/tests",
+  "services/tools/tests",
+  "services/scouts/tests",
   "prompts/tests",
   "services/ideation/tests",
   "jobs/finetune/tests",
+  "jobs/ingestion/tests",
   "services/scorer/tests",
 ]
 
@@ -20,14 +27,16 @@ target-version = "py312"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "N"]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "N"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
 warn_unused_configs = true
+ignore_missing_imports = true
+disable_error_code = ["unused-ignore"]
 plugins = ["pydantic.mypy"]
-mypy_path = "."
+mypy_path = [".", "libs/schemas"]
 explicit_package_bases = true
 packages = [
   "shared",

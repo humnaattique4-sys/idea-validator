@@ -1,0 +1,8 @@
+**
+!services/
+!services/ui/
+!services/ui/**
+services/ui/node_modules/
+services/ui/dist/
+services/ui/coverage/
+services/ui/*.tsbuildinfo
