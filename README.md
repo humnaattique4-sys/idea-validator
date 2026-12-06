@@ -83,3 +83,33 @@ Copy `.env.example` to `.env` for local overrides (`M6_URL`, `M7_URL`, `M9_URL`,
 1. **Challenges before gates & scoring:** Accepted evidence-backed objections reduce dimension score by `0.5` (capped at `-1.0` per dimension, floored at `0.0`) and confidence by `0.1` per accepted objection (floored at `0.0`). Unaccepted or unsupported objections are discarded. Challenges never modify `n_sources` or `n_platforms`.
 2. **Hard gates first:** Evaluates `evidence` (≥ 3 sources, ≥ 2 platforms, and non-empty `evidence_ids` per dimension, naming any missing dimension), `feasibility` (`available_hours = hours_per_week * weeks_available * team_size` when `hours_per_week_is_per_person` is `true`), `risk` (legal/safety blocker), and `duplicate` (existing same-user product unless `differentiation >= 3.0`).
 3. **Score, confidence, floors, sensitivity, and what-if:** Weighted sum scaled to `[0, 100]`, confidence abstention below `0.5`, floor (`1.5`) enforced on the first five dimensions (`learning` exempt), 14-run sensitivity check (`12` weight perturbations `±20%` + `2` least-confident score perturbations `±1.0`), and minimal-change search (`what_would_make_go` and `POST /whatif`).
+
+## Dev & Kubernetes Quickstart (Compose + kind)
+
+### Local Dev Stack (`docker compose`)
+```bash
+cp .env.example .env
+# Populate GITHUB_TOKEN, PRODUCTHUNT_TOKEN, CONTACT_EMAIL, HOSTED_MODEL_API_KEY
+docker compose up -d --build
+```
+- UI: `http://localhost:3000`
+- Gateway: `http://localhost:8001` (or `http://localhost:8000` depending on `.env` port mapping)
+- Run ingestion (idempotent): `docker compose run --rm ingestion` (or `python -m jobs.ingestion.src.cli`)
+
+### Kubernetes Deployment (`kind` + Calico + `kubectl`)
+```bash
+# Create namespace, ConfigMaps, Secrets (never commit real secrets), Postgres/Redis, and workloads
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/postgres.yaml -f k8s/redis.yaml
+kubectl apply -f k8s/workloads.yaml -f k8s/networkpolicies.yaml
+```
+If `ingress-nginx-controller` has `<pending>` external IP in `kind`, expose UI and Gateway locally via port-forward:
+```bash
+kubectl port-forward -n idea-validator svc/ui 3000:8080
+kubectl port-forward -n idea-validator svc/gateway 8001:8000
+```
+Run the offline evaluation harness Job:
+```bash
+kubectl apply -f k8s/evaluation-job.yaml
+```
