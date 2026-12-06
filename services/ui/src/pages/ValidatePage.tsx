@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { apiFetch, getGatewayUrl, getToken } from "../api";
+import { apiFetch, getGatewayUrl, getStudentProfile, getToken } from "../api";
 
 interface DimensionScore {
   dimension: string;
@@ -73,12 +73,14 @@ export function ValidatePage() {
     setEvents([]);
     setLoading(true);
     try {
+      const profile = await getStudentProfile();
       const snap = await apiFetch<RunSnapshot>("/validate", {
         method: "POST",
         body: JSON.stringify({
           idea_title: title,
           idea_text: ideaText,
-          user_id: localStorage.getItem("iv_user_id") || "u_demo",
+          user_id: profile.user_id,
+          profile,
         }),
       });
       setRun(snap);

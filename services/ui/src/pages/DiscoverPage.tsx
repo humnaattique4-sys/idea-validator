@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { apiFetch } from "../api";
+import { apiFetch, getStudentProfile } from "../api";
 
 interface IdeaCard {
   id: string;
@@ -41,9 +41,10 @@ export function DiscoverPage() {
     setError("");
     setLoading(true);
     try {
+      const profile = await getStudentProfile();
       const res = await apiFetch<{ ideas?: GeneratedIdea[]; candidates?: GeneratedIdea[] }>(
         "/discover",
-        { method: "POST", body: JSON.stringify({ niche, count: 5 }) }
+        { method: "POST", body: JSON.stringify({ niche, profile }) }
       );
       setGenerated(res.ideas || res.candidates || []);
     } catch (err) {

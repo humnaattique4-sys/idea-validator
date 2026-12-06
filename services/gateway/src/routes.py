@@ -187,9 +187,11 @@ def build_gateway_router(
         payload: dict[str, Any], user: Annotated[dict[str, Any], Depends(_require_user)]
     ) -> Response:
         # Route to M8 Ideation /generate if available, else M3 /discover
-        target = f"{config.m8_url}/generate" if config.m8_url else f"{config.m3_url}/discover"
+        if config.m8_url:
+            # M8 GenerateRequest forbids extra fields; the profile carries user_id.
+            return await _proxy_json("POST", f"{config.m8_url}/generate", json_body=payload)
         payload.setdefault("user_id", user["sub"])
-        return await _proxy_json("POST", target, json_body=payload)
+        return await _proxy_json("POST", f"{config.m3_url}/discover", json_body=payload)
 
     @router.post("/validate")
     async def validate(

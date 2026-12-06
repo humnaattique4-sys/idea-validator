@@ -47,3 +47,30 @@ export async function apiFetch<T = unknown>(
     return text as unknown as T;
   }
 }
+
+export interface StudentProfile {
+  user_id: string;
+  skills: string[];
+  hours_per_week: number;
+  weeks_available: number;
+  team_size: number;
+  compute: "laptop" | "free_gpu" | "paid";
+  goal: "startup" | "portfolio" | "course_project";
+  interests: string[];
+}
+
+export async function getStudentProfile(): Promise<StudentProfile> {
+  const raw = await apiFetch<
+    StudentProfile & { profile_version?: number; updated_at?: string }
+  >("/profile");
+  return {
+    user_id: raw.user_id,
+    skills: raw.skills || [],
+    hours_per_week: raw.hours_per_week,
+    weeks_available: raw.weeks_available,
+    team_size: raw.team_size,
+    compute: raw.compute,
+    goal: raw.goal,
+    interests: raw.interests || [],
+  };
+}
