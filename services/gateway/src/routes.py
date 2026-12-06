@@ -2,6 +2,7 @@
 
 import hashlib
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime
 from typing import Annotated, Any
 
 import httpx
@@ -197,10 +198,65 @@ def build_gateway_router(
     async def validate(
         payload: dict[str, Any], user: Annotated[dict[str, Any], Depends(_require_user)]
     ) -> Response:
-        profile = payload.get("profile")
-        if isinstance(profile, dict):
-            profile["user_id"] = user["sub"]
-        return await _proxy_json("POST", f"{config.m3_url}/validate", json_body=payload)
+        if "idea" in payload and "profile" in payload:
+            m3_payload = payload
+        else:
+            title = str(payload.get("idea_title") or payload.get("title") or "Untitled Idea")
+            text = str(payload.get("idea_text") or payload.get("text") or title)
+            profile = payload.get("profile")
+            if not isinstance(profile, dict):
+                try:
+                    prof_resp = await http_client.get(f"{config.m2_url}/profile/{user['sub']}")
+                    if prof_resp.status_code == 200:
+                        profile = prof_resp.json()
+                except httpx.HTTPError:
+                    profile = None
+            if not isinstance(profile, dict):
+                profile = {
+                    "user_id": user["sub"],
+                    "skills": ["python"],
+                    "hours_per_week": 15,
+                    "weeks_available": 12,
+                    "team_size": 1,
+                    "compute": "laptop",
+                    "goal": "portfolio",
+                    "interests": ["devtools"],
+                }
+            interests_list = [str(x) for x in (profile.get("interests") or [])]
+            clean_profile: dict[str, Any] = {
+                "user_id": str(profile.get("user_id") or user["sub"]),
+                "skills": [str(x) for x in (profile.get("skills") or [])],
+                "hours_per_week": float(profile.get("hours_per_week") or 15),
+                "weeks_available": float(profile.get("weeks_available") or 12),
+                "team_size": int(profile.get("team_size") or 1),
+                "compute": profile.get("compute") or "laptop",
+                "goal": profile.get("goal") or "portfolio",
+                "interests": interests_list,
+            }
+            slug = hashlib.sha256(f"{title}:{text}".encode()).hexdigest()[:8]
+            today = datetime.now(UTC).date().isoformat()
+            m3_payload = {
+                "idea": {
+                    "id": f"idea_{slug}",
+                    "name": title,
+                    "summary": text[:200],
+                    "problem": text,
+                    "customer": "Target software users",
+                    "niche_tags": interests_list[:3] or ["software"],
+                    "stage": "unknown",
+                    "funding_usd": None,
+                    "source": "own",
+                    "url": f"https://idea-validator.local/ideas/idea_{slug}",
+                    "published_at": today,
+                    "fetched_at": today,
+                    "text": text,
+                },
+                "profile": clean_profile,
+                "skip_clarifying_questions": bool(payload.get("skip_clarifying_questions", False)),
+            }
+            if payload.get("m6_query"):
+                m3_payload["m6_query"] = payload["m6_query"]
+        return await _proxy_json("POST", f"{config.m3_url}/validate", json_body=m3_payload)
 
     @router.get("/runs/{run_id}")
     async def get_run(
@@ -254,6 +310,11 @@ def build_gateway_router(
         payload: dict[str, Any],
         user: Annotated[dict[str, Any], Depends(_require_user)],
     ) -> Response:
+        objections = payload.get("objections")
+        if isinstance(objections, list):
+            for obj in objections:
+                if isinstance(obj, dict) and "dimension" not in obj:
+                    obj["dimension"] = "competition"
         return await _proxy_json(
             "POST", f"{config.m3_url}/runs/{run_id}/challenge", json_body=payload
         )
@@ -264,6 +325,8 @@ def build_gateway_router(
         payload: dict[str, Any],
         user: Annotated[dict[str, Any], Depends(_require_user)],
     ) -> Response:
+        if not payload:
+            payload = {"apply_best_change": True}
         return await _proxy_json("POST", f"{config.m3_url}/runs/{run_id}/whatif", json_body=payload)
 
     @router.get("/ideas")

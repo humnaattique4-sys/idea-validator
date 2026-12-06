@@ -20,7 +20,7 @@ def create_app(
     """Create and configure M1 API Gateway FastAPI app."""
     cfg = config or get_gateway_config()
     rate_limiter = limiter or RateLimiter(cfg.redis_url, limit_per_min=cfg.rate_limit_per_min)
-    client = http_client or httpx.AsyncClient(timeout=30.0)
+    client = http_client or httpx.AsyncClient(timeout=120.0)
     metrics = GatewayMetrics()
 
     application = FastAPI(

@@ -39,3 +39,13 @@ Action items and interface decisions needed before Phase 2 integration.
 - **UI follow-ups:** `services/ui/Dockerfile` still uses mutable `node:20-alpine` and `nginx:1.27-alpine` tags and runs `npm install` instead of `npm ci`. I added a Dockerfile-specific ignore file, exact direct npm versions, and a lockfile. The ignore file addresses the workstation `node_modules` collision in this root-context build; switch the Dockerfile to digest-pinned bases and `npm ci`.
 - **Other Member 1 services:** `services/analyst`, `critic`, `ideation`, `orchestrator`, `scorer`, `validators`, and `verdict` use multi-stage builds and non-root runtime users, but their Python base references are floating tags rather than digests. Their dependency requirements are exact pins.
 - **Member 2 fixes in this phase:** Pinned Python bases by digest in profile, KB, AgentOps, tools, scouts, and ingestion; added KB and ingestion Dockerfile-specific ignore files; added a pinned, non-root M10t job image. All images continue to build from the repository root.
+
+---
+
+## Live Cluster & Groq Integration Findings (`2026-12-06`)
+
+1. **M9 `HttpHostedModelClient` does not support `HOSTED_MODEL_MODE=openai` (blocks real verdicts):**
+   - `services/scorer/src/clients/clients.py` (M10) uses `shared.hosted_openai.chat_json` and successfully scored `competition` and `feasibility` via Groq (`openai/gpt-oss-20b`, `200 OK`).
+   - However, `services/validators/src/clients/http_clients.py` (M9) still posts to `{HOSTED_MODEL_URL}/score` for `demand_pain`, `differentiation`, `risk`, and `learning`, returning `Client error '404 Not Found' for url 'https://api.groq.com/openai/v1/score'` and forcing M3 to return `INSUFFICIENT_EVIDENCE` even when `evidence_gate` passes (`n_sources=10, n_platforms=3`).
+   - **Fix needed:** Wire `shared.hosted_openai.chat_json` (when `openai_mode_enabled()`) into `services/validators/src/clients/http_clients.py` (`HttpHostedModelClient`), `services/ideation/src/clients/http_clients.py` (currently posts to `/generate`), and `services/critic/src/clients/http_clients.py` (currently posts to `/judge`).
+2. **M3 `estimated_hours` in `ValidateRequest`:** When `estimated_hours` is omitted by the UI, `insufficient_evidence.missing_fields` reports `["estimated_hours"]`; M3 or the UI should either provide a default/estimated value or accept `estimated_hours` from the form.

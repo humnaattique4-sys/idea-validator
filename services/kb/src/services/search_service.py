@@ -132,7 +132,7 @@ class SearchService:
             )
             if fused:
                 rerank_scores = self._reranker.rerank(
-                    request.query, [c.quote for c in fused]
+                    request.query, [c.quote[:400] for c in fused]
                 )
                 scored = sorted(
                     zip(fused, rerank_scores, strict=True),

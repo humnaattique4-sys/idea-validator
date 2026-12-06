@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI
 
 from services.kb.src.config import KBConfig, get_kb_config
@@ -40,6 +42,10 @@ def create_app(
         rrf_k=cfg.rrf_k,
         candidate_limit=cfg.candidate_limit,
     )
+
+    if os.getenv("KB_WARMUP", "false").strip().lower() == "true":
+        kb_embedder.embed_query("warmup")
+        kb_reranker.rerank("warmup", ["warmup document"])
 
     application = FastAPI(
         title="M6 Knowledge Base",

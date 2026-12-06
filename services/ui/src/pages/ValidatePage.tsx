@@ -34,6 +34,13 @@ interface RunSnapshot {
     reason: string;
   } | null;
   verdict?: Verdict | null;
+  insufficient_evidence?: {
+    verdict: string;
+    reason: string;
+    missing_dimensions?: string[];
+    missing_fields?: string[];
+    evidence_gate?: { decision: string; n_sources: number; n_platforms: number };
+  } | null;
   error?: string | null;
 }
 
@@ -44,9 +51,11 @@ export function ValidatePage() {
   const [ideaText, setIdeaText] = useState(
     prefill.text || "One-click CSV and Parquet export for large university portal tables."
   );
+  const [skipQuestions, setSkipQuestions] = useState(true);
   const [run, setRun] = useState<RunSnapshot | null>(null);
   const [events, setEvents] = useState<string[]>([]);
   const [answerText, setAnswerText] = useState("");
+  const [challengeDim, setChallengeDim] = useState("competition");
   const [challengeClaim, setChallengeClaim] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -81,6 +90,7 @@ export function ValidatePage() {
           idea_text: ideaText,
           user_id: profile.user_id,
           profile,
+          skip_clarifying_questions: skipQuestions,
         }),
       });
       setRun(snap);
@@ -132,7 +142,7 @@ export function ValidatePage() {
       const updated = await apiFetch<RunSnapshot>(`/runs/${run.run_id}/challenge`, {
         method: "POST",
         body: JSON.stringify({
-          objections: [{ claim: challengeClaim, evidence_ids: [] }],
+          objections: [{ dimension: challengeDim, claim: challengeClaim, evidence_ids: [] }],
         }),
       });
       setChallengeClaim("");
@@ -148,7 +158,7 @@ export function ValidatePage() {
     try {
       const updated = await apiFetch<RunSnapshot>(`/runs/${run.run_id}/whatif`, {
         method: "POST",
-        body: JSON.stringify({}),
+        body: JSON.stringify({ apply_best_change: true }),
       });
       setRun(updated);
     } catch (err) {
@@ -166,6 +176,15 @@ export function ValidatePage() {
           <input value={title} onChange={(e) => setTitle(e.target.value)} />
           <label>Idea Description</label>
           <textarea rows={3} value={ideaText} onChange={(e) => setIdeaText(e.target.value)} />
+          <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
+            <input
+              type="checkbox"
+              checked={skipQuestions}
+              onChange={(e) => setSkipQuestions(e.target.checked)}
+              style={{ width: "auto" }}
+            />
+            Skip clarifying questions
+          </label>
           <button type="submit" disabled={loading} style={{ marginTop: 12 }}>
             {loading ? "Running..." : "Run Validation"}
           </button>
@@ -236,6 +255,23 @@ export function ValidatePage() {
         </div>
       )}
 
+      {run?.insufficient_evidence && !run?.verdict && (
+        <div className="card">
+          <div className="row" style={{ alignItems: "center" }}>
+            <h2 style={{ margin: 0 }}>Result</h2>
+            <span className="badge badge-INSUFFICIENT_EVIDENCE">INSUFFICIENT_EVIDENCE</span>
+          </div>
+          <p>{run.insufficient_evidence.reason}</p>
+          {run.insufficient_evidence.evidence_gate && (
+            <p>
+              Evidence Gate: <strong>{run.insufficient_evidence.evidence_gate.decision}</strong>{" "}
+              ({run.insufficient_evidence.evidence_gate.n_sources} sources,{" "}
+              {run.insufficient_evidence.evidence_gate.n_platforms} platforms)
+            </p>
+          )}
+        </div>
+      )}
+
       {run?.verdict && (
         <div className="card">
           <div className="row" style={{ alignItems: "center" }}>
@@ -273,6 +309,18 @@ export function ValidatePage() {
 
           <div className="row" style={{ marginTop: 12 }}>
             <form onSubmit={handleChallenge} className="row" style={{ flex: 1 }}>
+              <select
+                value={challengeDim}
+                onChange={(e) => setChallengeDim(e.target.value)}
+                style={{ width: "auto" }}
+              >
+                <option value="competition">competition</option>
+                <option value="demand_pain">demand_pain</option>
+                <option value="differentiation">differentiation</option>
+                <option value="feasibility">feasibility</option>
+                <option value="learning">learning</option>
+                <option value="risk">risk</option>
+              </select>
               <input
                 placeholder="Challenge a claim (U8)..."
                 value={challengeClaim}

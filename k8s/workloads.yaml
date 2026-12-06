@@ -242,6 +242,10 @@ spec:
         env:
         - name: REDIS_URL
           value: redis://redis:6379/0
+        - name: HF_HUB_OFFLINE
+          value: '1'
+        - name: KB_WARMUP
+          value: 'true'
         - name: DATABASE_URL
           valueFrom:
             secretKeyRef:
@@ -443,6 +447,10 @@ spec:
         env:
         - name: REDIS_URL
           value: redis://redis:6379/0
+        - name: HF_HUB_OFFLINE
+          value: '1'
+        - name: KB_WARMUP
+          value: 'true'
         - name: M13_URL
           value: http://agentops:8000
         resources:
@@ -537,6 +545,10 @@ spec:
         env:
         - name: REDIS_URL
           value: redis://redis:6379/0
+        - name: HF_HUB_OFFLINE
+          value: '1'
+        - name: KB_WARMUP
+          value: 'true'
         - name: DATABASE_URL
           valueFrom:
             secretKeyRef:
@@ -729,6 +741,9 @@ spec:
         envFrom:
         - configMapRef:
             name: service-config
+        - secretRef:
+            name: hosted-model-secret
+            optional: true
         env:
         - name: IDEATION_CONFIG_PATH
           value: config/ideation.yaml
@@ -875,6 +890,9 @@ spec:
         envFrom:
         - configMapRef:
             name: service-config
+        - secretRef:
+            name: hosted-model-secret
+            optional: true
         env:
         - name: VALIDATORS_CONFIG_PATH
           value: config/validators.yaml
@@ -995,6 +1013,9 @@ spec:
         envFrom:
         - configMapRef:
             name: service-config
+        - secretRef:
+            name: hosted-model-secret
+            optional: true
         env:
         - name: SCORER_CONFIG_PATH
           value: config/scorer.yaml
@@ -1203,6 +1224,9 @@ spec:
         envFrom:
         - configMapRef:
             name: service-config
+        - secretRef:
+            name: hosted-model-secret
+            optional: true
         env:
         - name: CRITIC_CONFIG_PATH
           value: config/critic.yaml
