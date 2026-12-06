@@ -105,11 +105,13 @@ def run_training(
     )
 
     model_kwargs: dict[str, Any] = {"device_map": "auto"}
+    if torch.cuda.is_available():
+        model_kwargs["torch_dtype"] = torch.float16  # T4 has no bfloat16
     if settings.use_qlora_4bit and torch.cuda.is_available():
         model_kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_compute_dtype=torch.float16,
             bnb_4bit_use_double_quant=True,
         )
 
@@ -147,6 +149,10 @@ def run_training(
         peft_config=lora_cfg,
         processing_class=tokenizer,
     )
+    # fp16 training needs float32 trainable weights (avoids the bf16 grad-scaler error)
+    for param in trainer.model.parameters():
+        if param.requires_grad:
+            param.data = param.data.float()
     trainer.train()
 
     adapter_dir = output_dir / "adapter"
